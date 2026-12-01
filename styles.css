@@ -691,6 +691,7 @@ footer[id] { scroll-margin-top: 120px; }
   font-weight: 800;
   font-size: 1.15rem;
 }
+.leader__photo { flex: none; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: top; display: block; }
 .leader__name { display: block; font-weight: 800; font-size: 1.1rem; }
 .leader__role { display: block; color: var(--gold-light); font-size: 0.95rem; }
 
