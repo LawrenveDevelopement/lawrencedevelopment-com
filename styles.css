@@ -145,7 +145,7 @@ a { color: inherit; }
   display: grid;
   grid-template-columns: 1fr auto;
   grid-template-areas:
-    "brand call"
+    "brand menu"
     "meta  menu";
   align-items: center;
   gap: 0.35rem 0.75rem;
@@ -214,6 +214,7 @@ a { color: inherit; }
   grid-area: menu;
   position: relative;
   justify-self: end;
+  align-self: start;
 }
 .menu__btn {
   display: inline-flex;
@@ -284,8 +285,8 @@ footer[id] { scroll-margin-top: 120px; }
 
 @media (min-width: 960px) {
   .topbar__inner {
-    grid-template-columns: auto 1fr auto auto;
-    grid-template-areas: "brand meta menu call";
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: "brand meta menu";
     gap: 1.5rem;
     padding-top: 0.6rem;
     padding-bottom: 0.6rem;
@@ -341,6 +342,7 @@ footer[id] { scroll-margin-top: 120px; }
   text-align: center;
   color: var(--white);
 }
+.hero__call { text-align: center; margin: 0.25rem 0 1.25rem; }
 
 .hero h1 {
   font-size: clamp(1.85rem, 6.5vw, 3.4rem);
