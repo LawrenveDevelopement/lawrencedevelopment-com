@@ -802,3 +802,20 @@ footer[id] { scroll-margin-top: 120px; }
   .footer__inner { grid-template-columns: 1.4fr 1fr 0.9fr; }
   .footer__legal { flex-direction: row; justify-content: space-between; align-items: center; }
 }
+
+/* ---------- About page ---------- */
+.page-head { background: var(--navy); color: var(--white); padding: 3rem 0 2.5rem; border-bottom: 6px solid var(--gold); }
+.page-head h1 { font-size: clamp(1.85rem, 6vw, 3rem); font-weight: 800; max-width: 24ch; margin: 0 0 1rem; }
+.page-head__lead { color: #e0e5ed; max-width: 62ch; margin: 0; }
+.team { padding: 2.5rem 0 3rem; }
+.team__grid { display: grid; gap: 1.5rem; margin-top: 1.5rem; }
+@media (min-width: 860px) { .team__grid { grid-template-columns: repeat(3, 1fr); } }
+.person { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; }
+.person__photo { display: block; width: 100%; aspect-ratio: 4 / 4.2; object-fit: cover; object-position: top; border-radius: 8px; }
+.person__initials { display: grid; place-items: center; aspect-ratio: 4 / 4.2; border-radius: 8px; background: var(--navy); color: var(--gold-light); font-size: 3.2rem; font-weight: 800; letter-spacing: 0.04em; }
+.person__name { margin: 1rem 0 0.15rem; font-size: 1.25rem; color: var(--navy); }
+.person__role { margin: 0 0 0.75rem; font-weight: 700; color: var(--amber-text); }
+.person__bio { margin: 0; color: var(--muted); }
+.about-cta { padding: 0 0 3rem; }
+.about-cta .hero__ctas { justify-content: center; }
+.about__more a { color: var(--gold-light); font-weight: 700; }
