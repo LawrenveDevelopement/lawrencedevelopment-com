@@ -336,6 +336,11 @@ footer[id] { scroll-margin-top: 120px; }
   color: var(--gold-light);
   margin-bottom: 0.75rem;
 }
+.hero .eyebrow {
+  display: block;
+  text-align: center;
+  color: var(--white);
+}
 
 .hero h1 {
   font-size: clamp(1.85rem, 6.5vw, 3.4rem);
@@ -724,14 +729,8 @@ footer[id] { scroll-margin-top: 120px; }
 }
 .footer__intro p { color: #d5dae2; max-width: 46ch; }
 .footer__dhcd { margin-top: 1rem; }
-.footer__dhcd-card {
-  display: inline-block;
-  background: var(--white);
-  border-radius: 10px;
-  padding: 8px;
-  line-height: 0;
-}
-.footer__dhcd-card img { display: block; width: 120px; height: auto; border-radius: 4px; }
+.footer__dhcd-card { display: inline-block; line-height: 0; }
+.footer__dhcd-card img { display: block; width: 150px; height: auto; }
 .footer__dhcd p { margin: 0.55rem 0 0; color: #d5dae2; }
 .footer__ctas {
   display: flex;
