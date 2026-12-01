@@ -692,6 +692,8 @@ footer[id] { scroll-margin-top: 120px; }
   font-size: 1.15rem;
 }
 .leader__photo { flex: none; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: top; display: block; }
+.leader__photo--tammy { object-position: 50% 42%; }
+.leader__photo--winston { object-position: 50% 30%; }
 .leader__name { display: block; font-weight: 800; font-size: 1.1rem; }
 .leader__role { display: block; color: var(--gold-light); font-size: 0.95rem; }
 
@@ -812,7 +814,7 @@ footer[id] { scroll-margin-top: 120px; }
 .team__grid { display: grid; gap: 1.5rem; margin-top: 1.5rem; }
 @media (min-width: 860px) { .team__grid { grid-template-columns: repeat(3, 1fr); } }
 .person { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; }
-.person__photo { display: block; width: 100%; aspect-ratio: 4 / 4.2; object-fit: cover; object-position: top; border-radius: 8px; }
+.person__photo { display: block; width: 100%; aspect-ratio: 3 / 4.76; object-fit: cover; object-position: 50% 5%; border-radius: 8px; }
 .person__initials { display: grid; place-items: center; aspect-ratio: 4 / 4.2; border-radius: 8px; background: var(--navy); color: var(--gold-light); font-size: 3.2rem; font-weight: 800; letter-spacing: 0.04em; }
 .person__name { margin: 1rem 0 0.15rem; font-size: 1.25rem; color: var(--navy); }
 .person__role { margin: 0 0 0.75rem; font-weight: 700; color: var(--amber-text); }
