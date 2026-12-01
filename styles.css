@@ -342,7 +342,6 @@ footer[id] { scroll-margin-top: 120px; }
   text-align: center;
   color: var(--white);
 }
-.hero__call { text-align: center; margin: 0.25rem 0 1.25rem; }
 
 .hero h1 {
   font-size: clamp(1.85rem, 6.5vw, 3.4rem);
