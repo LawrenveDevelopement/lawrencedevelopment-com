@@ -340,7 +340,7 @@ footer[id] { scroll-margin-top: 120px; }
 .hero .eyebrow {
   display: block;
   text-align: center;
-  color: var(--white);
+  color: var(--gold-light);
 }
 
 .hero h1 {
