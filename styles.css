@@ -449,61 +449,7 @@ footer[id] { scroll-margin-top: 120px; }
   .trust-grid { grid-template-columns: repeat(3, 1fr); }
 }
 
-/* ---------- 5. Reviews (placeholders) ---------- */
-.reviews {
-  padding: 3rem 0;
-  background: var(--white);
-}
-.rating-summary {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.4rem;
-  margin: 0 auto 2rem;
-  max-width: 420px;
-  padding: 1rem 1.25rem;
-  border: 2px dashed var(--line);
-  border-radius: var(--radius);
-  text-align: center;
-}
-.stars { display: inline-flex; gap: 4px; }
-.stars svg { width: 26px; height: 26px; }
-.stars--empty svg path {
-  fill: none;
-  stroke: #8b919b;
-  stroke-width: 1.6;
-  stroke-linejoin: round;
-}
-.rating-summary__text { font-weight: 700; color: var(--muted); }
-
-.review-grid {
-  display: grid;
-  gap: 1.25rem;
-}
-.review-card.placeholder {
-  min-height: 180px;
-  display: grid;
-  place-items: center;
-  padding: 1.5rem;
-  border: 2px dashed var(--line);
-  border-radius: var(--radius);
-  background:
-    repeating-linear-gradient(-45deg, rgba(15, 30, 51, 0.03) 0 10px, transparent 10px 20px),
-    var(--paper);
-}
-.review-card__label {
-  margin: 0;
-  font-weight: 600;
-  color: var(--muted);
-  text-align: center;
-}
-
-@media (min-width: 768px) {
-  .review-grid { grid-template-columns: repeat(3, 1fr); }
-  .reviews { padding: 4rem 0; }
-}
-
-/* ---------- 6. Services ---------- */
+/* ---------- 5. Services ---------- */
 .services {
   background: var(--paper);
   padding: 3rem 0;
@@ -559,7 +505,7 @@ footer[id] { scroll-margin-top: 120px; }
   }
 }
 
-/* ---------- 7. About ---------- */
+/* ---------- 5. About ---------- */
 .about {
   background: var(--navy);
   color: var(--white);
@@ -602,7 +548,7 @@ footer[id] { scroll-margin-top: 120px; }
 .service--group { display: block; }
 .service h4 { font-size: 1.05rem; color: var(--navy); margin: 1.1rem 0 0.5rem; }
 
-/* ---------- 8. Footer ---------- */
+/* ---------- 5. Footer ---------- */
 .footer {
   background: var(--charcoal);
   color: var(--white);
