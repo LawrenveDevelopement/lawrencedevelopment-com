@@ -411,54 +411,6 @@ footer[id] { scroll-margin-top: 120px; }
   margin-bottom: 2rem;
 }
 
-/* ---------- 3. Offers ---------- */
-.offers {
-  background: var(--paper);
-  padding: 3rem 0;
-}
-.offer-grid {
-  display: grid;
-  gap: 1.25rem;
-  margin-top: 1.5rem;
-}
-.offer-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  background: var(--white);
-  border-radius: var(--radius);
-  border-top: 6px solid var(--gold);
-  box-shadow: var(--shadow);
-  padding: 1.5rem;
-}
-.offer-card__icon {
-  width: 52px; height: 52px;
-  display: grid; place-items: center;
-  border-radius: 50%;
-  background: var(--navy);
-  color: var(--gold);
-  margin-bottom: 0.9rem;
-}
-.offer-card__icon svg { width: 28px; height: 28px; }
-.offer-card h3 { font-size: 1.3rem; color: var(--navy); }
-.offer-card p { color: var(--muted); }
-.offer-card .btn { margin-top: auto; }
-.fine-print {
-  margin: 0.9rem 0 0;
-  font-size: 0.8rem;
-  font-style: italic;
-  color: var(--muted);
-  border-top: 1px dashed var(--line);
-  padding-top: 0.6rem;
-  width: 100%;
-}
-
-@media (min-width: 768px) {
-  .offer-grid { grid-template-columns: repeat(3, 1fr); }
-  .offers { padding: 4rem 0; }
-}
-
 /* ---------- 4. Trust strip ---------- */
 .trust {
   background: var(--charcoal);
@@ -614,16 +566,6 @@ footer[id] { scroll-margin-top: 120px; }
   align-items: baseline;
   gap: 0.25rem 0.6rem;
 }
-.dba {
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--amber-text);
-  background: #fbf1d9;
-  padding: 0.15rem 0.55rem;
-  border-radius: 999px;
-}
 
 .scope-list {
   list-style: none;
@@ -705,19 +647,9 @@ footer[id] { scroll-margin-top: 120px; }
   .about__inner { grid-template-columns: 1.4fr 1fr; align-items: center; }
 }
 
+.service__logo { display: block; height: 76px; width: auto; margin-bottom: 0.75rem; }
+
 /* ---------- 8. Footer ---------- */
-.intake {
-  background: var(--navy);
-  color: var(--white);
-  padding: 3rem 0;
-  text-align: center;
-}
-.intake .section-title { color: var(--white); }
-.intake__text {
-  color: #d5dae2;
-  max-width: 58ch;
-  margin: 0 auto 1.5rem;
-}
 .footer {
   background: var(--charcoal);
   color: var(--white);
