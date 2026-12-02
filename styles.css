@@ -545,6 +545,7 @@ footer[id] { scroll-margin-top: 120px; }
 }
 
 .service__logo { display: block; height: 76px; width: auto; margin: 0 auto 0.75rem; }
+.service .btn { display: block; width: fit-content; margin: 1.25rem auto 0; }
 .service--group { display: block; }
 .service h4 { font-size: 1.05rem; color: var(--navy); margin: 1.1rem 0 0.5rem; }
 
