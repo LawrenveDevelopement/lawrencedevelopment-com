@@ -732,7 +732,7 @@ footer[id] { scroll-margin-top: 120px; }
   color: var(--gold-light);
 }
 .footer__intro p { color: #d5dae2; max-width: 46ch; }
-.footer__dhcd { margin-top: 1rem; }
+.footer__dhcd { margin-top: 1rem; text-align: center; }
 .footer__dhcd-card { display: inline-block; line-height: 0; }
 .footer__dhcd-card img { display: block; width: 150px; height: auto; }
 .footer__dhcd p { margin: 0.55rem 0 0; color: #d5dae2; }
