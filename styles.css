@@ -474,6 +474,8 @@ footer[id] { scroll-margin-top: 120px; }
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.25rem 0.6rem;
+  justify-content: center;
+  text-align: center;
 }
 
 .scope-list {
@@ -547,7 +549,7 @@ footer[id] { scroll-margin-top: 120px; }
 .service__logo { display: block; height: 76px; width: auto; margin: 0 auto 0.75rem; }
 .service .btn { display: table; margin: 1.25rem auto 0; }
 .service--group { display: block; }
-.service h4 { font-size: 1.05rem; color: var(--navy); margin: 1.1rem 0 0.5rem; }
+.service h4 { font-size: 1.05rem; color: var(--navy); margin: 1.1rem 0 0.5rem; text-align: center; }
 
 /* ---------- 5. Footer ---------- */
 .footer {
