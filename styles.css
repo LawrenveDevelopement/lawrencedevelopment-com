@@ -175,7 +175,10 @@ a { color: inherit; }
   object-fit: contain;
   display: block;
   margin-bottom: 0.9rem;
+  margin-left: auto;
+  margin-right: auto;
 }
+#contact-heading { text-align: center; }
 .brand__text { display: flex; flex-direction: column; min-width: 0; }
 .brand__name {
   font-weight: 800;
