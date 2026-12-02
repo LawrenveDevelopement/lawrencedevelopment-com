@@ -693,7 +693,7 @@ footer[id] { scroll-margin-top: 120px; }
 }
 .leader__link { display: flex; align-items: center; gap: 16px; flex: 1; text-decoration: none; color: inherit; }
 .leader__photo { flex: none; height: 84px; width: auto; display: block; }
-.leader__photo--tammy { height: 96px; }
+.leader__photo--tammy { height: 112px; }
 .leader__name { display: block; font-weight: 800; font-size: 1.1rem; }
 .leader__role { display: block; color: var(--gold-light); font-size: 0.95rem; }
 
