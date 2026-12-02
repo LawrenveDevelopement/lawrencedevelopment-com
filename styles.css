@@ -814,7 +814,8 @@ footer[id] { scroll-margin-top: 120px; }
 .team__grid { display: grid; gap: 1.5rem; margin-top: 1.5rem; }
 @media (min-width: 860px) { .team__grid { grid-template-columns: repeat(3, 1fr); } }
 .person { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; }
-.person__photo { display: block; width: 100%; aspect-ratio: 3 / 4.76; object-fit: cover; object-position: 50% 5%; border-radius: 8px; }
+.person__photo { display: block; height: 260px; width: auto; max-width: 100%; margin: 0 auto; }
+.person__photo--tammy { height: 346px; }
 .person__initials { display: grid; place-items: center; aspect-ratio: 4 / 4.2; border-radius: 8px; background: var(--navy); color: var(--gold-light); font-size: 3.2rem; font-weight: 800; letter-spacing: 0.04em; }
 .person__name { margin: 1rem 0 0.15rem; font-size: 1.25rem; color: var(--navy); }
 .person__role { margin: 0 0 0.75rem; font-weight: 700; color: var(--amber-text); }
