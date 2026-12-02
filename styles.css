@@ -117,11 +117,6 @@ a { color: inherit; }
 }
 .btn--call:hover { background: var(--gold-light); }
 
-.btn--primary {
-  background: var(--navy);
-  color: var(--white);
-}
-.btn--primary:hover { background: var(--navy-2); }
 
 .btn--ghost {
   background: transparent;
@@ -206,11 +201,6 @@ a { color: inherit; }
 .meta-item a { color: inherit; }
 .today-hours__text strong { color: var(--white); }
 
-.topbar__call {
-  grid-area: call;
-  padding: 0.6rem 1rem;
-  font-size: 1rem;
-}
 
 /* Drop-down section menu */
 .menu {
@@ -275,16 +265,13 @@ a { color: inherit; }
 section[id],
 article[id],
 footer[id] { scroll-margin-top: 120px; }
-.topbar__call-number { display: none; }
 
 @media (min-width: 640px) {
   .brand__tagline { display: block; }
   .brand__name { font-size: 1.05rem; }
   .brand__mark svg { width: 40px; height: 40px; }
   .brand__logo { width: 64px; }
-  .topbar__call-number { display: inline; }
-  .topbar__call-label::after { content: ":"; }
-}
+    }
 
 @media (min-width: 960px) {
   .topbar__inner {
@@ -295,8 +282,7 @@ footer[id] { scroll-margin-top: 120px; }
     padding-bottom: 0.6rem;
   }
   .topbar__meta { justify-content: flex-end; font-size: 0.9rem; }
-  .topbar__call { min-height: 52px; padding: 0.7rem 1.4rem; font-size: 1.1rem; }
-}
+  }
 
 /* ---------- 2. Hero ---------- */
 .hero {
@@ -460,7 +446,7 @@ footer[id] { scroll-margin-top: 120px; }
   .trust-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (min-width: 1000px) {
-  .trust-grid { grid-template-columns: repeat(4, 1fr); }
+  .trust-grid { grid-template-columns: repeat(3, 1fr); }
 }
 
 /* ---------- 5. Reviews (placeholders) ---------- */
@@ -571,7 +557,8 @@ footer[id] { scroll-margin-top: 120px; }
     align-items: start;
     padding: 2rem;
   }
-  
+}
+
 /* ---------- 7. About ---------- */
 .about {
   background: var(--navy);
@@ -599,16 +586,6 @@ footer[id] { scroll-margin-top: 120px; }
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: var(--radius);
   padding: 1rem 1.25rem;
-}
-.leader__initials {
-  flex: none;
-  width: 56px; height: 56px;
-  display: grid; place-items: center;
-  border-radius: 50%;
-  background: var(--gold);
-  color: var(--navy);
-  font-weight: 800;
-  font-size: 1.15rem;
 }
 .leader__link { display: flex; align-items: center; gap: 16px; flex: 1; text-decoration: none; color: inherit; }
 .leader__photo { flex: none; height: 84px; width: auto; display: block; }
@@ -727,8 +704,6 @@ footer[id] { scroll-margin-top: 120px; }
 .person { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; }
 .person__photo { display: block; height: 260px; width: auto; max-width: 100%; margin: 0 auto; }
 .person__photo--tammy { height: 346px; }
-.person__initials { display: grid; place-items: center; aspect-ratio: 4 / 4.2; border-radius: 8px; background: var(--navy); color: var(--gold-light); font-size: 3.2rem; font-weight: 800; letter-spacing: 0.04em; }
 .person__name { margin: 1rem 0 0.15rem; font-size: 1.25rem; color: var(--navy); }
 .person__role { margin: 0 0 0.75rem; font-weight: 700; color: var(--amber-text); }
 .person__bio { margin: 0; color: var(--muted); }
-.about__more a { color: var(--gold-light); font-weight: 700; }
