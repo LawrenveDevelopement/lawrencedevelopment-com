@@ -534,29 +534,6 @@ footer[id] { scroll-margin-top: 120px; }
 }
 .service:nth-of-type(even) { border-left-color: var(--gold); }
 
-.service__art {
-  display: grid;
-  place-items: center;
-  border-radius: 10px;
-  min-height: 120px;
-  color: var(--gold);
-  background:
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 18px),
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 18px),
-    linear-gradient(135deg, var(--navy) 0%, var(--charcoal) 100%);
-}
-.service__art svg { width: 64px; height: 64px; }
-.service__art--cd,
-.service__art--sh,
-.service__art--ls,
-.service__art--dk,
-.service__art--st,
-.service__art--gs {
-  background:
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 18px),
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 18px),
-    linear-gradient(135deg, var(--charcoal) 0%, var(--navy) 100%);
-}
 
 .service h3 {
   font-size: 1.4rem;
@@ -594,10 +571,7 @@ footer[id] { scroll-margin-top: 120px; }
     align-items: start;
     padding: 2rem;
   }
-  .service__art { min-height: 100%; }
-  .scope-list { grid-template-columns: 1fr 1fr; column-gap: 2rem; }
-}
-
+  
 /* ---------- 7. About ---------- */
 .about {
   background: var(--navy);
@@ -648,6 +622,8 @@ footer[id] { scroll-margin-top: 120px; }
 }
 
 .service__logo { display: block; height: 76px; width: auto; margin-bottom: 0.75rem; }
+.service--group { display: block; }
+.service h4 { font-size: 1.05rem; color: var(--navy); margin: 1.1rem 0 0.5rem; }
 
 /* ---------- 8. Footer ---------- */
 .footer {
