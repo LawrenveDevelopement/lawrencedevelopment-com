@@ -533,6 +533,37 @@ footer[id] { scroll-margin-top: 120px; }
   }
 }
 
+/* ---------- Service areas ---------- */
+.service-areas {
+  background: var(--white);
+  padding: 3rem 0;
+}
+.service-areas__grid {
+  display: grid;
+  gap: 1rem;
+}
+.service-areas article {
+  padding: 1.25rem;
+  border: 1px solid #dfe4ec;
+  border-top: 5px solid var(--gold);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+.service-areas h3 {
+  margin: 0 0 0.5rem;
+  color: var(--navy);
+  font-size: 1.15rem;
+}
+.service-areas article p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+@media (min-width: 768px) {
+  .service-areas { padding: 4rem 0; }
+  .service-areas__grid { grid-template-columns: repeat(3, 1fr); }
+}
+
 /* ---------- 5. About ---------- */
 .about {
   background: var(--navy);
