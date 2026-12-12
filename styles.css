@@ -713,3 +713,112 @@ footer[id] { scroll-margin-top: 120px; }
 .person__name { margin: 1rem 0 0.15rem; font-size: 1.25rem; color: var(--navy); }
 .person__role { margin: 0 0 0.75rem; font-weight: 700; color: var(--amber-text); }
 .person__bio { margin: 0; color: var(--muted); }
+
+/* ---------- Dedicated service pages ---------- */
+.btn--outline {
+  background: transparent;
+  color: var(--navy);
+  border-color: var(--navy);
+}
+.btn--outline:hover { background: var(--paper); }
+.service-page__head { padding: 3rem 0; }
+.service-page__hero {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+.service-page__hero .eyebrow { color: var(--gold-light); }
+.service-page__hero .hero__ctas { margin-top: 1.5rem; }
+.service-page__logo {
+  width: min(340px, 100%);
+  max-height: 280px;
+  object-fit: contain;
+  margin: 0 auto;
+  padding: 1rem;
+  border-radius: 18px;
+  background: var(--white);
+}
+.service-page {
+  background: var(--paper);
+  padding: 3rem 0 4rem;
+}
+.service-page__grid {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+.service-page__main,
+.service-page__aside {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+}
+.service-page__main h2 {
+  color: var(--navy);
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  margin-top: 2rem;
+}
+.service-page__main h2:first-child { margin-top: 0; }
+.service-page__main p { color: var(--muted); line-height: 1.65; }
+.service-page__note {
+  padding: 1rem;
+  border-left: 5px solid var(--gold);
+  background: var(--paper);
+  color: var(--navy) !important;
+  font-weight: 700;
+}
+.service-page__process {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.service-page__process li {
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  background: var(--paper);
+}
+.service-page__process strong { color: var(--amber-text); }
+.service-page__faqs { display: grid; gap: 0.75rem; }
+.service-page__faqs details {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1rem;
+  background: var(--paper);
+}
+.service-page__faqs summary {
+  cursor: pointer;
+  color: var(--navy);
+  font-weight: 800;
+}
+.service-page__faqs p { margin: 0.75rem 0 0; }
+.service-page__aside {
+  display: grid;
+  gap: 0.85rem;
+}
+.service-page__aside h2,
+.service-page__aside h3 { color: var(--navy); margin: 0; }
+.service-page__aside p { color: var(--muted); margin: 0; }
+.service-page__aside ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+.service-page__aside li a {
+  display: block;
+  padding: 0.55rem 0;
+  color: var(--navy);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+@media (min-width: 860px) {
+  .service-page__hero { grid-template-columns: minmax(0, 1fr) 360px; }
+  .service-page__grid { grid-template-columns: minmax(0, 1fr) 320px; }
+  .service-page__aside { position: sticky; top: calc(var(--topbar-h) + 1rem); }
+  .service-page__main, .service-page__aside { padding: 2rem; }
+}
