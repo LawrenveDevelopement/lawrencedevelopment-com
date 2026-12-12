@@ -2,10 +2,10 @@
   "name": "Lawrence Development Corporation",
   "short_name": "LDC",
   "icons": [
-    {"src": "/ldc-favicon-192x192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "/ldc-favicon-512x512.png", "sizes": "512x512", "type": "image/png"}
+    {"src": "/ldc-maskable-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "/ldc-maskable-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
   ],
-  "theme_color": "#0f1e33",
-  "background_color": "#ffffff",
+  "theme_color": "#3a0a14",
+  "background_color": "#3a0a14",
   "display": "standalone"
 }
