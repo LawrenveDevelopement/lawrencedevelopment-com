@@ -889,3 +889,5 @@ a[href*="messenger"],a[href*="m.me"]{bottom:110px!important}
 .menu__btn{background:none!important;border:none!important;color:#f6af50!important;font-size:32px!important;padding:8px!important}
 
 .brand__name,.site-title,header .name{font-size:24px!important;font-weight:900!important;color:#f6af50!important;letter-spacing:.5px!important}
+
+.brand__name{border:3px solid red!important;border-radius:24px!important;padding:10px 18px!important;display:inline-block!important}
