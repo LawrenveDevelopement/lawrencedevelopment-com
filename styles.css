@@ -893,3 +893,5 @@ a[href*="messenger"],a[href*="m.me"]{bottom:110px!important}
 .brand__name{border:3px solid red!important;border-radius:24px!important;padding:10px 18px!important;display:inline-block!important}
 
 .brand__name{border:none!important;padding:0!important;text-shadow:2px 0 0 red,-2px 0 0 red,0 2px 0 red,0 -2px 0 red,1px 1px 0 red,-1px -1px 0 red,1px -1px 0 red,-1px 1px 0 red!important}
+
+.brand__name{text-shadow:none!important;-webkit-text-stroke:1px #c0392b!important;letter-spacing:1px!important}
