@@ -880,3 +880,5 @@ section{padding-top:8px!important;padding-bottom:8px!important}
 #site-menu{max-height:70vh;overflow-y:auto}
 
 .epa-certification{background:transparent!important;border:none!important;padding:0!important;box-shadow:none!important}
+
+.sticky-cta a,.sticky-bar a{background:#f6af50!important;color:#181510!important;border:none!important}
