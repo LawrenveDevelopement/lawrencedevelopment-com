@@ -875,3 +875,6 @@ main section a[href^="tel:"],.btn--call{color:#fff!important}
 .leader__link{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important}
 .menu__panel[hidden]{display:none!important}
 section{padding-top:8px!important;padding-bottom:8px!important}
+
+[hidden]{display:none!important}
+#site-menu{max-height:70vh;overflow-y:auto}
