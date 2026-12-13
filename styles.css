@@ -827,3 +827,19 @@ footer[id] { scroll-margin-top: 120px; }
   .service-page__aside { position: sticky; top: calc(var(--topbar-h) + 1rem); }
   .service-page__main, .service-page__aside { padding: 2rem; }
 }
+
+/* Optimal Cleaning extension */
+.service__logo--wide{width:min(420px,100%);height:auto;object-fit:contain;background:#fff;border-radius:14px;padding:.75rem}
+.optimal-head{background:linear-gradient(135deg,#460d35,#7b1048)}
+.optimal-logo{width:min(460px,100%);max-height:none}
+.optimal-aside-logo{width:100%;height:auto;border-radius:12px}
+.person__resume{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line);text-align:left}
+.person__resume h4{margin:0 0 .5rem;color:var(--navy)}
+.person__resume ul{margin:0 0 1rem;padding-left:1.2rem;color:var(--muted)}
+.quote-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1rem}
+.quote-form label{display:grid;gap:.35rem;color:var(--navy);font-weight:700}
+.quote-form input,.quote-form select,.quote-form textarea{width:100%;padding:.8rem;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+.quote-form__wide,.quote-form__actions,.quote-form__status{grid-column:1/-1}
+.quote-form__actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.quote-form__status{min-height:1.5em}
+@media(max-width:640px){.quote-form{grid-template-columns:1fr}}
