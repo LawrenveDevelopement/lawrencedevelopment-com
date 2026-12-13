@@ -887,3 +887,5 @@ a[href*="messenger"],a[href*="m.me"]{bottom:110px!important}
 @media(max-width:640px){header .btn,header a[href*="jobber"]{display:none!important}}
 
 .menu__btn{background:none!important;border:none!important;color:#f6af50!important;font-size:32px!important;padding:8px!important}
+
+.brand__name,.site-title,header .name{font-size:24px!important;font-weight:900!important;color:#f6af50!important;letter-spacing:.5px!important}
