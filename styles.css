@@ -897,3 +897,5 @@ a[href*="messenger"],a[href*="m.me"]{bottom:110px!important}
 .brand__name{text-shadow:none!important;-webkit-text-stroke:1px #c0392b!important;letter-spacing:1px!important}
 
 .sticky-cta a,.sticky-bar a,[class*=sticky] a{background:#f6af50!important;color:#181510!important;border:none!important;opacity:1!important}
+
+a[href^="tel:"]{background:#f6af50!important;color:#181510!important;border:none!important;opacity:1!important}
