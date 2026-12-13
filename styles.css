@@ -866,15 +866,3 @@ section[aria-label="What do you need"] a { color: #181510 !important; }
 section[aria-label="What do you need"] a span { color: #c1121f !important; }
 main section h4, main section h5, main section h6 { color: #ffffff !important; }
 a[style*="background:#f6af50"] { color: #181510 !important; }
-
-/* PERMANENT SITE RULES 2026-12-13 - single source, no stacked patches */
-body{font-size:18px;line-height:1.65}
-section{padding-top:8px;padding-bottom:8px}
-img[src*="logo"]{border:none;padding:0;border-radius:0;filter:none}
-img[src*="ldc-logo"],img[src*="woodys"],img[src*="epa"]{background:transparent}
-img[src*="optimal"],img[src*="modern"],img[src*="green-care"],img[src*="haul"]{background:#fff}
-.service__photo,.hero img{border:none;padding:0;background:transparent;box-shadow:none}
-main section a[href^="tel:"],.btn--call{color:#fff}
-.leader__link{display:flex;flex-direction:column;align-items:center;text-align:center}
-.leader__name,.leader__role{display:block;text-align:center}
-.menu__panel[hidden]{display:none!important}
