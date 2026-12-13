@@ -847,3 +847,21 @@ footer[id] { scroll-margin-top: 120px; }
 .optimal-photo{margin:1.5rem 0}
 .optimal-photo img{aspect-ratio:16/9}
 .optimal-photo figcaption{padding:.6rem .2rem;color:var(--muted);font-weight:700}
+
+/* Contrast fixes 2026-12-13 (CEO LDC desk): global white-text sweep rules in
+   page <style> blocks broke light-background elements (white on light gray
+   trust badge, navy EPA caption on black, white card titles on cream).
+   Targeted overrides; do not remove. */
+.trust-badge {
+  background: #0f1e33 !important;
+  color: #ffffff !important;
+  border-radius: 24px;
+  max-width: 92vw;
+  text-align: center;
+}
+.trust-badge__icon { color: #f2c35b !important; }
+.epa-certification figcaption strong,
+.epa-certification figcaption span { color: #ffffff !important; }
+section[aria-label="What do you need"] a { color: #181510 !important; }
+section[aria-label="What do you need"] a span { color: #c1121f !important; }
+main section h4, main section h5, main section h6 { color: #ffffff !important; }
