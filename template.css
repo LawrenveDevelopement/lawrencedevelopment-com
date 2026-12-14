@@ -262,6 +262,13 @@ body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green
 .hazard-divider{height:14px;
   background:repeating-linear-gradient(-45deg,#f6af50 0 16px,#0a1f3c 16px 32px)}
 .hero h1{margin-top:0}
+/* Proof list wraps inside the screen (Lawrence, Dec 13:
+   'Work performed for Weekes Construction' was cut off at
+   the right edge — the grid column sized to the longest
+   line and overflowed the container at phone width). */
+.proof-list{grid-template-columns:minmax(0,1fr);max-width:100%}
+.proof-list li{min-width:0;overflow-wrap:break-word}
+.proof-list .icon{flex:0 0 auto}
 .t-hero-img{display:block;width:100%;height:auto;margin:0 auto 18px;border-radius:0}
 /* Hero/card photos run left-to-right edge-to-edge (Lawrence,
    Dec 13): no box, frame, rounded corners or inset. Homepage
