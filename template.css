@@ -88,3 +88,5 @@ body.skin-modern .hero{display:flex;flex-direction:column}
 body.skin-modern .hero figure{order:-1;margin:0 0 18px}
 
 header img,.brand img{height:140px!important;width:auto!important;max-width:85%!important}
+
+nav{display:none}nav.open{display:block;position:absolute;top:70px;right:12px;background:#fff;padding:20px;z-index:9999}a[href^="tel:"]{background:#f6af50!important;color:#181510!important}
