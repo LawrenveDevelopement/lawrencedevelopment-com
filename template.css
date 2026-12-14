@@ -244,7 +244,22 @@ body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green
 .hero{background-image:none;padding-top:20px}
 .hero::before,.hero::after{content:none}
 .hero h1{margin-top:0}
-.t-hero-img{display:block;width:100%;height:auto;margin:0 auto 18px;border-radius:14px}
+.t-hero-img{display:block;width:100%;height:auto;margin:0 auto 18px;border-radius:0}
+/* Hero/card photos run left-to-right edge-to-edge (Lawrence,
+   Dec 13): no box, frame, rounded corners or inset. Homepage
+   card photos bleed through the card's 1.5rem padding to the
+   card edges; hub hero images span the full width. */
+body.skin-ldc #services .service__photo{
+  display:block;width:calc(100% + 3rem);max-width:none;height:auto;
+  margin:1rem -1.5rem;border:none;border-radius:0;padding:0;
+  background:transparent;box-shadow:none;object-fit:cover}
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
+  .hero img,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
+  .optimal-hero-photo{
+  display:block;width:100%;max-width:none;height:auto;margin:0;
+  border:none;border-radius:0;padding:0;background:transparent;box-shadow:none}
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
+  .hero figure{margin:0;padding:0}
 body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
   .hero{background:var(--t-hero-bg);background-image:none;color:var(--t-hero-text)}
 body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
@@ -262,6 +277,8 @@ body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green
   border:none;border-radius:0;padding:0;background:transparent;box-shadow:none}
 body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green) .hero>*:not(img){
   margin-left:6%;margin-right:6%}
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
+  .hero>figure{margin-left:0;margin-right:0}
 body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green) .hero p{width:auto;max-width:88%}
 body.skin-ldc .t-hero-full{padding:0!important;margin:0;background:var(--t-page-bg)}
 body.skin-ldc .t-hero-full img,body.skin-ldc .hero .t-hero-img{
