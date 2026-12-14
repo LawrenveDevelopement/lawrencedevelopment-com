@@ -2,11 +2,11 @@
    Root stylesheet for the template-rebuild (Dec 13, 2026).
    No stacked overrides: division differences are CSS variables only.
 
-   Mixed themes (Lawrence, Dec 13, 2026):
-     DARK  — LDC, Woody's Carpentry & Drywall, Haul It All
+   Mixed themes (Lawrence, Dec 13, 2026), alternating dark/white:
+     DARK  — LDC, Woody's Carpentry & Drywall, Haul It All,
+             Intelligent Investment
      WHITE — Optimal Cleaning, Modern Stairs and Handrails,
-             Green Care Landscaping
-   Intelligent Investment keeps its current cream/light look. */
+             Green Care Landscaping (all white, no dark box) */
 :root{
   --t-action:#f6af50; --t-action-text:#181510;
   --t-header-bg:#ffffff; --t-header-text:#181510; --t-menu-btn:#181510;
@@ -85,7 +85,18 @@ body.skin-green{ /* WHITE — green accents */
   --t-footer-bg:#f4f8ee;
   --t-card-alt:#eef6e6; --t-sticky-bg:rgba(255,255,255,.96);
 }
-body.skin-intelligent{--t-action:#f6af50;--t-action-text:#181510}
+body.skin-intelligent{ /* DARK — deep green/charcoal, gold */
+  --t-action:#f6af50; --t-action-text:#181510;
+  --t-header-bg:#0b2a23; --t-header-text:#fffaf0; --t-menu-btn:#f6af50;
+  --t-menu-bg:#0b2a23; --t-menu-text:#fffaf0;
+  --t-page-bg:#071d18; --t-page-text:#f4f1e8;
+  --t-section-bg:#0d2b23; --t-section-alt:#101613;
+  --t-card-bg:#12362c; --t-card-text:#f4f1e8;
+  --t-muted:#c9d4c6; --t-line:#275044; --t-accent:#f6cf92;
+  --t-hero-bg:#0d2b23; --t-hero-text:#fffaf0; --t-hero-muted:#e6e2d4;
+  --t-footer-bg:#051511;
+  --t-card-alt:#174237; --t-sticky-bg:rgba(7,29,24,.95);
+}
 
 html{box-sizing:border-box}
 *,*::before,*::after{box-sizing:inherit}
@@ -95,43 +106,44 @@ img{max-width:100%}
 /* Themed pages (dark + white skins): body, sections and cards all
    follow the skin variables. Accent bands (#about / #areas) keep
    their brand color on every skin. */
-body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green){
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent){
   background:var(--t-page-bg);color:var(--t-page-text);overflow-x:clip}
-body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green) main{
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent) main{
   background:var(--t-page-bg);color:var(--t-page-text)}
-body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
   main>section{
   background:var(--t-section-bg);color:var(--t-page-text)}
-body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
   main>section:nth-of-type(even){
   background:var(--t-section-alt)}
-body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
-  .trust,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
+  .trust,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
   .about{background:var(--t-section-bg);color:var(--t-page-text)}
-body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
-  .service,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
-  .service-areas article,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
-  .router-card,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
+  .service,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
+  .service-areas article,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
+  .router-card,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
   article{
   background:var(--t-card-bg);color:var(--t-card-text);
   border:1px solid var(--t-line)}
-body:is(.skin-ldc,.skin-woodys,.skin-haul) .service,
-body:is(.skin-ldc,.skin-woodys,.skin-haul) .router-card,
-body:is(.skin-ldc,.skin-woodys,.skin-haul) article{
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-intelligent) .service,
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-intelligent) .router-card,
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-intelligent) article{
   box-shadow:0 6px 20px rgba(0,0,0,.35)}
-body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
   article:nth-of-type(even),
-body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
   .router-card:nth-of-type(even){background:var(--t-card-alt)}
 /* Homepage division cards carry each division's own theme
    (Lawrence, Dec 13: Green Care white, Modern white, Optimal
-   white — all white, no dark box; General, Woody's and Haul
-   It All dark). Division theme wins per card; the resulting
-   dark/dark/white/dark/white/white order alternates as much
-   as the themes allow. The LDC page itself stays dark. */
+   white — all white, no dark box; General, Woody's, Haul
+   It All and Intelligent Investment dark). Cards are ordered
+   dark/white/dark/white/dark/white/dark so the homepage
+   alternates. The LDC page itself stays dark. */
 body.skin-ldc #services #general-contracting,
 body.skin-ldc #services #carpentry-drywall,
-body.skin-ldc #services #hauling{
+body.skin-ldc #services #hauling,
+body.skin-ldc #services #intelligent-investment{
   background:var(--t-card-bg);color:var(--t-card-text)}
 body.skin-ldc #services #stairs-handrails,
 body.skin-ldc #services #landscaping,
@@ -163,16 +175,17 @@ body.skin-ldc #services #stairs-handrails .service__logo,
 body.skin-ldc #services #landscaping .service__logo,
 body.skin-ldc #services #optimal-cleaning .service__logo{
   background:transparent;border:none;padding:0}
+body.skin-ldc #services #intelligent-investment .service__logo{width:85%;max-width:340px;height:auto;display:block;margin:0 auto}
 body.skin-ldc .service{border-left:6px solid var(--t-accent)}
 body.skin-ldc .service__photo{background:transparent!important}
 body.skin-ldc .service-areas article{border-top:5px solid var(--t-accent)}
 body.skin-ldc .router-card{display:block;border-radius:14px;padding:24px;text-decoration:none}
-body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
-  main h1,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
-  main h2,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
-  main h3,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
-  main h4,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
-  .section-title,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
+  main h1,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
+  main h2,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
+  main h3,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
+  main h4,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
+  .section-title,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
   main summary{color:var(--t-page-text)}
 /* White divisions are ALL white (Lawrence, Dec 13): no dark card,
    band or box anywhere — accent color lives in buttons/menu/links
@@ -197,30 +210,30 @@ body:is(.skin-optimal,.skin-modern,.skin-green)>section h2,
 body:is(.skin-optimal,.skin-modern,.skin-green)>section p,
 body:is(.skin-optimal,.skin-modern,.skin-green)>div:not(.t-sticky){
   color:var(--t-page-text)!important}
-body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
-  main p,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
+  main p,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
   main li{color:var(--t-page-text)}
-body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
-  .section-sub,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
-  .lead,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
+  .section-sub,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
+  .lead,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
   details p{color:var(--t-muted)}
-body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
-  .eyebrow,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
+  .eyebrow,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
   .accent{color:var(--t-accent)}
-body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
   main a{color:var(--t-page-text)}
-body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
   details{border-color:var(--t-line)}
-body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
   #filters button{border-color:var(--t-line);color:var(--t-page-text)}
-body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
-  input,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
-  select,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
+  input,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
+  select,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
   textarea{background:var(--t-card-bg);color:var(--t-page-text);
   border:1px solid var(--t-line)}
-body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
   input::placeholder{color:var(--t-muted)}
-body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
   dialog{background:var(--t-card-bg);color:var(--t-card-text)}
 body.skin-ldc .btn--outline{background:transparent;color:var(--t-accent);border-color:var(--t-accent)}
 body.skin-ldc .btn--outline:hover{background:var(--t-accent);color:var(--t-action-text)}
@@ -230,12 +243,12 @@ body.skin-ldc section[aria-label="What do you need"] a{color:var(--t-card-text)!
 body.skin-ldc section[aria-label="What do you need"] a span{color:#ff7a66!important}
 body.skin-ldc .service__logo--wide{padding:0;background:transparent}
 body.skin-ldc .leader{background:var(--t-card-bg);border:1px solid var(--t-line)}
-body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
   footer{background:var(--t-footer-bg);color:var(--t-page-text)}
-body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
-  footer p,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
+  footer p,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
   footer li{color:var(--t-muted)}
-body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
   footer a{color:var(--t-accent)}
 
 /* Hero: image first, text under it — never over it.
@@ -253,33 +266,33 @@ body.skin-ldc #services .service__photo{
   display:block;width:calc(100% + 3rem);max-width:none;height:auto;
   margin:1rem -1.5rem;border:none;border-radius:0;padding:0;
   background:transparent;box-shadow:none;object-fit:cover}
-body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
-  .hero img,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
+  .hero img,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
   .optimal-hero-photo{
   display:block;width:100%;max-width:none;height:auto;margin:0;
   border:none;border-radius:0;padding:0;background:transparent;box-shadow:none}
-body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
   .hero figure{margin:0;padding:0}
-body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
   .hero{background:var(--t-hero-bg);background-image:none;color:var(--t-hero-text)}
-body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
-  .hero h1,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
+  .hero h1,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
   .hero h2{color:var(--t-hero-text)}
-body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
   .hero p{color:var(--t-hero-muted)}
-body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
-  .hero small,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
+  .hero small,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
   .hero h1 i{color:var(--t-accent)}
-body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green) .hero{
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent) .hero{
   padding:0 0 26px;margin:0}
-body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green) .hero .t-hero-img{
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent) .hero .t-hero-img{
   display:block;width:100%;max-width:none;height:auto;margin:0 0 22px;
   border:none;border-radius:0;padding:0;background:transparent;box-shadow:none}
-body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green) .hero>*:not(img){
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent) .hero>*:not(img){
   margin-left:6%;margin-right:6%}
-body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
   .hero>figure{margin-left:0;margin-right:0}
-body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green) .hero p{width:auto;max-width:88%}
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent) .hero p{width:auto;max-width:88%}
 body.skin-ldc .t-hero-full{padding:0!important;margin:0;background:var(--t-page-bg)}
 body.skin-ldc .t-hero-full img,body.skin-ldc .hero .t-hero-img{
   display:block;width:100%;max-width:none;height:auto;margin:0;
@@ -287,8 +300,8 @@ body.skin-ldc .t-hero-full img,body.skin-ldc .hero .t-hero-img{
 body.skin-ldc main>.hero{width:100%;margin:0;
   padding:0 0 22px;background:var(--t-section-bg)}
 body.skin-ldc main>.hero>*:not(img){margin-left:6%;margin-right:6%}
-body:is(.skin-ldc,.skin-woodys,.skin-haul) main img[src*="logo"],
-body:is(.skin-ldc,.skin-woodys,.skin-haul) footer img[src*="logo"]{
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-intelligent) main img[src*="logo"],
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-intelligent) footer img[src*="logo"]{
   background:transparent!important;border:none!important;padding:0!important;box-shadow:none!important}
 body.skin-modern .hero figcaption{color:var(--t-muted);padding:8px 6% 0}
 body.skin-modern .hero{display:flex;flex-direction:column;padding-top:0}
@@ -306,6 +319,10 @@ body.skin-ldc .t-brand img{height:190px}
 body.skin-haul .t-brand img{width:281px!important;height:auto;max-height:190px}
 body.skin-green .t-brand img{width:240px!important;height:auto}
 body.skin-ldc .t-brand-name{display:none}
+body.skin-intelligent .t-brand-name{color:#f6cf92;-webkit-text-stroke:0;font-size:30px}
+body.skin-intelligent .strip{background:var(--t-section-alt);color:var(--t-page-text)}
+body.skin-intelligent .strip a,body.skin-intelligent details a{color:var(--t-accent)}
+body.skin-intelligent .hero small{display:block}
 .t-brand-name{display:block;margin-top:6px;font-size:24px;font-weight:800;letter-spacing:1px;
   color:#f6af50;-webkit-text-stroke:1px #c0392b}
 .t-menu-btn{position:absolute;top:14px;right:14px;width:48px;height:48px;
