@@ -3,11 +3,11 @@
   var btn = document.querySelector('.t-menu-btn');
   var menu = document.querySelector('.t-menu');
   if (!btn || !menu) return;
-  function close() { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+  function close() { menu.hidden = true; menu.style.removeProperty('display'); btn.setAttribute('aria-expanded', 'false'); }
   btn.addEventListener('click', function (e) {
     e.stopPropagation();
     var open = menu.hidden;
-    menu.hidden = !open;
+    menu.style.removeProperty('display'); menu.hidden = !open;
     btn.setAttribute('aria-expanded', String(open));
   });
   document.addEventListener('click', function (e) {
