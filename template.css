@@ -93,6 +93,6 @@ nav{display:none}nav.open{display:block;position:absolute;top:70px;right:12px;ba
 
 .brand__name{display:none!important}header img{height:200px!important}
 
-header{background:#0a1f33!important}
+header{background:#fff!important}
 
 img[src*="logo"]{width:85%!important;max-width:340px!important;height:auto!important;display:block!important;margin:0 auto!important}
