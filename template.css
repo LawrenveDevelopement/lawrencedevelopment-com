@@ -86,3 +86,5 @@ a[href*="facebook.com/messages"],a[href*="m.me"]{width:52px;height:52px;padding:
 body.skin-modern .t-brand img{height:120px}
 body.skin-modern .hero{display:flex;flex-direction:column}
 body.skin-modern .hero figure{order:-1;margin:0 0 18px}
+
+header img,.brand img{height:140px!important;width:auto!important;max-width:85%!important}
