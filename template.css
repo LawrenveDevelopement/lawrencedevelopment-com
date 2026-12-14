@@ -7,7 +7,16 @@
   --t-menu-bg:#ffffff; --t-menu-text:#181510;
   --t-page-bg:#181510;
 }
-body.skin-ldc{--t-action:#f6af50;--t-action-text:#181510;--t-header-bg:#0a1f3c;--t-header-text:#ffffff;--t-menu-bg:#0a1f3c;--t-menu-text:#ffffff}
+body.skin-ldc{
+  --t-action:#f6af50; --t-action-text:#181510;
+  --t-header-bg:#0a1f3c; --t-header-text:#ffffff;
+  --t-menu-bg:#0a1f3c; --t-menu-text:#ffffff;
+  /* Fully dark LDC pages (Lawrence, Dec 13): navy/charcoal, gold accents */
+  --t-page-bg:#0a1626; --t-page-text:#f4f6f9;
+  --t-section-bg:#0d1d33; --t-section-alt:#141a22;
+  --t-card-bg:#16283f; --t-card-text:#f4f6f9;
+  --t-muted:#c3ccd8; --t-line:#2c425e; --t-accent:#f6af50;
+}
 body.skin-woodys{--t-action:#f6af50;--t-action-text:#181510}
 body.skin-modern{--t-action:#f6af50;--t-action-text:#181510}
 body.skin-haul{--t-action:#0b5a73;--t-action-text:#ffffff}
@@ -19,6 +28,45 @@ html{box-sizing:border-box}
 *,*::before,*::after{box-sizing:inherit}
 body{margin:0;padding-bottom:92px;font-size:17px;line-height:1.55}
 img{max-width:100%}
+
+/* LDC dark pages: body, sections and cards all dark (skin-ldc only —
+   Optimal and the other divisions keep their own skins). */
+body.skin-ldc{background:var(--t-page-bg);color:var(--t-page-text)}
+body.skin-ldc main{background:var(--t-page-bg);color:var(--t-page-text)}
+body.skin-ldc main>section{background:var(--t-section-bg);color:var(--t-page-text)}
+body.skin-ldc main>section:nth-of-type(even){background:var(--t-section-alt)}
+body.skin-ldc .hero{background:var(--t-section-bg);color:var(--t-page-text)}
+body.skin-ldc .trust,body.skin-ldc .about{background:var(--t-section-alt);color:var(--t-page-text)}
+body.skin-ldc .services,body.skin-ldc .service-areas{background:var(--t-section-bg);color:var(--t-page-text)}
+body.skin-ldc .service,body.skin-ldc .service-areas article,
+body.skin-ldc details,body.skin-ldc .router-card{
+  background:var(--t-card-bg);color:var(--t-card-text);
+  border:1px solid var(--t-line);box-shadow:0 6px 20px rgba(0,0,0,.35)}
+body.skin-ldc .service{border-left:6px solid var(--t-accent)}
+body.skin-ldc .service-areas article{border-top:5px solid var(--t-accent)}
+body.skin-ldc .router-card{display:block;border-radius:14px;padding:24px;text-decoration:none}
+body.skin-ldc h1,body.skin-ldc h2,body.skin-ldc h3,body.skin-ldc h4,
+body.skin-ldc .section-title,body.skin-ldc .service h3,body.skin-ldc .service h4,
+body.skin-ldc .service-areas h3,body.skin-ldc summary{color:var(--t-page-text)}
+body.skin-ldc p,body.skin-ldc li{color:var(--t-page-text)}
+body.skin-ldc .section-sub,body.skin-ldc .service-areas article p,
+body.skin-ldc .lead,body.skin-ldc .hero__lead,body.skin-ldc .about__copy p{color:var(--t-muted)}
+body.skin-ldc .eyebrow,body.skin-ldc .accent{color:var(--t-accent)}
+body.skin-ldc main a{color:var(--t-page-text)}
+body.skin-ldc .btn--outline{background:transparent;color:var(--t-accent);border-color:var(--t-accent)}
+body.skin-ldc .btn--outline:hover{background:var(--t-accent);color:var(--t-action-text)}
+body.skin-ldc .btn--call:hover{color:var(--t-action-text)}
+body.skin-ldc a[href^="tel:"]{background:var(--t-action)!important;color:var(--t-action-text)!important}
+body.skin-ldc section[aria-label="What do you need"] a{color:var(--t-card-text)!important}
+body.skin-ldc section[aria-label="What do you need"] a span{color:#ff7a66!important}
+body.skin-ldc input,body.skin-ldc select,body.skin-ldc textarea{
+  background:var(--t-card-bg);color:var(--t-page-text);border:1px solid var(--t-line)}
+body.skin-ldc input::placeholder{color:var(--t-muted)}
+body.skin-ldc .service__logo--wide{padding:0;background:transparent}
+body.skin-ldc .leader{background:var(--t-card-bg);border:1px solid var(--t-line)}
+body.skin-ldc footer,body.skin-ldc .footer{background:#0a1420;color:var(--t-page-text)}
+body.skin-ldc footer p,body.skin-ldc footer li{color:var(--t-muted)}
+body.skin-ldc footer a{color:var(--t-accent)}
 
 /* Header: prominent centered logo, hamburger top right (Optimal model) */
 .t-header{display:block;height:auto;overflow:visible;position:relative;background:var(--t-header-bg);color:var(--t-header-text);
