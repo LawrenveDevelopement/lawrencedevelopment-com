@@ -31,7 +31,7 @@ img{max-width:100%}
 
 /* LDC dark pages: body, sections and cards all dark (skin-ldc only —
    Optimal and the other divisions keep their own skins). */
-body.skin-ldc{background:var(--t-page-bg);color:var(--t-page-text)}
+body.skin-ldc{background:var(--t-page-bg);color:var(--t-page-text);overflow-x:clip}
 body.skin-ldc main{background:var(--t-page-bg);color:var(--t-page-text)}
 body.skin-ldc main>section{background:var(--t-section-bg);color:var(--t-page-text)}
 body.skin-ldc main>section:nth-of-type(even){background:var(--t-section-alt)}
@@ -67,6 +67,17 @@ body.skin-ldc .leader{background:var(--t-card-bg);border:1px solid var(--t-line)
 body.skin-ldc footer,body.skin-ldc .footer{background:#0a1420;color:var(--t-page-text)}
 body.skin-ldc footer p,body.skin-ldc footer li{color:var(--t-muted)}
 body.skin-ldc footer a{color:var(--t-accent)}
+
+/* LDC hero edge-to-edge: no frame, padding or white box around the hero */
+body.skin-ldc .t-hero-full{padding:0!important;margin:0;background:var(--t-page-bg)}
+body.skin-ldc .t-hero-full img,body.skin-ldc .hero .t-hero-img{
+  display:block;width:100%;max-width:none;height:auto;margin:0;
+  border:none;border-radius:0;padding:0;background:transparent;box-shadow:none}
+body.skin-ldc main>.hero{width:100vw;margin:-22px calc(50% - 50vw) 0;
+  padding:0 0 22px;background:var(--t-section-bg)}
+body.skin-ldc main>.hero>*:not(img){margin-left:6%;margin-right:6%}
+body.skin-ldc main img[src*="logo"],body.skin-ldc footer img[src*="logo"]{
+  background:transparent!important;border:none!important;padding:0!important;box-shadow:none!important}
 
 /* Header: prominent centered logo, hamburger top right (Optimal model) */
 .t-header{display:block;height:auto;overflow:visible;position:relative;background:var(--t-header-bg);color:var(--t-header-text);
