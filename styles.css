@@ -869,7 +869,6 @@ a[style*="background:#f6af50"] { color: #181510 !important; }
 
 /* PERMANENT SITE RULES 2026-12-13 */
 img[src*="ldc-logo"],img[src*="woodys"],img[src*="epa"]{background:transparent!important;border:none!important;padding:0!important}
-img[src*="optimal"],img[src*="modern"],img[src*="green-care"],img[src*="haul"]{background:#fff!important;border:none!important;padding:0!important}
 .service__photo,.hero img{border:none!important;padding:0!important;background:transparent!important;box-shadow:none!important}
 main section a[href^="tel:"],.btn--call{color:#fff!important}
 .leader__link{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important}

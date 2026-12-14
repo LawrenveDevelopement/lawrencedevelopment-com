@@ -23,6 +23,7 @@ body.skin-ldc{ /* DARK — navy/charcoal, gold */
   --t-muted:#c3ccd8; --t-line:#2c425e; --t-accent:#f6af50;
   --t-hero-bg:#0d1d33; --t-hero-text:#f4f6f9; --t-hero-muted:#c3ccd8;
   --t-footer-bg:#0a1420;
+  --t-card-alt:#1d3350; --t-sticky-bg:rgba(10,22,38,.95);
 }
 body.skin-woodys{ /* DARK — charcoal/brown, gold */
   --t-action:#f6af50; --t-action-text:#181510;
@@ -34,6 +35,7 @@ body.skin-woodys{ /* DARK — charcoal/brown, gold */
   --t-muted:#d8c9b4; --t-line:#4a3826; --t-accent:#ffc16e;
   --t-hero-bg:#100e0a; --t-hero-text:#fffaf0; --t-hero-muted:#eeeae3;
   --t-footer-bg:#0d0a08;
+  --t-card-alt:#31251a; --t-sticky-bg:rgba(20,16,12,.95);
 }
 body.skin-haul{ /* DARK — deep teal/navy, amber */
   --t-action:#0b5a73; --t-action-text:#ffffff;
@@ -45,6 +47,7 @@ body.skin-haul{ /* DARK — deep teal/navy, amber */
   --t-muted:#bcd6df; --t-line:#17566e; --t-accent:#ffab22;
   --t-hero-bg:#002738; --t-hero-text:#ffffff; --t-hero-muted:#eeeae3;
   --t-footer-bg:#02121b;
+  --t-card-alt:#0e4c66; --t-sticky-bg:rgba(4,28,40,.95);
 }
 body.skin-optimal{ /* WHITE — burgundy/pink accents */
   --t-action:#a4135c; --t-action-text:#ffffff;
@@ -56,6 +59,7 @@ body.skin-optimal{ /* WHITE — burgundy/pink accents */
   --t-muted:#5c4954; --t-line:#eddae2; --t-accent:#a21951;
   --t-hero-bg:#fff6f6; --t-hero-text:#460d35; --t-hero-muted:#5c4954;
   --t-footer-bg:#fff4f6;
+  --t-card-alt:#fff0f4; --t-sticky-bg:rgba(255,255,255,.96);
 }
 body.skin-modern{ /* WHITE — warm neutrals, bronze accents */
   --t-action:#f6af50; --t-action-text:#181510;
@@ -67,6 +71,7 @@ body.skin-modern{ /* WHITE — warm neutrals, bronze accents */
   --t-muted:#5c554b; --t-line:#ddd6ca; --t-accent:#975322;
   --t-hero-bg:#ffffff; --t-hero-text:#201e19; --t-hero-muted:#5c554b;
   --t-footer-bg:#faf9f6;
+  --t-card-alt:#f4efe6; --t-sticky-bg:rgba(255,255,255,.96);
 }
 body.skin-green{ /* WHITE — green accents */
   --t-action:#2e7d32; --t-action-text:#ffffff;
@@ -78,6 +83,7 @@ body.skin-green{ /* WHITE — green accents */
   --t-muted:#47624f; --t-line:#d7e5cf; --t-accent:#2e7d32;
   --t-hero-bg:#ffffff; --t-hero-text:#143c29; --t-hero-muted:#47624f;
   --t-footer-bg:#f4f8ee;
+  --t-card-alt:#eef6e6; --t-sticky-bg:rgba(255,255,255,.96);
 }
 body.skin-intelligent{--t-action:#f6af50;--t-action-text:#181510}
 
@@ -94,14 +100,14 @@ body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green
 body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green) main{
   background:var(--t-page-bg);color:var(--t-page-text)}
 body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
-  main>section:not(#about):not(#areas){
+  main>section{
   background:var(--t-section-bg);color:var(--t-page-text)}
 body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
-  main>section:not(#about):not(#areas):nth-of-type(even){
+  main>section:nth-of-type(even){
   background:var(--t-section-alt)}
 body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
   .trust,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
-  .about{background:var(--t-section-alt);color:var(--t-page-text)}
+  .about{background:var(--t-section-bg);color:var(--t-page-text)}
 body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
   .service,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
   .service-areas article,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
@@ -113,7 +119,22 @@ body:is(.skin-ldc,.skin-woodys,.skin-haul) .service,
 body:is(.skin-ldc,.skin-woodys,.skin-haul) .router-card,
 body:is(.skin-ldc,.skin-woodys,.skin-haul) article{
   box-shadow:0 6px 20px rgba(0,0,0,.35)}
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
+  article:nth-of-type(even),
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
+  .router-card:nth-of-type(even){background:var(--t-card-alt)}
+/* Homepage division cards alternate dark / white in order
+   (Lawrence: "mix it up dark white dark white alternating");
+   the LDC page itself stays dark. */
+body.skin-ldc #services .service--group:nth-of-type(even){
+  background:#ffffff;color:#181510;border-color:#e3ddd2}
+body.skin-ldc #services .service--group:nth-of-type(even) h2,
+body.skin-ldc #services .service--group:nth-of-type(even) h3,
+body.skin-ldc #services .service--group:nth-of-type(even) p,
+body.skin-ldc #services .service--group:nth-of-type(even) li,
+body.skin-ldc #services .service--group:nth-of-type(even) a{color:#181510}
 body.skin-ldc .service{border-left:6px solid var(--t-accent)}
+body.skin-ldc .service__photo{background:transparent!important}
 body.skin-ldc .service-areas article{border-top:5px solid var(--t-accent)}
 body.skin-ldc .router-card{display:block;border-radius:14px;padding:24px;text-decoration:none}
 body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
@@ -123,18 +144,29 @@ body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green
   main h4,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
   .section-title,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
   main summary{color:var(--t-page-text)}
-/* Accent bands keep brand-dark backgrounds on white skins too,
-   so their text stays light. */
+/* White divisions are ALL white (Lawrence, Dec 13): no dark card,
+   band or box anywhere — accent color lives in buttons/menu/links
+   only. This also covers cross-sell bands after </main> whose dark
+   background is inline, hence !important in this root rule. */
 body:is(.skin-optimal,.skin-modern,.skin-green) #about,
-body:is(.skin-optimal,.skin-modern,.skin-green) #areas{color:#fffaf0}
+body:is(.skin-optimal,.skin-modern,.skin-green) #areas,
+body:is(.skin-optimal,.skin-modern,.skin-green)>section,
+body:is(.skin-optimal,.skin-modern,.skin-green)>div:not(.t-sticky){
+  background:var(--t-section-alt)!important;color:var(--t-page-text)!important}
 body:is(.skin-optimal,.skin-modern,.skin-green) #about h2,
 body:is(.skin-optimal,.skin-modern,.skin-green) #about h3,
 body:is(.skin-optimal,.skin-modern,.skin-green) #about p,
 body:is(.skin-optimal,.skin-modern,.skin-green) #about li,
+body:is(.skin-optimal,.skin-modern,.skin-green) #about small,
 body:is(.skin-optimal,.skin-modern,.skin-green) #areas h2,
 body:is(.skin-optimal,.skin-modern,.skin-green) #areas h3,
 body:is(.skin-optimal,.skin-modern,.skin-green) #areas p,
-body:is(.skin-optimal,.skin-modern,.skin-green) #areas li{color:#fffaf0}
+body:is(.skin-optimal,.skin-modern,.skin-green) #areas li,
+body:is(.skin-optimal,.skin-modern,.skin-green) #areas small,
+body:is(.skin-optimal,.skin-modern,.skin-green)>section h2,
+body:is(.skin-optimal,.skin-modern,.skin-green)>section p,
+body:is(.skin-optimal,.skin-modern,.skin-green)>div:not(.t-sticky){
+  color:var(--t-page-text)!important}
 body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
   main p,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
   main li{color:var(--t-page-text)}
@@ -193,38 +225,39 @@ body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green
 body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
   .hero small,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
   .hero h1 i{color:var(--t-accent)}
-body:is(.skin-ldc,.skin-woodys,.skin-haul) .hero{
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green) .hero{
   padding:0 0 26px;margin:0}
-body:is(.skin-ldc,.skin-woodys,.skin-haul) .hero .t-hero-img{
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green) .hero .t-hero-img{
   display:block;width:100%;max-width:none;height:auto;margin:0 0 22px;
   border:none;border-radius:0;padding:0;background:transparent;box-shadow:none}
-body:is(.skin-ldc,.skin-woodys,.skin-haul) .hero>*:not(img){
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green) .hero>*:not(img){
   margin-left:6%;margin-right:6%}
-body:is(.skin-woodys,.skin-haul) .hero p{width:auto;max-width:none}
+body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green) .hero p{width:auto;max-width:88%}
 body.skin-ldc .t-hero-full{padding:0!important;margin:0;background:var(--t-page-bg)}
 body.skin-ldc .t-hero-full img,body.skin-ldc .hero .t-hero-img{
   display:block;width:100%;max-width:none;height:auto;margin:0;
   border:none;border-radius:0;padding:0;background:transparent;box-shadow:none}
-body.skin-ldc main>.hero{width:100vw;margin:-22px calc(50% - 50vw) 0;
+body.skin-ldc main>.hero{width:100%;margin:0;
   padding:0 0 22px;background:var(--t-section-bg)}
 body.skin-ldc main>.hero>*:not(img){margin-left:6%;margin-right:6%}
 body:is(.skin-ldc,.skin-woodys,.skin-haul) main img[src*="logo"],
 body:is(.skin-ldc,.skin-woodys,.skin-haul) footer img[src*="logo"]{
   background:transparent!important;border:none!important;padding:0!important;box-shadow:none!important}
-body.skin-modern .t-brand img{height:200px}
-body.skin-modern .hero figcaption{color:#fff}
+body.skin-modern .hero figcaption{color:var(--t-muted);padding:8px 6% 0}
 body.skin-modern .hero{display:flex;flex-direction:column;padding-top:0}
 body.skin-modern .hero figure{order:-1;margin:0 0 18px;height:auto;min-height:0}
-body.skin-modern .hero figure img{position:static;width:100%;height:auto;display:block}
+body.skin-modern .hero figure img{position:static;width:100%;height:min(430px,110vw);object-fit:cover;display:block}
 
 /* Header: prominent centered logo, hamburger top right (Optimal model).
    Logo large, no box around it — white stays only inside the logo. */
 .t-header{display:block;height:auto;overflow:visible;position:relative;background:var(--t-header-bg);color:var(--t-header-text);
   text-align:center;padding:14px 64px 12px;border-bottom:3px solid var(--t-action)}
 .t-brand{display:inline-block;text-decoration:none;color:var(--t-header-text)}
-.t-brand img{display:block;margin:0 auto;height:170px;width:auto;max-width:72vw;object-fit:contain;
+.t-brand img{display:block;margin:0 auto;height:170px;width:auto!important;max-width:72vw!important;object-fit:contain;
   background:transparent;border:none;padding:0;box-shadow:none}
 body.skin-ldc .t-brand img{height:190px}
+body.skin-haul .t-brand img{width:281px!important;height:auto;max-height:190px}
+body.skin-green .t-brand img{width:240px!important;height:auto}
 body.skin-ldc .t-brand-name{display:none}
 .t-brand-name{display:block;margin-top:6px;font-size:24px;font-weight:800;letter-spacing:1px;
   color:#f6af50;-webkit-text-stroke:1px #c0392b}
@@ -249,7 +282,7 @@ body.skin-ldc .t-brand-name{display:none}
    text visible on every skin */
 .t-sticky{position:fixed;left:0;right:0;bottom:0;z-index:9998;display:flex;gap:12px;
   padding:12px 14px calc(12px + env(safe-area-inset-bottom));
-  background:rgba(24,21,16,.92)}
+  background:var(--t-sticky-bg,rgba(24,21,16,.92))}
 .t-sticky a{flex:1;text-align:center;background:var(--t-action);color:var(--t-action-text);
   padding:16px 8px;border-radius:40px;font-size:18px;font-weight:800;text-decoration:none;
   border:none;opacity:1}
@@ -263,7 +296,7 @@ a[href*="m.me"]::after,a[href*="messenger"]::after{content:"💬";font-size:24px
   display:flex;align-items:center;justify-content:center;height:100%}
 a[href*="facebook.com/messages"],a[href*="m.me"]{width:52px;height:52px;padding:0;
   justify-content:center;border-radius:50%;font-size:0;bottom:104px}
-.t-chat{position:fixed;right:14px;bottom:104px;z-index:9997;width:52px;height:52px;
+.t-chat{position:fixed;right:12px;bottom:98px;z-index:9997;width:44px;height:44px;
   border-radius:50%;background:#3a0a14;color:#fff;display:flex;align-items:center;
   justify-content:center;font-size:0;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .t-chat svg{width:26px;height:26px}
