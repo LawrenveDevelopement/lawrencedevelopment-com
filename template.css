@@ -123,16 +123,46 @@ body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green
   article:nth-of-type(even),
 body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green)
   .router-card:nth-of-type(even){background:var(--t-card-alt)}
-/* Homepage division cards alternate dark / white in order
-   (Lawrence: "mix it up dark white dark white alternating");
-   the LDC page itself stays dark. */
-body.skin-ldc #services .service--group:nth-of-type(even){
+/* Homepage division cards carry each division's own theme
+   (Lawrence, Dec 13: Green Care white, Modern white, Optimal
+   white — all white, no dark box; General, Woody's and Haul
+   It All dark). Division theme wins per card; the resulting
+   dark/dark/white/dark/white/white order alternates as much
+   as the themes allow. The LDC page itself stays dark. */
+body.skin-ldc #services #general-contracting,
+body.skin-ldc #services #carpentry-drywall,
+body.skin-ldc #services #hauling{
+  background:var(--t-card-bg);color:var(--t-card-text)}
+body.skin-ldc #services #stairs-handrails,
+body.skin-ldc #services #landscaping,
+body.skin-ldc #services #optimal-cleaning{
   background:#ffffff;color:#181510;border-color:#e3ddd2}
-body.skin-ldc #services .service--group:nth-of-type(even) h2,
-body.skin-ldc #services .service--group:nth-of-type(even) h3,
-body.skin-ldc #services .service--group:nth-of-type(even) p,
-body.skin-ldc #services .service--group:nth-of-type(even) li,
-body.skin-ldc #services .service--group:nth-of-type(even) a{color:#181510}
+body.skin-ldc #services #stairs-handrails h2,
+body.skin-ldc #services #stairs-handrails h3,
+body.skin-ldc #services #stairs-handrails h4,
+body.skin-ldc #services #stairs-handrails p,
+body.skin-ldc #services #stairs-handrails li,
+body.skin-ldc #services #stairs-handrails a,
+body.skin-ldc #services #landscaping h2,
+body.skin-ldc #services #landscaping h3,
+body.skin-ldc #services #landscaping h4,
+body.skin-ldc #services #landscaping p,
+body.skin-ldc #services #landscaping li,
+body.skin-ldc #services #landscaping a,
+body.skin-ldc #services #optimal-cleaning h2,
+body.skin-ldc #services #optimal-cleaning h3,
+body.skin-ldc #services #optimal-cleaning h4,
+body.skin-ldc #services #optimal-cleaning p,
+body.skin-ldc #services #optimal-cleaning li,
+body.skin-ldc #services #optimal-cleaning a{color:#181510}
+body.skin-ldc #services #stairs-handrails .btn--outline,
+body.skin-ldc #services #landscaping .btn--outline,
+body.skin-ldc #services #optimal-cleaning .btn--outline{
+  background:#ffffff;color:#181510;border-color:#b98a2f}
+body.skin-ldc #services #stairs-handrails .service__logo,
+body.skin-ldc #services #landscaping .service__logo,
+body.skin-ldc #services #optimal-cleaning .service__logo{
+  background:transparent;border:none;padding:0}
 body.skin-ldc .service{border-left:6px solid var(--t-accent)}
 body.skin-ldc .service__photo{background:transparent!important}
 body.skin-ldc .service-areas article{border-top:5px solid var(--t-accent)}
