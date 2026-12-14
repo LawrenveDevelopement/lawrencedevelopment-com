@@ -256,6 +256,11 @@ body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green
    White skins: hero on white, dark text (no dark band). */
 .hero{background-image:none;padding-top:20px}
 .hero::before,.hero::after{content:none}
+/* Jagged hazard-stripe section divider (Lawrence, Dec 13:
+   gold/navy diagonal stripe back on the LDC homepage,
+   between the hero and the trust strip). */
+.hazard-divider{height:14px;
+  background:repeating-linear-gradient(-45deg,#f6af50 0 16px,#0a1f3c 16px 32px)}
 .hero h1{margin-top:0}
 .t-hero-img{display:block;width:100%;height:auto;margin:0 auto 18px;border-radius:0}
 /* Hero/card photos run left-to-right edge-to-edge (Lawrence,
