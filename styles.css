@@ -111,7 +111,7 @@ a { color: inherit; }
 .btn:hover { transform: translateY(-1px); }
 .btn--lg { min-height: 56px; padding: 0.85rem 1.6rem; font-size: 1.075rem; }
 
-.btn--call{background:transparent;color:#fff;border-color:var(--gold)}
+.btn--call{background:var(--gold);color:#181510;border-color:var(--gold)}
 .btn--call:hover { background: var(--gold-light); }
 
 
@@ -870,7 +870,7 @@ a[style*="background:#f6af50"] { color: #181510 !important; }
 /* PERMANENT SITE RULES 2026-12-13 */
 img[src*="ldc-logo"],img[src*="woodys"],img[src*="epa"]{background:transparent!important;border:none!important;padding:0!important}
 .service__photo,.hero img{border:none!important;padding:0!important;background:transparent!important;box-shadow:none!important}
-main section a[href^="tel:"],.btn--call{color:#fff!important}
+main section a[href^="tel:"]{color:#181510!important}
 .leader__link{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important}
 .menu__panel[hidden]{display:none!important}
 section{padding-top:8px!important;padding-bottom:8px!important}
