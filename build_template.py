@@ -61,7 +61,7 @@ HUBS = {
      ("How It Works","#process"),("Service Areas","#areas"),("FAQs","#faq")]),
  "woodys-carpentry-washington-dc.html": dict(skin="woodys", name="Woody’s Carpentry & Drywall",
    logo="logo-woodys-clean.png", home="woodys-carpentry-washington-dc.html", hero="woodys-hero.png",
-   menu=[("Home","index.html"),("HEAD","Services")] +
+   menu=[("Home","index.html"),("HEAD","Carpentry")] +
      [("SUB:"+n,u) for n,u in svc(
        ("Rough Framing","rough-framing-washington-dc.html"),
        ("Framing & Finish Carpentry","carpentry-drywall-washington-dc.html"),
