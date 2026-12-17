@@ -77,7 +77,6 @@ HUBS = {
      [("SUB:"+n,u) for n,u in svc(
        ("Custom Staircases","custom-staircases-washington-dc.html"),
        ("Spiral Stairs","spiral-stairs-washington-dc.html"),
-       ("Curved Stairs","curved-stairs-washington-dc.html"),
        ("Open Riser Stairs","open-riser-stairs-washington-dc.html"),
        ("Hardwood Stairs","hardwood-stairs-washington-dc.html"),
        ("Basement Stairs","basement-stairs-washington-dc.html"),
