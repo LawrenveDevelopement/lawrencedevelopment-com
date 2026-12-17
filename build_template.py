@@ -329,6 +329,112 @@ def apply_division_context():
     print(f"division-context.js written; {len(changed)} pages updated")
     for c in changed: print(" ", c)
 
+# --- Upsell loop (Lawrence Dec 17 2026; ChatGPT/Claude debate) --------------
+# Every page offers ONE relevant next step, never a pile: (1) next service in
+# the same division (menu order, wraps = constant loop), (2) the cross-division
+# job that physically comes next (bundle = one visit, one estimate, one point
+# of contact; NEVER a discount claim), (3) one-estimate CTA. Division-hub
+# strip closes the loop. No prices except Haul's approved list (not repeated
+# here), no popups/sticky upsells/dark patterns. MEN is separate: no MEN
+# links/copy anywhere in this loop. Run: python3 build_template.py --upsell-loop
+HUB_STRIP = [("General Contracting","general-contractor-washington-dc.html"),
+  ("Woody’s Carpentry","woodys-carpentry-washington-dc.html"),
+  ("Modern Stairs","modern-stairs-handrails-washington-dc.html"),
+  ("Haul It All","haul-it-all-washington-dc.html"),
+  ("Green Care","green-care-landscaping-washington-dc.html"),
+  ("Optimal Cleaning","optimal-cleaning-washington-dc.html"),
+  ("Intelligent Investment","intelligent-investment-washington-dc.html")]
+# cross-division pairing: (headline, why, label, url) by division, slug overrides first
+CROSS = {
+ "haul": ("Cleared out? Clean it next.","An empty space is the easiest one to deep-clean — add Optimal Cleaning to the same estimate.","Move-In / Move-Out Cleaning","move-in-move-out-cleaning-washington-dc.html"),
+ "green": ("Piles left behind? We haul them.","Yard work makes debris. Haul It All takes the piles so the yard stays finished.","Yard Debris Removal","yard-debris-washington-dc.html"),
+ "woodys": ("Demo debris? Gone in one load.","Carpentry leaves offcuts and old material — Haul It All clears it before the finish work.","Construction Debris Removal","construction-debris-washington-dc.html"),
+ "modern": ("Stairwell walls need patching?","New stairs often mean drywall and trim touch-ups — Woody’s handles both in the same visit.","Carpentry Repairs","carpentry-repairs-washington-dc.html"),
+ "optimal": ("Still stuff in the way?","Cleaning goes faster once the junk is out — Haul It All clears it first.","Junk Removal","junk-removal-washington-dc.html"),
+ "intelligent": ("Rebuild after lead-safe work.","Once surfaces are made safe, Woody’s puts the room back together — trim, doors, drywall.","Carpentry & Drywall","carpentry-drywall-washington-dc.html"),
+ "ldc": ("One crew, every trade.","Carpentry, stairs, hauling, landscaping and cleaning under one LDC estimate.","Woody’s Carpentry & Drywall","woodys-carpentry-washington-dc.html"),
+}
+CROSS_OVERRIDES = [
+ (("construction-debris","remodeling-leftovers"), ("Dust after the debris?","Post-construction cleaning is the last step before move-back — add it to the same estimate.","Post-Construction Cleaning","post-construction-cleaning-washington-dc.html")),
+ (("yard-debris","outdoor-project"), ("Yard cleared? Keep it that way.","Green Care mowing and cleanup keep the outside finished after the haul.","Yard Cleanup","yard-cleanup-washington-dc.html")),
+ (("rental-turnovers","estate-cleanouts","house-cleanouts","garage-basement","storage-units","moving-leftovers"), ("Empty unit? Clean and rent-ready.","Optimal Cleaning turns a cleared space into a showing-ready one.","Move-In / Move-Out Cleaning","move-in-move-out-cleaning-washington-dc.html")),
+ (("kitchen-bath","basement-finishing"), ("Finished room, finished stairs.","Modern Stairs builds the staircase that matches the new space.","Basement Stairs","basement-stairs-washington-dc.html")),
+ (("decks-porches","fences-outdoor"), ("New deck, finished yard.","Green Care cleans up and maintains the yard around the new build.","Yard Cleanup","yard-cleanup-washington-dc.html")),
+ (("stairs-railings",), ("Custom stairs to match?","Modern Stairs designs and builds the staircase behind the railing.","Custom Staircases","custom-staircases-washington-dc.html")),
+ (("post-construction",), ("Punch list before the clean?","Woody’s closes the last repairs so cleaning is truly the final step.","Punch List Closeout","punch-list-closeout-washington-dc.html")),
+ (("airbnb","move-in-move-out"), ("Leftovers from the last tenant?","Haul It All removes furniture and junk before the next guest or tenant.","Moving Leftovers","moving-leftovers-washington-dc.html")),
+ (("commercial-cleaning",), ("Grounds as clean as the lobby?","Green Care keeps entrances, beds and lots looking managed.","Commercial Grounds Care","commercial-grounds-care-washington-dc.html")),
+ (("lead-safe",), ("Deep clean after lead-safe work.","A thorough cleaning finishes a lead-safe renovation properly.","Deep Cleaning","deep-cleaning-washington-dc.html")),
+ (("property-turnover","vacant-property","rowhouse","home-renovations"), ("Start with the cleanout.","Haul It All empties the property so renovation can start on day one.","House Cleanouts","house-cleanouts-washington-dc.html")),
+ (("commercial-buildouts",), ("Buildout done? Clean to open.","Post-construction cleaning gets the space ready for customers.","Post-Construction Cleaning","post-construction-cleaning-washington-dc.html")),
+]
+def _services(skin):
+    cfg = DIVISIONS[skin]; out, seen = [], set()
+    for label, url in cfg["menu"]:
+        if label.startswith("SUB:") and url not in seen:
+            seen.add(url); out.append((label[4:], url))
+    return out
+def _division_of(fname, s):
+    if fname in HUBS: return HUBS[fname]["skin"]
+    if fname in PRIMARY_DIVISION: return PRIMARY_DIVISION[fname]
+    m = re.search(r'skin-([a-z]+)', s)
+    if m and m.group(1) in DIVISIONS: return m.group(1)
+    for skin in DIVISIONS:
+        if any(u == fname for _, u in _services(skin)): return skin
+    return "ldc"
+def upsell_loop_html(fname, s):
+    skin = _division_of(fname, s)
+    svcs = _services(skin)
+    urls = [u for _, u in svcs]
+    if fname in urls:
+        nxt = svcs[(urls.index(fname) + 1) % len(svcs)]
+    else:
+        nxt = svcs[0]
+    cross = CROSS[skin]
+    for keys, val in CROSS_OVERRIDES:
+        if any(k in fname for k in keys) and val[3] != fname:
+            cross = val; break
+    if cross[3] == fname: cross = CROSS[skin]
+    div_name = DIVISIONS[skin]["name"]
+    strip = "".join(f'<a href="{u}">{n}</a>' for n, u in HUB_STRIP)
+    return ('<section class="upsell-loop" data-upsell-loop aria-label="Next steps">'
+      '<small>Keep it moving</small><h2>Pair it. Bundle it. One estimate.</h2>'
+      '<div class="upsell-loop__grid">'
+      f'<a class="upsell-card" data-upsell-from="{fname}" data-upsell-to="{nxt[1]}" href="{nxt[1]}">'
+      f'<span class="upsell-card__k">Next at {div_name}</span><strong>{nxt[0]}</strong>'
+      '<span>Most jobs need a second step — see the service that usually follows.</span>'
+      '<em>See it →</em></a>'
+      f'<a class="upsell-card" data-upsell-from="{fname}" data-upsell-to="{cross[3]}" href="{cross[3]}">'
+      f'<span class="upsell-card__k">Bundle it</span><strong>{cross[0]}</strong>'
+      f'<span>{cross[1]}</span><em>{cross[2]} →</em></a>'
+      f'<a class="upsell-card upsell-card--cta" data-upsell-from="{fname}" data-upsell-to="estimate" '
+      f'href="{JOBBER}" target="_blank" rel="noopener">'
+      '<span class="upsell-card__k">One estimate</span><strong>Bundle every trade into one visit</strong>'
+      '<span>One point of contact for carpentry, stairs, hauling, landscaping and cleaning.</span>'
+      '<em>Get Estimate →</em></a></div>'
+      f'<nav class="upsell-loop__hubs" aria-label="All LDC companies">{strip}</nav></section>')
+
+def apply_upsell_loop():
+    changed = []
+    for p in sorted(Path(".").glob("*.html")):
+        if p.name == "curved-stairs-washington-dc.html": continue  # redirect stub
+        s = orig = p.read_text(errors="ignore")
+        s = re.sub(r'<section class="upsell-loop".*?</section>', '', s, flags=re.S)
+        block = upsell_loop_html(p.name, s)
+        m = re.search(r'<section><small>More [^<]*services</small>', s)
+        if m: s = s[:m.start()] + block + s[m.start():]
+        elif '</main>' in s: s = s.replace('</main>', block + '</main>', 1)
+        elif '<footer' in s: s = s.replace('<footer', block + '<footer', 1)
+        else: s = s + block
+        s = re.sub(r'template\.css\?v=[\w]+', 'template.css?v=20261217upsellloop', s)
+        if s != orig:
+            p.write_text(s); changed.append(p.name)
+    print(f"upsell loop: {len(changed)} pages updated")
+
+if __name__ == "__main__" and "--upsell-loop" in sys.argv:
+    apply_upsell_loop()
+    raise SystemExit
+
 if __name__ == "__main__" and "--division-context" in sys.argv:
     apply_division_context()
     raise SystemExit
@@ -390,3 +496,102 @@ for fname, cfg in HUBS.items():
     print(f'{fname}: {orig_len}->{len(s)} bytes, style blocks {orig_styles}->{s.count("<style")} '
           f'(stripped {removed}), menu items {len(cfg["menu"])}')
 print("done")
+
+# --- Green Care pricing (Lawrence approved Option A value Dec 17 2026) -----
+# Packet Option A incomplete: derived ~10% under Claude Option B, anchors
+# crew $130/hr, mowing $55 (1/4 acre weekly), mulch $140/cu yd. All "from".
+GREEN_PRICES = [
+ ("Minimum service visit","from $135","Recurring mowing at grid below; travel 20-40 min +$20/visit"),
+ ("Lawn Mowing — weekly","from $45 small · $55 ¼ acre · $85 ½ acre · $125 1 acre","Mow, trim, edge, blow"),
+ ("Lawn Mowing — biweekly / one-time","from $55/$70/$105/$155 · one-time from $90/$105/$130/$170","By size above; overgrown 1.5-2×"),
+ ("Yard Cleanup","from $175 · typical $265-$445","$130/crew-hour + $60/load debris"),
+ ("Mulch Installation","from $140/cu yd installed","3 cu yd minimum ($420); dyed +$10/yd"),
+ ("Aeration & Overseeding","aeration from $16/1,000 sq ft ($150 min) · combo from $45/1,000 sq ft ($295 min)","¼ acre combo typically ~$450"),
+ ("Hedge Trimming","from $175/visit · $27/10 ft","Includes haul-away; tall hedges quoted"),
+ ("Leaf Removal","from $175 · ¼ acre typically $315-$585","$130/crew-hour + $60/load; each pass separate"),
+ ("Fall Cleanup","from $265 small · $445 ¼ acre · $715 ½ acre","Leaves, beds, cutback"),
+ ("Spring Cleanup","from $225 small · $355 ¼ acre · $585 ½ acre","Debris, beds, first mow"),
+ ("Flower Beds","from $6.50/sq ft ($630 min)","Plants priced separately by selection"),
+ ("Shrubs & Native Plants","installed from $30 / $85 / $225 / $385","1-gal / 3-gal / 7-gal / 15-gal"),
+ ("Sod Installation","from $1.45/sq ft prepared · $3.00/sq ft full resod","$1,080 minimum"),
+ ("Landscape Design","consult from $135 (credited) · concept from $765 · full plan $1,620-$3,150","Designer plans, not licensed landscape architecture"),
+ ("Garden Maintenance","from $65/hour","One gardener, 2-hour minimum; crew $130/hour"),
+ ("Container Gardens","from $115 small · $205 medium · $355 large","Seasonal refresh from $85-$205"),
+ ("Lawn Restoration","from $99/1,000 sq ft ($765 min)","Aerate, seed, topdress program"),
+ ("Commercial Grounds Care","from $520-$675/mo under ½ acre · $945-$1,305/mo ½-1 acre","1-3 acres from $1,035-$1,395/acre/mo"),
+ ("Apartment & HOA Landscaping","from $900-$1,215/acre/mo over 3 acres","Scope set by site walk"),
+ ("Rental Yard Care","mowing grid above · turnover from $315 small / $495 ¼ acre","Rush service +25%"),
+ ("Seasonal Plans (¼ acre)","Essentials from $195/mo · Complete from $315/mo · Estate from $520/mo","12-month equal payments; final scope confirmed first"),
+]
+GREEN_SERVICE_FILES = {
+ "lawn-mowing-washington-dc.html":1,"yard-cleanup-washington-dc.html":3,
+ "mulch-installation-washington-dc.html":4,"commercial-grounds-care-washington-dc.html":17,
+ "aeration-overseeding-washington-dc.html":5,"hedge-trimming-washington-dc.html":6,
+ "leaf-removal-washington-dc.html":7,"fall-cleanup-washington-dc.html":8,
+ "spring-cleanup-washington-dc.html":9,"flower-beds-washington-dc.html":10,
+ "shrubs-native-plants-washington-dc.html":11,"sod-installation-washington-dc.html":12,
+ "landscape-design-washington-dc.html":13,"garden-maintenance-washington-dc.html":14,
+ "container-gardens-washington-dc.html":15,"lawn-restoration-washington-dc.html":16,
+ "apartment-hoa-landscaping-washington-dc.html":18,"rental-yard-care-washington-dc.html":19,
+}
+def _green_table(rows):
+    trs="".join(f'<tr><th scope="row" style="text-align:left;padding:10px;border-bottom:1px solid #cfe0c8">{a}</th><td style="padding:10px;border-bottom:1px solid #cfe0c8"><strong>{b}</strong><br><small>{c}</small></td></tr>' for a,b,c in rows)
+    return f'<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;background:#fff;color:#143c29"><tbody>{trs}</tbody></table></div>'
+def _green_section(rows, full=False):
+    note='<p><a href="green-care-landscaping-washington-dc.html#pricing"><strong>See full Green Care price list →</strong></a></p>' if not full else ''
+    return ('<section id="pricing" data-green-pricing style="padding:28px 6%;background:#eef6e6;color:#143c29">'
+      '<small>Green Care pricing</small><h2>Green Care Prices</h2>'
+      '<p><strong>From $45 mowing · $135 minimum visit · mulch from $140/cu yd.</strong> '
+      'Starting-at prices for Washington, DC, Maryland &amp; Northern Virginia. Final price confirmed before work begins.</p>'
+      + _green_table(rows) + note + '</section>')
+def apply_green_pricing():
+    import json as _json
+    files=["green-care-landscaping-washington-dc.html","landscaping-washington-dc.html"]+list(GREEN_SERVICE_FILES)
+    for fname in files:
+        p=Path(fname); s=orig=p.read_text(errors="ignore")
+        s=re.sub(r'<section id="pricing" data-green-pricing.*?</section>','',s,flags=re.S)
+        s=re.sub(r'<script type="application/ld\+json" data-green-pricing-schema>.*?</script>','',s,flags=re.S)
+        s=re.sub(r'<details data-green-price-faq>.*?</details>','',s,flags=re.S)
+        full = fname in ("green-care-landscaping-washington-dc.html","landscaping-washington-dc.html")
+        rows = GREEN_PRICES if full else [GREEN_PRICES[0],GREEN_PRICES[GREEN_SERVICE_FILES[fname]]]
+        if fname=="lawn-mowing-washington-dc.html": rows=[GREEN_PRICES[0],GREEN_PRICES[1],GREEN_PRICES[2],GREEN_PRICES[20]]
+        block=_green_section(rows,full)
+        # front/center: right after hero
+        m=re.search(r'(<div class=hero>.*?</div>\s*)',s,flags=re.S)
+        if fname=="green-care-landscaping-washington-dc.html" and m:
+            s=s[:m.end()]+block+s[m.end():]
+        else:
+            m2=re.search(r'(<section class="hero">.*?</section>)',s,flags=re.S)
+            if m2: s=s[:m2.end()]+block+s[m2.end():]
+            elif '<section class="service-page">' in s: s=s.replace('<section class="service-page">',block+'<section class="service-page">',1)
+            elif '</main>' in s: s=s.replace('</main>',block+'</main>',1)
+        # hero See Prices button
+        if 'See Prices — from $45' not in s:
+            btn='<a href="#pricing" style="display:inline-block;background:#d3ed91;color:#143c29;font-weight:800;padding:14px 22px;text-decoration:none;border-radius:3px">See Prices — from $45</a>'
+            if '<div class=row></div>' in s: s=s.replace('<div class=row></div>',f'<div class=row>{btn}</div>',1)
+            elif '<div class="actions">' in s: s=s.replace('<div class="actions">',f'<div class="actions">{btn}',1)
+            elif '<div class="hero__ctas">' in s: s=s.replace('<div class="hero__ctas">',f'<div class="hero__ctas">{btn}',1)
+        # menu Pricing
+        if '>Pricing</a>' not in s:
+            if '<a href="#about">How It Works</a>' in s: s=s.replace('<a href="#about">How It Works</a>','<a href="#pricing">Pricing</a><a href="#about">How It Works</a>',1)
+            elif '<a href="#faq">FAQs</a>' in s: s=s.replace('<a href="#faq">FAQs</a>','<a href="#pricing">Pricing</a><a href="#faq">FAQs</a>',1)
+        # sticky Prices
+        if '>Prices</a>' not in s:
+            s=re.sub(r'(<a href="tel:\+12029469600"[^>]*>Call Now</a>)',r'\1<a href="#pricing">Prices</a>',s,count=1)
+        # FAQ
+        faq='<details data-green-price-faq><summary>How much does Green Care charge?</summary><p>Mowing starts from $45, standard ¼-acre weekly mowing from $55, mulch from $140 per cubic yard installed, and most other visits have a $135 minimum. See the <a href="#pricing">price list</a>; final price is confirmed before work begins.</p></details>'
+        if '<section id="faq">' in s:
+            i=s.find('<section id="faq">'); j=s.find('</section>',i)
+            if j>0: s=s[:j]+faq+s[j:]
+        # schema hub/full
+        if full:
+            offers=[{"@type":"Offer","name":a,"priceSpecification":{"@type":"PriceSpecification","priceCurrency":"USD","description":b}} for a,b,c in GREEN_PRICES]
+            schema={"@context":"https://schema.org","@graph":[
+              {"@type":"LandscapingBusiness","name":"Green Care Landscaping","url":"https://lawrencedevelopment.com/green-care-landscaping-washington-dc.html","telephone":"+1-202-946-9600","priceRange":"$45-$3,150","areaServed":["Washington, DC","Maryland","Northern Virginia"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Green Care Landscaping prices","itemListElement":offers}},
+              {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does landscaping cost in Washington, DC?","acceptedAnswer":{"@type":"Answer","text":"Green Care mowing starts from $45, 1/4-acre weekly mowing from $55, mulch from $140 per cubic yard installed, with a $135 minimum for most other visits. Final price is confirmed before work begins."}}]}]}
+            tag=f'<script type="application/ld+json" data-green-pricing-schema>{_json.dumps(schema)}</script>'
+            s=s.replace('</title>','</title>'+tag,1)
+        s=re.sub(r'template\.css\?v=[\w]+','template.css?v=20261217greenprices',s)
+        if s!=orig: p.write_text(s); print("green pricing",fname)
+if __name__=="__main__" and "--green-pricing" in sys.argv:
+    apply_green_pricing(); raise SystemExit

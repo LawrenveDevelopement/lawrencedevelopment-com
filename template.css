@@ -511,3 +511,20 @@ article .haul-pricing{padding:0 0 8px}
 article .haul-pricing__table{min-width:0}
 article .haul-pricing__table th,article .haul-pricing__table td{padding:10px 8px}
 @media(max-width:480px){.haul-pricing__table th,.haul-pricing__table td{padding:10px 8px}.haul-pricing__table td:last-child{font-size:18px}}
+/* Upsell loop (Lawrence Dec 17 2026): next-service + bundle + one-estimate cards */
+.upsell-loop{background:#181510;color:#fff;padding:44px 6%}
+.upsell-loop small{letter-spacing:2px;text-transform:uppercase;font-size:12px;font-weight:bold;color:#f6af50}
+.upsell-loop h2{color:#fff;margin:10px 0 20px}
+.upsell-loop__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.upsell-card{display:flex;flex-direction:column;gap:8px;background:#221e18;border:1px solid #4a3f2c;border-radius:14px;padding:20px;color:#fff;text-decoration:none}
+.upsell-card:hover,.upsell-card:focus-visible{border-color:#f6af50}
+.upsell-card__k{letter-spacing:2px;text-transform:uppercase;font-size:11px;font-weight:bold;color:#f6af50}
+.upsell-card strong{font-size:21px;line-height:1.25}
+.upsell-card span{color:#e8e0d0}
+.upsell-card em{font-style:normal;font-weight:bold;color:#f6af50;margin-top:auto}
+.upsell-card--cta{background:#f6af50;color:#181510;border-color:#f6af50}
+.upsell-card--cta .upsell-card__k,.upsell-card--cta em{color:#181510}
+.upsell-card--cta span{color:#3a2c14}
+.upsell-loop__hubs{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:22px}
+.upsell-loop__hubs a{color:#f6af50;font-weight:bold;text-decoration:none}
+@media(max-width:800px){.upsell-loop__grid{grid-template-columns:1fr}.upsell-loop{padding:36px 6% 96px}}
