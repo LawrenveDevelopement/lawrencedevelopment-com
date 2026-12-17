@@ -497,31 +497,30 @@ for fname, cfg in HUBS.items():
           f'(stripped {removed}), menu items {len(cfg["menu"])}')
 print("done")
 
-# --- Green Care pricing (Lawrence approved Option A value Dec 17 2026) -----
-# Packet Option A incomplete: derived ~10% under Claude Option B, anchors
-# crew $130/hr, mowing $55 (1/4 acre weekly), mulch $140/cu yd. All "from".
+# --- Green Care pricing (Lawrence approved Option B Dec 17 2026, supersedes A) -----
+# Exact Option B prices from Lawrence Dec 17 2026.
 GREEN_PRICES = [
- ("Minimum service visit","from $135","Recurring mowing at grid below; travel 20-40 min +$20/visit"),
- ("Lawn Mowing — weekly","from $45 small · $55 ¼ acre · $85 ½ acre · $125 1 acre","Mow, trim, edge, blow"),
- ("Lawn Mowing — biweekly / one-time","from $55/$70/$105/$155 · one-time from $90/$105/$130/$170","By size above; overgrown 1.5-2×"),
- ("Yard Cleanup","from $175 · typical $265-$445","$130/crew-hour + $60/load debris"),
- ("Mulch Installation","from $140/cu yd installed","3 cu yd minimum ($420); dyed +$10/yd"),
- ("Aeration & Overseeding","aeration from $16/1,000 sq ft ($150 min) · combo from $45/1,000 sq ft ($295 min)","¼ acre combo typically ~$450"),
- ("Hedge Trimming","from $175/visit · $27/10 ft","Includes haul-away; tall hedges quoted"),
- ("Leaf Removal","from $175 · ¼ acre typically $315-$585","$130/crew-hour + $60/load; each pass separate"),
- ("Fall Cleanup","from $265 small · $445 ¼ acre · $715 ½ acre","Leaves, beds, cutback"),
- ("Spring Cleanup","from $225 small · $355 ¼ acre · $585 ½ acre","Debris, beds, first mow"),
- ("Flower Beds","from $6.50/sq ft ($630 min)","Plants priced separately by selection"),
- ("Shrubs & Native Plants","installed from $30 / $85 / $225 / $385","1-gal / 3-gal / 7-gal / 15-gal"),
- ("Sod Installation","from $1.45/sq ft prepared · $3.00/sq ft full resod","$1,080 minimum"),
- ("Landscape Design","consult from $135 (credited) · concept from $765 · full plan $1,620-$3,150","Designer plans, not licensed landscape architecture"),
- ("Garden Maintenance","from $65/hour","One gardener, 2-hour minimum; crew $130/hour"),
- ("Container Gardens","from $115 small · $205 medium · $355 large","Seasonal refresh from $85-$205"),
- ("Lawn Restoration","from $99/1,000 sq ft ($765 min)","Aerate, seed, topdress program"),
- ("Commercial Grounds Care","from $520-$675/mo under ½ acre · $945-$1,305/mo ½-1 acre","1-3 acres from $1,035-$1,395/acre/mo"),
- ("Apartment & HOA Landscaping","from $900-$1,215/acre/mo over 3 acres","Scope set by site walk"),
- ("Rental Yard Care","mowing grid above · turnover from $315 small / $495 ¼ acre","Rush service +25%"),
- ("Seasonal Plans (¼ acre)","Essentials from $195/mo · Complete from $315/mo · Estate from $520/mo","12-month equal payments; final scope confirmed first"),
+ ("Minimum service visit","$150","Recurring mowing at grid below; travel 20-40 min +$20/visit"),
+ ("Lawn Mowing — weekly","$50 small · $65 ¼ acre · $95 ½ acre · $140 1 acre","Mow, trim, edge, blow"),
+ ("Lawn Mowing — biweekly / one-time","biweekly $60/$80/$115/$170 · one-time $100/$115/$145/$190","By size above; overgrown 1.5-2×"),
+ ("Yard Cleanup","$145/crew-hour + $65/load · $195 minimum · typical $295-$495","Debris load priced before work"),
+ ("Mulch Installation","$155/cu yd installed","3 cu yd minimum ($465)"),
+ ("Aeration & Overseeding","aeration $18/1,000 sq ft ($165 min) · combo $50/1,000 sq ft ($325 min)","¼ acre combo typically ~$500"),
+ ("Hedge Trimming","$30/10 ft · $195 minimum","Includes haul-away; tall hedges quoted"),
+ ("Leaf Removal","$145/crew-hour + $65/load · ¼ acre typically $350-$650","Each pass separate"),
+ ("Fall Cleanup","$295 small · $495 ¼ acre · $795 ½ acre","Leaves, beds, cutback"),
+ ("Spring Cleanup","$250 small · $395 ¼ acre · $650 ½ acre","Debris, beds, first mow"),
+ ("Flower Beds","$7/sq ft ($700 min)","Plants priced separately by selection"),
+ ("Shrubs & Native Plants","installed $35 / $95 / $250 / $425","1-gal / 3-gal / 7-gal / 15-gal"),
+ ("Sod Installation","$1.60/sq ft prepared · $3.35/sq ft full resod","$1,200 minimum"),
+ ("Landscape Design","consult $150 (credited) · concept $850 · full plan $1,800-$3,500","Designer plans, not licensed landscape architecture"),
+ ("Garden Maintenance","$75/hour","One gardener, 2-hour minimum"),
+ ("Container Gardens","$125 small · $225 medium · $395 large","Seasonal refresh $95-$225"),
+ ("Lawn Restoration","$110/1,000 sq ft ($850 min)","Aerate, seed, topdress program"),
+ ("Commercial Grounds Care","$575-$750/mo under ½ acre · $1,050-$1,450/mo ½-1 acre","1-3 acres $1,150-$1,550/acre/mo"),
+ ("Apartment & HOA Landscaping","$1,000-$1,350/acre/mo over 3 acres","Scope set by site walk"),
+ ("Rental Yard Care","mowing grid above · turnover $350-$550","Rush service +25%"),
+ ("Seasonal Plans (¼ acre)","Essentials $215/mo · Complete $350/mo · Estate $580/mo","12-month equal payments; final scope confirmed first"),
 ]
 GREEN_SERVICE_FILES = {
  "lawn-mowing-washington-dc.html":1,"yard-cleanup-washington-dc.html":3,
@@ -541,8 +540,8 @@ def _green_section(rows, full=False):
     note='<p style="color:#143c29"><a href="green-care-landscaping-washington-dc.html#pricing"><strong>See full Green Care price list →</strong></a></p>' if not full else ''
     return ('<section id="pricing" data-green-pricing style="padding:28px 6%;background:#eef6e6;color:#143c29">'
       '<small style="color:#245736">Green Care pricing</small><h2 style="color:#143c29">Green Care Prices</h2>'
-      '<p style="color:#143c29"><strong>From $45 mowing · $135 minimum visit · mulch from $140/cu yd.</strong> '
-      'Starting-at prices for Washington, DC, Maryland &amp; Northern Virginia. Final price confirmed before work begins.</p>'
+      '<p style="color:#143c29"><strong>Mowing from $50 · $150 minimum visit · mulch $155/cu yd.</strong> '
+      'Prices for Washington, DC, Maryland &amp; Northern Virginia. Final price confirmed before work begins.</p>'
       + _green_table(rows) + note + '</section>')
 def apply_green_pricing():
     import json as _json
@@ -566,8 +565,9 @@ def apply_green_pricing():
             elif '<section class="service-page">' in s: s=s.replace('<section class="service-page">',block+'<section class="service-page">',1)
             elif '</main>' in s: s=s.replace('</main>',block+'</main>',1)
         # hero See Prices button
-        if 'See Prices — from $45' not in s:
-            btn='<a href="#pricing" style="display:inline-block;background:#d3ed91;color:#143c29;font-weight:800;padding:14px 22px;text-decoration:none;border-radius:3px">See Prices — from $45</a>'
+        s=s.replace('See Prices — from $45','See Prices — from $50')
+        if 'See Prices — from $50' not in s:
+            btn='<a href="#pricing" style="display:inline-block;background:#d3ed91;color:#143c29;font-weight:800;padding:14px 22px;text-decoration:none;border-radius:3px">See Prices — from $50</a>'
             if '<div class=row></div>' in s: s=s.replace('<div class=row></div>',f'<div class=row>{btn}</div>',1)
             elif '<div class="actions">' in s: s=s.replace('<div class="actions">',f'<div class="actions">{btn}',1)
             elif '<div class="hero__ctas">' in s: s=s.replace('<div class="hero__ctas">',f'<div class="hero__ctas">{btn}',1)
@@ -579,19 +579,21 @@ def apply_green_pricing():
         if '>Prices</a>' not in s:
             s=re.sub(r'(<a href="tel:\+12029469600"[^>]*>Call Now</a>)',r'\1<a href="#pricing">Prices</a>',s,count=1)
         # FAQ
-        faq='<details data-green-price-faq><summary>How much does Green Care charge?</summary><p>Mowing starts from $45, standard ¼-acre weekly mowing from $55, mulch from $140 per cubic yard installed, and most other visits have a $135 minimum. See the <a href="#pricing">price list</a>; final price is confirmed before work begins.</p></details>'
+        faq='<details data-green-price-faq><summary>How much does Green Care charge?</summary><p>Mowing starts at $50, standard ¼-acre weekly mowing is $65, mulch is $155 per cubic yard installed, and most other visits have a $150 minimum. See the <a href="#pricing">price list</a>; final price is confirmed before work begins.</p></details>'
         if '<section id="faq">' in s:
             i=s.find('<section id="faq">'); j=s.find('</section>',i)
             if j>0: s=s[:j]+faq+s[j:]
+        elif full:
+            s=s.replace(block,block+'<section id="faq" style="padding:8px 6% 28px;background:#eef6e6;color:#143c29">'+faq+'</section>',1)
         # schema hub/full
         if full:
             offers=[{"@type":"Offer","name":a,"priceSpecification":{"@type":"PriceSpecification","priceCurrency":"USD","description":b}} for a,b,c in GREEN_PRICES]
             schema={"@context":"https://schema.org","@graph":[
-              {"@type":"LandscapingBusiness","name":"Green Care Landscaping","url":"https://lawrencedevelopment.com/green-care-landscaping-washington-dc.html","telephone":"+1-202-946-9600","priceRange":"$45-$3,150","areaServed":["Washington, DC","Maryland","Northern Virginia"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Green Care Landscaping prices","itemListElement":offers}},
-              {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does landscaping cost in Washington, DC?","acceptedAnswer":{"@type":"Answer","text":"Green Care mowing starts from $45, 1/4-acre weekly mowing from $55, mulch from $140 per cubic yard installed, with a $135 minimum for most other visits. Final price is confirmed before work begins."}}]}]}
+              {"@type":"LandscapingBusiness","name":"Green Care Landscaping","url":"https://lawrencedevelopment.com/green-care-landscaping-washington-dc.html","telephone":"+1-202-946-9600","priceRange":"$50-$3,500","areaServed":["Washington, DC","Maryland","Northern Virginia"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Green Care Landscaping prices","itemListElement":offers}},
+              {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does landscaping cost in Washington, DC?","acceptedAnswer":{"@type":"Answer","text":"Green Care mowing starts at $50, 1/4-acre weekly mowing is $65, mulch is $155 per cubic yard installed, with a $150 minimum for most other visits. Final price is confirmed before work begins."}}]}]}
             tag=f'<script type="application/ld+json" data-green-pricing-schema>{_json.dumps(schema)}</script>'
             s=s.replace('</title>','</title>'+tag,1)
-        s=re.sub(r'template\.css\?v=[\w]+','template.css?v=20261217greenprices',s)
+        s=re.sub(r'template\.css\?v=[\w]+','template.css?v=20261217greenB',s)
         if s!=orig: p.write_text(s); print("green pricing",fname)
 if __name__=="__main__" and "--green-pricing" in sys.argv:
     apply_green_pricing(); raise SystemExit
