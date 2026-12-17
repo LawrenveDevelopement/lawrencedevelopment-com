@@ -2,7 +2,9 @@
 """Apply the one-template rebuild to the 7 hubs. Branch: template-rebuild.
 Haul It All pricing section (#pricing, $135 minimum, 3% under 1-800-GOT-JUNK prices + load prices, Dec 17 2026)
 lives in haul-it-all-washington-dc.html body and is preserved by this rebuild
-(only #work/#services sections are stripped); menu carries Pricing -> #pricing."""
+(only #work/#services sections are stripped); menu carries Pricing -> #pricing.
+LOGO RULE (Lawrence Dec 17 2026): every logo/brand mark links to its division hub
+(header/footer/hero); menu Home stays -> index.html (LDC) separately."""
 import re
 from pathlib import Path
 
