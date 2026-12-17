@@ -535,13 +535,13 @@ GREEN_SERVICE_FILES = {
  "apartment-hoa-landscaping-washington-dc.html":18,"rental-yard-care-washington-dc.html":19,
 }
 def _green_table(rows):
-    trs="".join(f'<tr><th scope="row" style="text-align:left;padding:10px;border-bottom:1px solid #cfe0c8">{a}</th><td style="padding:10px;border-bottom:1px solid #cfe0c8"><strong>{b}</strong><br><small>{c}</small></td></tr>' for a,b,c in rows)
+    trs="".join(f'<tr><th scope="row" style="color:#143c29;text-align:left;padding:10px;border-bottom:1px solid #cfe0c8">{a}</th><td style="color:#143c29;padding:10px;border-bottom:1px solid #cfe0c8"><strong>{b}</strong><br><small>{c}</small></td></tr>' for a,b,c in rows)
     return f'<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;background:#fff;color:#143c29"><tbody>{trs}</tbody></table></div>'
 def _green_section(rows, full=False):
-    note='<p><a href="green-care-landscaping-washington-dc.html#pricing"><strong>See full Green Care price list →</strong></a></p>' if not full else ''
+    note='<p style="color:#143c29"><a href="green-care-landscaping-washington-dc.html#pricing"><strong>See full Green Care price list →</strong></a></p>' if not full else ''
     return ('<section id="pricing" data-green-pricing style="padding:28px 6%;background:#eef6e6;color:#143c29">'
-      '<small>Green Care pricing</small><h2>Green Care Prices</h2>'
-      '<p><strong>From $45 mowing · $135 minimum visit · mulch from $140/cu yd.</strong> '
+      '<small style="color:#245736">Green Care pricing</small><h2 style="color:#143c29">Green Care Prices</h2>'
+      '<p style="color:#143c29"><strong>From $45 mowing · $135 minimum visit · mulch from $140/cu yd.</strong> '
       'Starting-at prices for Washington, DC, Maryland &amp; Northern Virginia. Final price confirmed before work begins.</p>'
       + _green_table(rows) + note + '</section>')
 def apply_green_pricing():
