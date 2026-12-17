@@ -638,3 +638,23 @@ html body.skin-haul main .haul-pricing .hp-links{color:#33424a}
 html body.skin-haul main .haul-pricing .hp-links a{color:#0b5a73}
 html body.skin-haul main .haul-pricing .hp-card{background:#fff;color:#181510}
 html body.skin-haul main .haul-pricing .hp-card--full{background:#fffaf0}
+
+/* Optimal one hero + no left-cut text (Lawrence Dec 17 2026 screenshot:
+   hub hero showed 3x — two t-hero-img plus inline .hero:after background;
+   section text clipped at left edge). Exactly one hero image, text below
+   it, every section padded inside the viewport. */
+body.skin-optimal{overflow-x:clip}
+body.skin-optimal main{overflow-x:clip;max-width:100%}
+body.skin-optimal .hero::before,body.skin-optimal .hero::after{
+  content:none!important;background:none!important;display:none!important}
+body.skin-optimal .hero{background-image:none!important;padding:0 0 26px;margin:0}
+body.skin-optimal .hero img.t-hero-img,body.skin-optimal .hero img.hero-img{
+  display:block;width:100%;max-width:100%;height:auto;margin:0 0 22px}
+body.skin-optimal .hero>*:not(img){margin-left:6%;margin-right:6%;max-width:88%}
+body.skin-optimal.svc-page .hero>div{margin:0;max-width:100%;padding:0 6%}
+body.skin-optimal main>section{padding-left:6%;padding-right:6%;box-sizing:border-box;max-width:100%}
+body.skin-optimal .grid,body.skin-optimal .grid>*,body.skin-optimal article,
+body.skin-optimal details{min-width:0;max-width:100%;box-sizing:border-box}
+body.skin-optimal main h1{font-size:clamp(34px,10.5vw,64px);overflow-wrap:break-word}
+body.skin-optimal main h2,body.skin-optimal main h3,body.skin-optimal main p{
+  overflow-wrap:break-word;max-width:100%}

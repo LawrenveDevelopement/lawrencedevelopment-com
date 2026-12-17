@@ -776,3 +776,20 @@ def apply_haul_hero_pricing():
     print(f"haul-hero-pricing: {len(changed)} pages updated {changed}")
 if __name__=="__main__" and "--haul-hero-pricing" in sys.argv:
     apply_haul_hero_pricing(); raise SystemExit
+
+# --- Optimal one hero + padding (Lawrence Dec 17 2026) ---
+# Hub hero repeated 3x (2 t-hero-img + inline .hero:after bg, killed in
+# template.css); text clipped left. Dedupe hero imgs, cache-bust. Idempotent.
+def apply_optimal_hero():
+    changed=[]
+    for p in sorted(Path(".").glob("*.html")):
+        s=orig=p.read_text(errors="ignore")
+        m=re.search(r'<body[^>]*>',s)
+        if not m or 'skin-optimal' not in m.group(0): continue
+        s=re.sub(r'(<img class="t-hero-img"[^>]*>)(?:\s*\1)+',r'\1',s)
+        s=re.sub(r'(<main>)<img class="t-hero-img"[^>]*>(<div class="hero">)',r'\1\2',s)
+        s=re.sub(r'template\.css\?v=[\w]+','template.css?v=20261217optimalhero',s)
+        if s!=orig: p.write_text(s); changed.append(p.name)
+    print(f"optimal-hero: {len(changed)} pages updated {changed}")
+if __name__=="__main__" and "--optimal-hero" in sys.argv:
+    apply_optimal_hero(); raise SystemExit
