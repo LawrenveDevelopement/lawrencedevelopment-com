@@ -221,7 +221,7 @@ for fname, cfg in HUBS.items():
     else:
         s = s.replace("<main", f'<body class="skin-{cfg["skin"]}"><main', 1)
     # 7. Inject template.css after <head...> or before </title> area
-    link = '<link rel="stylesheet" href="template.css?v=20261217gotjunk3">'
+    link = '<link rel="stylesheet" href="template.css?v=20261217pricesfront">'
     if "</head>" in s:
         s = s.replace("</head>", link + "</head>", 1)
     else:
