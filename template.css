@@ -551,3 +551,54 @@ article .haul-pricing__table th,article .haul-pricing__table td{padding:10px 8px
 .upsell-loop__hubs{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:22px}
 .upsell-loop__hubs a{color:#f6af50;font-weight:bold;text-decoration:none}
 @media(max-width:800px){.upsell-loop__grid{grid-template-columns:1fr}.upsell-loop{padding:36px 6% 96px}}
+
+/* Woody pricing professional (Lawrence Dec 17 2026 screenshot) */
+.woody-pricing{background:linear-gradient(180deg,#fffdf8,#fff);color:#181510;padding:48px 6% 56px}
+.wp-inner{max-width:1080px;margin:0 auto}
+.wp-eyebrow{letter-spacing:2.5px;text-transform:uppercase;font-size:12px;font-weight:800;color:#9a5b12;margin:0 0 10px}
+.woody-pricing h2{font-size:clamp(30px,6vw,46px);line-height:1.12;margin:0 0 14px;color:#181510}
+.wp-lead{font-size:17px;line-height:1.65;color:#3a2c14;max-width:760px;margin:0 0 26px}
+.wp-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 30px}
+.wp-card{display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid #e7dcc8;border-top:4px solid #f6af50;border-radius:16px;padding:18px;box-shadow:0 8px 24px rgba(24,21,16,.07)}
+.wp-card__label{font-size:13px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#6b4d1f}
+.wp-card__price{font-size:28px;font-weight:900;line-height:1.1;color:#181510}
+.wp-card__note{font-size:14px;line-height:1.45;color:#5c4a2e}
+.wp-details{background:#fff;border:1px solid #e7dcc8;border-radius:18px;padding:6px 20px 20px;box-shadow:0 10px 30px rgba(24,21,16,.06)}
+.wp-details summary{display:flex;justify-content:space-between;align-items:center;gap:14px;cursor:pointer;padding:18px 2px;font-size:20px;font-weight:900;color:#181510;list-style:none}
+.wp-details summary::-webkit-details-marker{display:none}
+.wp-details summary::after{content:"+";font-size:26px;color:#9a5b12;flex:none}
+.wp-details[open] summary::after{content:"–"}
+.wp-details__hint{margin-left:auto;font-size:13px;font-weight:700;color:#8a6d3f}
+.wp-note{font-size:15px;line-height:1.65;color:#3a2c14;margin:4px 0 18px}
+.wp-group{margin:26px 0 0}
+.wp-group h3{font-size:21px;margin:0 0 12px;padding-bottom:8px;border-bottom:3px solid #f6af50;color:#181510}
+.wp-tablewrap{border:1px solid #e7dcc8;border-radius:14px;overflow:hidden}
+.wp-table{width:100%;border-collapse:collapse;background:#fff;color:#181510;font-size:15px}
+.wp-table th,.wp-table td{text-align:left;padding:13px 15px;vertical-align:top;border-bottom:1px solid #efe5d2;line-height:1.5}
+.wp-table thead th{background:#181510;color:#fff;font-size:12px;letter-spacing:1.4px;text-transform:uppercase}
+.wp-table tbody tr:nth-child(even){background:#fffaf0}
+.wp-table tbody th{font-weight:800;width:34%}
+.wp-price{font-weight:900;white-space:nowrap;color:#7a4708;width:16%}
+.wp-scope{color:#4a3a22}
+.wp-fineprint{font-size:13.5px;line-height:1.65;color:#5c4a2e;margin:22px 2px 0}
+/* chat must not cover pricing content: smaller pill, lifted above sticky, page gets bottom clearance */
+body:has(.woody-pricing){padding-bottom:0}
+@media(max-width:800px){.wp-cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){
+ .woody-pricing{padding:36px 5% 120px}
+ .wp-cards{gap:10px}
+ .wp-card{padding:14px}
+ .wp-card__price{font-size:23px}
+ .wp-details{padding:4px 14px 16px}
+ .wp-details__hint{display:none}
+ .wp-table thead{display:none}
+ .wp-table,.wp-table tbody,.wp-table tr,.wp-table th,.wp-table td{display:block;width:auto}
+ .wp-table tr{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:14px 15px;border-bottom:1px solid #efe5d2;background:#fff}
+ .wp-table tbody tr:nth-child(even){background:#fffaf0}
+ .wp-table th,.wp-table td{border:0;padding:0}
+ .wp-table tbody th{font-size:16px;width:auto}
+ .wp-price{font-size:17px;text-align:right;width:auto}
+ .wp-scope{grid-column:1/-1;font-size:14px;margin-top:5px}
+ .wp-scope:empty{display:none}
+ .t-chat{bottom:calc(92px + env(safe-area-inset-bottom))!important;padding:10px 16px!important;font-size:14px!important}
+}
