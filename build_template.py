@@ -645,3 +645,45 @@ def apply_green_pricing():
         if s!=orig: p.write_text(s); print("green pricing",fname)
 if __name__=="__main__" and "--green-pricing" in sys.argv:
     apply_green_pricing(); raise SystemExit
+
+# --- Haul It All chat (Lawrence Dec 17 2026) ---
+# Every skin-haul page: chat pill labeled Haul It All, routing to LDC Page
+# Messenger (existing monitor), above sticky Call/Prices/Get Estimate.
+# Run: python3 build_template.py --haul-chat (idempotent)
+def apply_haul_chat():
+    changed=[]
+    for p in sorted(Path(".").glob("*.html")):
+        s=orig=p.read_text(errors="ignore")
+        m=re.search(r'<body[^>]*>',s)
+        if not m or 'skin-haul' not in m.group(0): continue
+        # relabel existing chat pill(s)
+        def _chat(mm):
+            tag=mm.group(0)
+            tag=re.sub(r'aria-label="[^"]*"','aria-label="Chat with Haul It All on Messenger"',tag)
+            if 'aria-label=' not in tag:
+                tag=tag.replace('class="t-chat"','class="t-chat" aria-label="Chat with Haul It All on Messenger"')
+            tag=tag.replace('Chat with us','Chat with Haul It All')
+            return tag
+        s=re.sub(r'<a[^>]*class="t-chat"[^>]*>.*?</a>',_chat,s,flags=re.S)
+        if 'Chat with Haul It All' not in s:
+            pill=('<a class="t-chat" id="chat-btn" href="https://m.me/61596797514460" '
+                  'target="_blank" rel="noopener" aria-label="Chat with Haul It All on Messenger">Chat with Haul It All</a>')
+            s=s.replace('</body>',pill+'</body>',1) if '</body>' in s else s+pill
+        # hub sticky missing Prices
+        if p.name=="haul-it-all-washington-dc.html" and '>Prices</a>' not in s.split('t-sticky')[-1]:
+            s=s.replace('<div class="t-sticky"><a href="tel:+12029469600">Call Now</a>',
+                        '<div class="t-sticky"><a href="tel:+12029469600">Call Now</a><a href="#pricing">Prices</a>',1)
+        # greeting panel (Lawrence exact auto-reply, Haul pages only;
+        # LDC Page global instant reply NOT changed)
+        s=re.sub(r'<div data-haul-chat-panel.*?</div><script data-haul-chat>.*?</script>','',s,flags=re.S)
+        panel=('<div data-haul-chat-panel hidden style="position:fixed;right:12px;bottom:calc(150px + env(safe-area-inset-bottom));z-index:9999;max-width:min(340px,calc(100vw - 24px));background:#fff;color:#181510;border-radius:18px;box-shadow:0 12px 36px rgba(0,0,0,.35);padding:18px;font-size:16px;line-height:1.45">'
+          '<strong>Haul It All</strong><p style="margin:10px 0">Hi, I\'m Lawrence with Haul It All. We provide junk removal in your area using a 19-cubic-yard truck. If you send us a picture of what needs to be removed, we\'d be happy to provide an estimate. Our pricing is also available online.</p>'
+          '<p style="margin:10px 0"><a href="haul-it-all-washington-dc.html#pricing" style="font-weight:800">See Haul It All pricing</a></p>'
+          '<a href="https://m.me/61596797514460" target="_blank" rel="noopener" style="position:static!important;display:inline-block;background:#3a0a14;color:#fff;font-weight:800;padding:12px 18px;border-radius:40px;text-decoration:none">Send a picture on Messenger</a></div>'
+          '<script data-haul-chat>document.querySelectorAll(".t-chat").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var p=document.querySelector("[data-haul-chat-panel]");if(p)p.hidden=!p.hidden})})</script>')
+        s=s.replace('</body>',panel+'</body>',1) if '</body>' in s else s+panel
+        s=re.sub(r'template\.css\?v=[\w]+','template.css?v=20261217haulchat',s)
+        if s!=orig: p.write_text(s); changed.append(p.name)
+    print(f"haul-chat: {len(changed)} pages updated {changed}")
+if __name__=="__main__" and "--haul-chat" in sys.argv:
+    apply_haul_chat(); raise SystemExit
