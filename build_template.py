@@ -300,7 +300,7 @@ def apply_division_context():
                        lambda m: m.group(1) + re.sub(r'skin-[a-z]+\s*', '', m.group(2)).strip()
                                  + f' skin-{cfg["skin"]}"', s, count=1)
             if 'template.js' not in s:
-                s = s.replace('</body>', '<script src="template.js?v=20261216audit2"></script></body>', 1)
+                s = s.replace('</body>', '<script src="template.js?v=20261217menufix"></script></body>', 1)
         if p.name == "carpentry-drywall-washington-dc.html":
             # Hero presentation matches other Woody's service pages (Lawrence
             # Dec 17 screenshot): full-width heroimg first, eyebrow, H1, lead,
@@ -328,6 +328,52 @@ def apply_division_context():
             p.write_text(s); changed.append(p.name)
     print(f"division-context.js written; {len(changed)} pages updated")
     for c in changed: print(" ", c)
+
+
+# --- Functionality audit fix (Lawrence Dec 17 2026: menu not working) ---
+# Root cause: hub pages loaded template.js 2x (Green 3x); each copy bound a
+# click handler, so one tap opened then instantly closed the menu.
+# template.js now self-guards (window.__tMenuBound); this pass dedupes the
+# script tags, cache-busts, and repairs dead #top/#about/#faq anchors.
+# Run: python3 build_template.py --functionality-fix  (idempotent)
+def apply_functionality_fix():
+    import re as _re
+    from pathlib import Path as _P
+    changed=[]
+    for p in sorted(_P(".").glob("*.html")):
+        s=orig=p.read_text(errors="ignore")
+        seen=[False]
+        def _dedupe(m):
+            if seen[0]: return ""
+            seen[0]=True
+            return '<script src="template.js?v=20261217menufix"></script>'
+        s=_re.sub(r'<script src="template\.js[^"]*"[^>]*></script>', _dedupe, s)
+        _css=[False]
+        def _dcss(m):
+            if _css[0]: return ""
+            _css[0]=True
+            return '<link rel="stylesheet" href="template.css?v=20261217menufix">'
+        s=_re.sub(r'<link rel="stylesheet" href="template\.css[^"]*">', _dcss, s)
+        for _a in ("faq","about","quote","spiral"):
+            if f'href="#{_a}"' in s and f'id="{_a}"' not in s:
+                s2=_re.sub(r'(<section[^>]*class="[^"]*'+_a+r'[^"]*"[^>]*?)>',
+                           r'\1 id="'+_a+'">', s, count=1)
+                if s2==s:
+                    s2=s.replace('<main', f'<span id="{_a}"></span><main', 1)
+                s=s2
+        if p.name=="optimal-cleaning-washington-dc.html" and 'id="quote"' not in s:
+            s=s.replace('<form id="request">','<span id="quote"></span><form id="request">',1)
+        if p.name in ("haul-it-all-washington-dc.html",
+                      "lawrence-grayson-executive-profile.html",
+                      "modern-stairs-work-gallery-washington-dc.html") and "m.me/" not in s:
+            _chat=('<a href="https://m.me/61596797514460" target="_blank" '
+                        'rel="noopener" class="t-chat" aria-label="Chat with Lawrence '
+                        'Development Corporation on Messenger">Chat with us</a>')
+            s=s.replace('</body>',_chat+'</body>',1) if '</body>' in s else s+_chat
+        if 'href="#top"' in s and 'id="top"' not in s:
+            s=_re.sub(r'(<body[^>]*?)>', r'\1 id="top">', s, count=1)
+        if s!=orig: p.write_text(s); changed.append(p.name)
+    print(f"functionality-fix: {len(changed)} pages updated")
 
 # --- Upsell loop (Lawrence Dec 17 2026; ChatGPT/Claude debate) --------------
 # Every page offers ONE relevant next step, never a pile: (1) next service in
@@ -435,6 +481,8 @@ if __name__ == "__main__" and "--upsell-loop" in sys.argv:
     apply_upsell_loop()
     raise SystemExit
 
+if __name__ == "__main__" and "--functionality-fix" in sys.argv:
+    apply_functionality_fix(); sys.exit(0)
 if __name__ == "__main__" and "--division-context" in sys.argv:
     apply_division_context()
     raise SystemExit
@@ -487,7 +535,7 @@ for fname, cfg in HUBS.items():
             s2 = re.sub(r'(<main[^>]*>)', r'\1' + img, s, count=1)
         s = s2
     # 10. Sticky + script before </body> (or append)
-    tail = STICKY + '<script src="template.js?v=20261216audit2"></script>'
+    tail = STICKY + '<script src="template.js?v=20261217menufix"></script>'
     if "</body>" in s:
         s = s.replace("</body>", tail + "</body>", 1)
     else:

@@ -1,5 +1,6 @@
 // One menu behavior for every page: hamburger toggles, press outside closes.
 (function () {
+  if (window.__tMenuBound) return; window.__tMenuBound = true;
   var btn = document.querySelector('.t-menu-btn');
   var menu = document.querySelector('.t-menu');
   if (!btn || !menu) return;
