@@ -842,3 +842,39 @@ def apply_green_pricing_pro():
     print(f"green-pricing-pro: {len(changed)} pages updated {changed}")
 if __name__ == "__main__" and "--green-pricing-pro" in sys.argv:
     apply_green_pricing_pro(); raise SystemExit
+
+# --- OG logo previews per division (Lawrence Dec 17 2026) ---
+# Texted link preview = that division's logo (like LDC homepage), every page.
+# Images: og-<skin>-logo-v1.jpg 1200x1200 logo on white. Idempotent.
+OG_LOGOS = {
+ "ldc": ("ldc-social-preview-v2.jpg", "Lawrence Development Corporation logo"),
+ "green": ("og-green-logo-v1.jpg", "Green Care Landscaping logo"),
+ "woodys": ("og-woodys-logo-v1.jpg", "Woody's Carpentry and Drywall logo"),
+ "haul": ("og-haul-logo-v1.jpg", "Haul It All logo"),
+ "modern": ("og-modern-logo-v1.jpg", "Modern Stairs and Handrails logo"),
+ "optimal": ("og-optimal-logo-v1.jpg", "Optimal Cleaning logo"),
+ "intelligent": ("og-intelligent-logo-v1.jpg", "Intelligent Investment Inc EPA Lead-Safe Certified Firm logo"),
+}
+def apply_og_logos():
+    changed = []
+    for p in sorted(Path(".").glob("*.html")):
+        s = orig = p.read_text(errors="ignore")
+        m = re.search(r'<body[^>]*class="[^"]*skin-([a-z]+)', s)
+        skin = m.group(1) if m else ("modern" if p.name.startswith("curved-stairs") else "ldc")
+        img, alt = OG_LOGOS[skin]
+        url = f"https://lawrencedevelopment.com/{img}"
+        tags = (f'<meta property="og:image" content="{url}">'
+                f'<meta property="og:image:secure_url" content="{url}">'
+                f'<meta property="og:image:type" content="image/jpeg">'
+                f'<meta property="og:image:width" content="1200">'
+                f'<meta property="og:image:height" content="1200">'
+                f'<meta property="og:image:alt" content="{alt}">'
+                f'<meta name="twitter:card" content="summary_large_image">'
+                f'<meta name="twitter:image" content="{url}">')
+        s = re.sub(r'<meta (?:property="og:image(?::[a-z_]+)?"|name="twitter:(?:card|image)") content="[^"]*">', '', s)
+        s = s.replace('</head>', tags + '</head>', 1) if '</head>' in s else re.sub(r'(<body\b)', tags + r'\1', s, count=1)
+        if s != orig:
+            p.write_text(s); changed.append(p.name)
+    print(f"og-logos: {len(changed)} pages updated")
+if __name__ == "__main__" and "--og-logos" in sys.argv:
+    apply_og_logos(); raise SystemExit
