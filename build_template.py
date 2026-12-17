@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Apply the one-template rebuild to the 7 hubs. Branch: template-rebuild.
-Haul It All pricing section (#pricing, $250 minimum + load prices, Dec 17 2026)
+Haul It All pricing section (#pricing, $195 minimum balanced prices + load prices, Dec 17 2026)
 lives in haul-it-all-washington-dc.html body and is preserved by this rebuild
 (only #work/#services sections are stripped); menu carries Pricing -> #pricing."""
 import re
@@ -221,7 +221,7 @@ for fname, cfg in HUBS.items():
     else:
         s = s.replace("<main", f'<body class="skin-{cfg["skin"]}"><main', 1)
     # 7. Inject template.css after <head...> or before </title> area
-    link = '<link rel="stylesheet" href="template.css?v=20261217haulpricing">'
+    link = '<link rel="stylesheet" href="template.css?v=20261217balanced">'
     if "</head>" in s:
         s = s.replace("</head>", link + "</head>", 1)
     else:
