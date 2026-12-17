@@ -487,67 +487,69 @@ if __name__ == "__main__" and "--division-context" in sys.argv:
     apply_division_context()
     raise SystemExit
 
-for fname, cfg in HUBS.items():
-    p = Path(fname); s = p.read_text(errors="ignore")
-    orig_len, orig_styles = len(s), s.count("<style")
-    # 1. Strip stacked patch style blocks (small); keep the one design block.
-    removed = 0
-    def strip_small(m):
-        global removed
-        if len(m.group(1)) < 2000:
-            removed += 1
-            return ""
-        return m.group(0)
-    s = re.sub(r'<style[^>]*>(.*?)</style>', strip_small, s, flags=re.S)
-    # 2. Remove existing header + all navs (replaced by unified component)
-    s = re.sub(r'<header\b.*?</header>', '', s, flags=re.S)
-    s = re.sub(r'<nav\b.*?</nav>', '', s, flags=re.S)
-    # 3. Remove existing sticky bars / call-estimate bars
-    s = re.sub(r'<div[^>]*(?:class|id)="[^"]*(?:sticky|cta-bar|mobile-cta)[^"]*"[^>]*>.*?</div>', '', s, flags=re.S)
-    # 4. Services off the page body (division hubs): remove work/services sections
-    if cfg["skin"] != "ldc":
-        s = re.sub(r'<section[^>]*id="?work"?[^>]*>.*?</section>', '', s, flags=re.S)
-        s = re.sub(r'<section[^>]*id="?services"?[^>]*>.*?</section>', '', s, flags=re.S)
-    # 5. Remove redundant in-page Call/Get Estimate/Request/Explore buttons
-    s = re.sub(r'<(?:a|button)\b[^>]*>\s*(?:Call Now|Get Estimate|Get a quote|Get an estimate|'
-               r'Request an estimate|Explore services|Call \(202\) 946-9600)\s*(?:↗|→)?\s*</(?:a|button)>',
-               '', s, flags=re.I)
-    # 6. Body skin class
-    if "<body" in s:
-        s = re.sub(r'<body([^>]*)>', rf'<body\1 class="skin-{cfg["skin"]}">', s, count=1)
-        # de-dupe class attr if body already had one
-        s = re.sub(r'(<body[^>]*class="[^"]*)"([^>]*?) class="skin-[^"]*"', r'\1 skin-' + cfg["skin"] + r'"\2', s)
-    else:
-        s = s.replace("<main", f'<body class="skin-{cfg["skin"]}"><main', 1)
-    # 7. Inject template.css after <head...> or before </title> area
-    link = '<link rel="stylesheet" href="template.css?v=20261217woodygallery">'
-    if 'template.css' in s:
-        pass  # already linked; never stack duplicate stylesheet links
-    elif "</head>" in s:
-        s = s.replace("</head>", link + "</head>", 1)
-    else:
-        s = re.sub(r'(<title>.*?</title>)', r'\1' + link, s, count=1, flags=re.S)
-    # 8. Header right after <body...>
-    s = re.sub(r'(<body[^>]*>)', r'\1' + header_html(cfg), s, count=1)
-    # 9. Hero image first inside .hero (text under it)
-    if cfg["hero"]:
-        img = f'<img class="t-hero-img" src="{cfg["hero"]}" alt="{cfg["name"]}">'
-        # Exactly one hero: collapse repeats from prior rebuilds, inject only if absent
-        s = re.sub(r'(<img class="t-hero-img"[^>]*>)(?:\s*\1)+', r'\1', s)
-        s2 = s if 'class="t-hero-img"' in s else re.sub(r'(<div[^>]*class="?hero"?[^>]*>)', r'\1' + img, s, count=1)
-        if s2 == s:
-            s2 = re.sub(r'(<main[^>]*>)', r'\1' + img, s, count=1)
-        s = s2
-    # 10. Sticky + script before </body> (or append)
-    tail = STICKY + '<script src="template.js?v=20261217menufix"></script>'
-    if "</body>" in s:
-        s = s.replace("</body>", tail + "</body>", 1)
-    else:
-        s = s + tail
-    p.write_text(s)
-    print(f'{fname}: {orig_len}->{len(s)} bytes, style blocks {orig_styles}->{s.count("<style")} '
-          f'(stripped {removed}), menu items {len(cfg["menu"])}')
-print("done")
+# Hub rebuild must NOT run for --og-logos (it rewrites hubs as a side effect)
+if not (__name__ == "__main__" and "--og-logos" in sys.argv):
+    for fname, cfg in HUBS.items():
+        p = Path(fname); s = p.read_text(errors="ignore")
+        orig_len, orig_styles = len(s), s.count("<style")
+        # 1. Strip stacked patch style blocks (small); keep the one design block.
+        removed = 0
+        def strip_small(m):
+            global removed
+            if len(m.group(1)) < 2000:
+                removed += 1
+                return ""
+            return m.group(0)
+        s = re.sub(r'<style[^>]*>(.*?)</style>', strip_small, s, flags=re.S)
+        # 2. Remove existing header + all navs (replaced by unified component)
+        s = re.sub(r'<header\b.*?</header>', '', s, flags=re.S)
+        s = re.sub(r'<nav\b.*?</nav>', '', s, flags=re.S)
+        # 3. Remove existing sticky bars / call-estimate bars
+        s = re.sub(r'<div[^>]*(?:class|id)="[^"]*(?:sticky|cta-bar|mobile-cta)[^"]*"[^>]*>.*?</div>', '', s, flags=re.S)
+        # 4. Services off the page body (division hubs): remove work/services sections
+        if cfg["skin"] != "ldc":
+            s = re.sub(r'<section[^>]*id="?work"?[^>]*>.*?</section>', '', s, flags=re.S)
+            s = re.sub(r'<section[^>]*id="?services"?[^>]*>.*?</section>', '', s, flags=re.S)
+        # 5. Remove redundant in-page Call/Get Estimate/Request/Explore buttons
+        s = re.sub(r'<(?:a|button)\b[^>]*>\s*(?:Call Now|Get Estimate|Get a quote|Get an estimate|'
+                   r'Request an estimate|Explore services|Call \(202\) 946-9600)\s*(?:↗|→)?\s*</(?:a|button)>',
+                   '', s, flags=re.I)
+        # 6. Body skin class
+        if "<body" in s:
+            s = re.sub(r'<body([^>]*)>', rf'<body\1 class="skin-{cfg["skin"]}">', s, count=1)
+            # de-dupe class attr if body already had one
+            s = re.sub(r'(<body[^>]*class="[^"]*)"([^>]*?) class="skin-[^"]*"', r'\1 skin-' + cfg["skin"] + r'"\2', s)
+        else:
+            s = s.replace("<main", f'<body class="skin-{cfg["skin"]}"><main', 1)
+        # 7. Inject template.css after <head...> or before </title> area
+        link = '<link rel="stylesheet" href="template.css?v=20261217woodygallery">'
+        if 'template.css' in s:
+            pass  # already linked; never stack duplicate stylesheet links
+        elif "</head>" in s:
+            s = s.replace("</head>", link + "</head>", 1)
+        else:
+            s = re.sub(r'(<title>.*?</title>)', r'\1' + link, s, count=1, flags=re.S)
+        # 8. Header right after <body...>
+        s = re.sub(r'(<body[^>]*>)', r'\1' + header_html(cfg), s, count=1)
+        # 9. Hero image first inside .hero (text under it)
+        if cfg["hero"]:
+            img = f'<img class="t-hero-img" src="{cfg["hero"]}" alt="{cfg["name"]}">'
+            # Exactly one hero: collapse repeats from prior rebuilds, inject only if absent
+            s = re.sub(r'(<img class="t-hero-img"[^>]*>)(?:\s*\1)+', r'\1', s)
+            s2 = s if 'class="t-hero-img"' in s else re.sub(r'(<div[^>]*class="?hero"?[^>]*>)', r'\1' + img, s, count=1)
+            if s2 == s:
+                s2 = re.sub(r'(<main[^>]*>)', r'\1' + img, s, count=1)
+            s = s2
+        # 10. Sticky + script before </body> (or append)
+        tail = STICKY + '<script src="template.js?v=20261217menufix"></script>'
+        if "</body>" in s:
+            s = s.replace("</body>", tail + "</body>", 1)
+        else:
+            s = s + tail
+        p.write_text(s)
+        print(f'{fname}: {orig_len}->{len(s)} bytes, style blocks {orig_styles}->{s.count("<style")} '
+              f'(stripped {removed}), menu items {len(cfg["menu"])}')
+    print("done")
 
 # --- Green Care pricing (Lawrence approved Option B Dec 17 2026, supersedes A) -----
 # Exact Option B prices from Lawrence Dec 17 2026.
@@ -872,7 +874,20 @@ def apply_og_logos():
                 f'<meta name="twitter:card" content="summary_large_image">'
                 f'<meta name="twitter:image" content="{url}">')
         s = re.sub(r'<meta (?:property="og:image(?::[a-z_]+)?"|name="twitter:(?:card|image)") content="[^"]*">', '', s)
-        s = s.replace('</head>', tags + '</head>', 1) if '</head>' in s else re.sub(r'(<body\b)', tags + r'\1', s, count=1)
+        # CRITICAL (Dec 17 RCS debug): preview fetchers (Google Messages/RCS)
+        # only read the first chunk of a page. The 6 division hubs have no
+        # </head> and carry 400KB-1.5MB of inline CSS/schema before <body>,
+        # so tags appended before </head>/<body> sat 400KB+ deep and RCS
+        # never saw og:image (homepage worked: tags at ~3KB). Move the WHOLE
+        # og:/twitter: cluster to right after <meta charset> on every page,
+        # and give headless pages a real <head>...</head>.
+        cluster = re.findall(r'<meta (?:property="og:[^"]+"|name="twitter:[^"]+") content="[^"]*">', s)
+        s = re.sub(r'<meta (?:property="og:[^"]+"|name="twitter:[^"]+") content="[^"]*">', '', s)
+        block = ''.join(cluster) + tags
+        if not re.search(r'<head\b', s, re.I):
+            s = re.sub(r'(<html[^>]*>)', r'\1<head>', s, count=1, flags=re.I)
+            s = re.sub(r'(<body\b)', r'</head>\1', s, count=1, flags=re.I)
+        s = re.sub(r'(<meta charset=[^>]*>)', r'\1' + block, s, count=1, flags=re.I)
         if s != orig:
             p.write_text(s); changed.append(p.name)
     print(f"og-logos: {len(changed)} pages updated")
