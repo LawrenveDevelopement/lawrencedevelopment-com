@@ -352,7 +352,7 @@ def apply_functionality_fix():
         def _dcss(m):
             if _css[0]: return ""
             _css[0]=True
-            return '<link rel="stylesheet" href="template.css?v=20261217woodyswhite">'
+            return '<link rel="stylesheet" href="template.css?v=20261217woodygallery">'
         s=_re.sub(r'<link rel="stylesheet" href="template\.css[^"]*">', _dcss, s)
         for _a in ("faq","about","quote","spiral"):
             if f'href="#{_a}"' in s and f'id="{_a}"' not in s:
@@ -520,7 +520,7 @@ for fname, cfg in HUBS.items():
     else:
         s = s.replace("<main", f'<body class="skin-{cfg["skin"]}"><main', 1)
     # 7. Inject template.css after <head...> or before </title> area
-    link = '<link rel="stylesheet" href="template.css?v=20261217woodyswhite">'
+    link = '<link rel="stylesheet" href="template.css?v=20261217woodygallery">'
     if "</head>" in s:
         s = s.replace("</head>", link + "</head>", 1)
     else:

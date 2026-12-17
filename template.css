@@ -468,8 +468,11 @@ body.svc-page input,body.svc-page select,body.svc-page textarea{
 body.svc-page footer{background:#181510;color:#fff}
 body.svc-page .popular-searches{display:none}
 [hidden]{display:none!important}
-.t-footer-strip{text-align:center;padding:16px 6%;font:600 14px Arial,sans-serif;
-  border-top:1px solid currentColor}
+/* Footer words fully visible: wrap, never clipped by sticky bar */
+footer{overflow-wrap:break-word}
+footer a{overflow-wrap:break-word}
+.t-footer-strip{text-align:center;padding:16px 6% 28px;font:600 14px/1.7 Arial,sans-serif;
+  border-top:1px solid currentColor;overflow-wrap:break-word;white-space:normal}
 .t-backtop{text-align:right;padding:16px}
 .t-sticky .t-sticky-call,.t-sticky .t-sticky-est{flex:1}
 
