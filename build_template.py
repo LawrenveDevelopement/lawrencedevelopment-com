@@ -218,7 +218,7 @@ for fname, cfg in HUBS.items():
     else:
         s = s.replace("<main", f'<body class="skin-{cfg["skin"]}"><main', 1)
     # 7. Inject template.css after <head...> or before </title> area
-    link = '<link rel="stylesheet" href="template.css">'
+    link = '<link rel="stylesheet" href="template.css?v=20261216audit1">'
     if "</head>" in s:
         s = s.replace("</head>", link + "</head>", 1)
     else:
@@ -233,7 +233,7 @@ for fname, cfg in HUBS.items():
             s2 = re.sub(r'(<main[^>]*>)', r'\1' + img, s, count=1)
         s = s2
     # 10. Sticky + script before </body> (or append)
-    tail = STICKY + '<script src="template.js"></script>'
+    tail = STICKY + '<script src="template.js?v=20261216audit1"></script>'
     if "</body>" in s:
         s = s.replace("</body>", tail + "</body>", 1)
     else:

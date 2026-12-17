@@ -323,12 +323,12 @@ body.skin-modern .hero figure img{position:static;width:100%;height:min(430px,11
 /* Header: prominent centered logo, hamburger top right (Optimal model).
    Logo large, no box around it — white stays only inside the logo. */
 .t-header{display:block;height:auto;overflow:visible;position:relative;background:var(--t-header-bg);color:var(--t-header-text);
-  text-align:center;padding:14px 64px 12px;border-bottom:3px solid var(--t-action)}
+  text-align:center;padding:14px 84px 12px;border-bottom:3px solid var(--t-action)}
 .t-brand{display:inline-block;text-decoration:none;color:var(--t-header-text)}
-.t-brand img{display:block;margin:0 auto;height:170px;width:auto!important;max-width:72vw!important;object-fit:contain;
+.t-brand img{display:block;margin:0 auto;height:auto;max-height:170px;width:auto;max-width:min(281px,72vw);object-fit:contain;
   background:transparent;border:none;padding:0;box-shadow:none}
-body.skin-ldc .t-brand img{height:190px}
-body.skin-haul .t-brand img{width:281px!important;height:auto;max-height:190px}
+body.skin-ldc .t-brand img{height:170px;max-width:220px}
+body.skin-haul .t-brand img{width:220px;height:auto;max-height:170px}
 body.skin-green .t-brand img{width:240px!important;height:auto}
 body.skin-ldc .t-brand-name{display:none}
 body.skin-intelligent .t-brand-name{color:#f6cf92;-webkit-text-stroke:0;font-size:30px}
@@ -337,9 +337,9 @@ body.skin-intelligent .strip a,body.skin-intelligent details a{color:var(--t-acc
 body.skin-intelligent .hero small{display:block}
 .t-brand-name{display:block;margin-top:6px;font-size:24px;font-weight:800;letter-spacing:1px;
   color:#f6af50;-webkit-text-stroke:1px #c0392b}
-.t-menu-btn{position:absolute;top:14px;right:14px;width:48px;height:48px;
-  background:none;border:none;cursor:pointer;font-size:34px;line-height:1;
-  color:var(--t-menu-btn);padding:6px}
+.t-menu-btn{position:absolute;top:6px;right:6px;width:64px;height:64px;
+  background:none;border:none;cursor:pointer;font-size:52px;font-weight:900;line-height:1;
+  color:var(--t-menu-btn);padding:2px;z-index:70}
 
 /* Legacy pages (About + service pages): same Optimal model — logo large
    centered, no brand-name text to overlap, hamburger clear top right.
@@ -354,14 +354,14 @@ body.skin-intelligent .hero small{display:block}
   border:none!important;padding:0!important;box-shadow:none!important}
 .topbar__meta{justify-content:center!important;margin-top:8px}
 .topbar .menu{position:static!important}
-.topbar .menu__btn{position:absolute!important;top:14px;right:14px;width:48px;height:48px;
-  min-height:48px;padding:6px!important;background:none!important;border:none!important;
-  color:#f6af50!important;font-size:0!important;cursor:pointer;z-index:70}
-.topbar .menu__btn .icon{width:34px;height:34px;color:#f6af50}
+.topbar .menu__btn{position:absolute;top:6px;right:6px;width:64px;height:64px;
+  min-height:64px;padding:6px;background:none;border:none;
+  color:#f6af50;font-size:0;cursor:pointer;z-index:70}
+.topbar .menu__btn .icon{width:48px;height:48px;color:#f6af50}
 .topbar .menu__panel{top:66px;right:12px;max-height:calc(100dvh - 84px);overflow-y:auto}
 
 /* Dropdown menu: drops under the hamburger, scrolls on its own */
-.t-menu{display:block;position:absolute;top:66px;right:12px;z-index:9999;width:min(320px,88vw);
+.t-menu{display:block;position:absolute;top:76px;right:12px;z-index:9999;width:min(320px,88vw);
   max-height:calc(100dvh - 84px);overflow-y:auto;background:var(--t-menu-bg);color:var(--t-menu-text);
   text-align:left;border-radius:0 0 0 16px;box-shadow:0 18px 40px rgba(0,0,0,.35);
   padding:10px 0 16px}
@@ -412,63 +412,87 @@ p,li{font-size:17px}
 /* Card/footer logos at Optimal-comparable size; header logo sized above. */
 main img[src*="logo"],footer img[src*="logo"]{width:85%;max-width:340px;height:auto;display:block;margin:0 auto}
 
-/* Service-page hamburger (Lawrence Dec 16): no Get Estimate circle in
-   header; plain hamburger top right, menu readable over stacked
-   inline overrides on legacy service pages. */
-.t-header .t-menu-btn{background:transparent!important;border:none!important;
-  border-radius:0!important;min-height:48px;padding:6px!important;
-  color:var(--t-menu-btn)!important;box-shadow:none!important}
-.t-header .t-menu{background:var(--t-menu-bg)!important;color:var(--t-menu-text)!important}
-.t-header .t-menu div{background:transparent!important;color:var(--t-menu-text)!important}
-.t-header .t-menu a{color:var(--t-menu-text)!important;background:transparent!important}
-.t-header .t-menu a:hover,.t-header .t-menu a:focus{background:var(--t-action)!important;color:var(--t-action-text)!important}
-body:not([class*="skin-"]) .t-header .t-menu-btn{color:#f6af50!important}
+/* Service pages (consolidated Dec 16 audit): one rule set replaces the
+   17 inline patch blocks formerly copied into every service page.
+   Current look preserved: dark page body, division header skin,
+   logo left on white divisions, 64px hamburger, gold sticky pair. */
+body.svc-page{background:#181510;color:#fff;font-family:Arial,sans-serif;line-height:1.6;text-align:center}
+body.svc-page main,body.svc-page main>section,body.svc-page article,
+body.svc-page main div{background:#181510;color:#fff}
+body.svc-page h1,body.svc-page h2,body.svc-page h3,body.svc-page h4,
+body.svc-page p,body.svc-page li,body.svc-page td,body.svc-page th{color:#fff}
+body.svc-page main a{color:#f6af50}
+body.svc-page section{padding:28px 6%}
+body.svc-page ul,body.svc-page ol{display:inline-block;text-align:left}
+body.svc-page img{max-width:100%;height:auto;object-fit:contain;border-radius:12px;
+  margin-left:auto;margin-right:auto;display:block}
+body.svc-page .t-header{background:var(--t-header-bg);color:var(--t-header-text)}
+body.svc-page .t-brand img{width:200px;max-width:48vw;height:auto;margin:0 auto}
+body.svc-page:is(.skin-modern,.skin-green,.skin-optimal) .t-header{
+  background:#ffffff;text-align:left;padding-left:6%}
+body.svc-page:is(.skin-modern,.skin-green,.skin-optimal) .t-brand{display:block;text-align:left}
+body.svc-page:is(.skin-modern,.skin-green,.skin-optimal) .t-brand img{margin:0}
+body.svc-page .t-menu{background:var(--t-menu-bg);color:var(--t-menu-text);text-align:left}
+body.svc-page .t-menu a{color:var(--t-menu-text)}
+body.svc-page .t-menu a:hover,body.svc-page .t-menu a:focus{
+  background:var(--t-action);color:var(--t-action-text)}
+body.svc-page a[href^="tel:"],body.svc-page a[href*="getjobber"],
+body.svc-page .btn,body.svc-page button{
+  display:inline-flex;align-items:center;justify-content:center;min-height:52px;
+  padding:14px 28px;border-radius:999px;font-size:16px;font-weight:700;
+  text-decoration:none;margin:6px;box-sizing:border-box}
+body.svc-page a[href*="getjobber"]{background:#f6af50;color:#181510}
+body.svc-page a[href^="tel:"]{background:transparent;color:#fff;border:2px solid #f6af50}
+body.svc-page input,body.svc-page select,body.svc-page textarea{
+  background:#fff;color:#111}
+body.svc-page footer{background:#181510;color:#fff}
+body.svc-page .popular-searches{display:none}
+[hidden]{display:none!important}
+.t-footer-strip{text-align:center;padding:16px 6%;font:600 14px Arial,sans-serif;
+  border-top:1px solid currentColor}
+.t-backtop{text-align:right;padding:16px}
+.t-sticky .t-sticky-call,.t-sticky .t-sticky-est{flex:1}
 
-/* White divisions (Lawrence Dec 16): Modern Stairs header white all
-   the way across, logo left, dark hamburger top right, no Get
-   Estimate circle. Same clean treatment Green Care + Optimal. */
-.t-header:has(>.t-brand[href^="modern-stairs"]),
-.t-header:has(>.t-brand[href^="green-care"]),
-.t-header:has(>.t-brand[href^="optimal-cleaning"]){
-  background:#ffffff!important;text-align:left;padding:14px 64px 12px 6%}
-.t-header:has(>.t-brand[href^="modern-stairs"]) .t-brand img,
-.t-header:has(>.t-brand[href^="green-care"]) .t-brand img,
-.t-header:has(>.t-brand[href^="optimal-cleaning"]) .t-brand img{margin:0}
-body .t-header:has(>.t-brand[href^="modern-stairs"]) .t-menu-btn,
-body .t-header:has(>.t-brand[href^="green-care"]) .t-menu-btn,
-body .t-header:has(>.t-brand[href^="optimal-cleaning"]) .t-menu-btn{color:#201e19!important}
-.t-header:has(>.t-brand[href^="modern-stairs"]) .t-brand,
-.t-header:has(>.t-brand[href^="green-care"]) .t-brand,
-.t-header:has(>.t-brand[href^="optimal-cleaning"]) .t-brand{display:block;text-align:left}
-.t-header:has(>.t-brand[href^="modern-stairs"]) .t-brand img,
-.t-header:has(>.t-brand[href^="green-care"]) .t-brand img,
-.t-header:has(>.t-brand[href^="optimal-cleaning"]) .t-brand img{
-  margin:0!important;height:130px!important;width:auto!important;max-width:68vw!important;object-fit:contain!important}
+/* Audit fixes: skin rules must not recolor dark service pages */
+body.svc-page main h1,body.svc-page main h2,body.svc-page main h3,
+body.svc-page main h4,body.svc-page main p,body.svc-page main li,
+body.svc-page .section-title,body.svc-page main summary{color:#fff}
+body.svc-page main>section,body.svc-page main>section:nth-of-type(even),
+body.svc-page .trust,body.svc-page .about{background:#181510;color:#fff}
+body.svc-page article,body.svc-page .service,body.svc-page .router-card{
+  background:#181510;color:#fff;border-color:#3a352c}
+body.svc-page .eyebrow,body.svc-page .accent{color:#f6af50}
+body.svc-page .section-sub,body.svc-page .lead,body.svc-page details p{color:#e8e2d6}
+body.svc-page footer a{color:#f6af50}
+body.svc-page [style*="background:#fff"],body.svc-page [style*="background: #fff"],
+body.svc-page [style*="background:#ffffff"]{color:#181510}
+body.svc-page [style*="background:#fff"] h2,body.svc-page [style*="background:#fff"] h3,
+body.svc-page [style*="background:#fff"] p,body.svc-page [style*="background:#fff"] li{color:#181510}
+body.svc-page .t-menu-btn{font-size:52px;min-height:64px;padding:2px;margin:0}
+body.svc-page .t-chat{bottom:calc(108px + env(safe-area-inset-bottom))}
+body.svc-page .t-sticky a{min-height:0;padding:16px 8px;margin:0}
+/* White-division hubs: logo flush left, white full width */
+body:is(.skin-modern,.skin-green,.skin-optimal) .t-header{text-align:left;padding-left:6%}
+body:is(.skin-modern,.skin-green,.skin-optimal) .t-brand{display:block;text-align:left}
+body:is(.skin-modern,.skin-green,.skin-optimal) .t-brand img{margin:0}
+body.skin-modern .t-brand img{width:200px;max-width:48vw}
 
-/* Modern correction (Lawrence Dec 16 7:08pm): logo original size
-   (200px / 48vw as service pages had), white full width no navy
-   sides, hamburger same 48px/34px as other division pages. */
-body .t-header:has(>.t-brand[href^="modern-stairs"]){
-  background:#ffffff!important;text-align:left!important;
-  padding:14px 72px 12px 6%!important}
-body .t-header:has(>.t-brand[href^="modern-stairs"]) .t-brand{
-  display:block!important;text-align:left!important;background:#ffffff!important}
-body .t-header:has(>.t-brand[href^="modern-stairs"]) .t-brand img{
-  margin:0!important;width:200px!important;max-width:48vw!important;
-  height:auto!important;object-fit:contain!important;background:#ffffff!important}
-body .t-header:has(>.t-brand[href^="modern-stairs"]) .t-menu-btn{
-  position:absolute!important;top:14px!important;right:14px!important;
-  width:48px!important;height:48px!important;min-height:48px!important;
-  font-size:34px!important;line-height:1!important;padding:6px!important;
-  color:#201e19!important;background:transparent!important;z-index:70!important}
-
-/* Hamburger larger (Lawrence Dec 16): big tap target, thick lines,
-   consistent all divisions. */
-body .t-header .t-menu-btn{width:64px!important;height:64px!important;
-  min-height:64px!important;font-size:48px!important;font-weight:900!important;
-  line-height:1!important;padding:4px!important;top:8px!important;right:8px!important}
-body .topbar .menu__btn{width:64px!important;height:64px!important;
-  min-height:64px!important;top:8px!important;right:8px!important}
-body .topbar .menu__btn .icon{width:48px!important;height:48px!important}
-html body .t-header:has(>.t-brand) .t-menu-btn{width:64px!important;height:64px!important;min-height:64px!important;font-size:52px!important;font-weight:900!important;top:6px!important;right:6px!important}
-html body .t-header:has(>.t-brand[href]) .t-menu-btn{width:64px!important;height:64px!important;min-height:64px!important;font-size:52px!important;font-weight:900!important;top:6px!important;right:6px!important;padding:2px!important}
+html body.svc-page main h1,html body.svc-page main h2,html body.svc-page main h3,
+html body.svc-page main h4,html body.svc-page main p,html body.svc-page main li{color:#fff}
+html body.svc-page a{color:#f6af50}
+html body.svc-page .t-menu a{color:var(--t-menu-text)}
+html body.svc-page .t-sticky a{color:var(--t-action-text)}
+.topbar .menu__btn:not(:has(svg))::before{content:"\2630";font-size:48px;font-weight:900;color:#f6af50;line-height:1}
+/* Contrast root fixes (audit after3) */
+html body.svc-page h1,html body.svc-page h2,html body.svc-page h3,html body.svc-page h4{color:#fff}
+html body.svc-page details,html body.svc-page summary,html body.svc-page .scope-list li,
+html body.svc-page .faq li,html body.svc-page .card{background:#221e18;color:#fff}
+html body.svc-page .t-backtop{background:#181510}
+html body.svc-page .t-backtop a{color:#f6af50}
+.menu__panel{background:#181510;color:#fff}
+.menu__panel a{color:#fff}
+html body.svc-page .service-page__process li,html body.svc-page .grid article{background:#221e18;color:#fff}
+html body.svc-page.skin-optimal .hero h1,html body.svc-page.skin-modern .hero h1,
+html body.svc-page.skin-green .hero h1,html body.svc-page .hero h1,
+html body.svc-page .hero h2,html body.svc-page .hero p{color:#fff}
+html body.svc-page>.t-backtop{background:#181510!important}
