@@ -411,3 +411,15 @@ p,li{font-size:17px}
 
 /* Card/footer logos at Optimal-comparable size; header logo sized above. */
 main img[src*="logo"],footer img[src*="logo"]{width:85%;max-width:340px;height:auto;display:block;margin:0 auto}
+
+/* Service-page hamburger (Lawrence Dec 16): no Get Estimate circle in
+   header; plain hamburger top right, menu readable over stacked
+   inline overrides on legacy service pages. */
+.t-header .t-menu-btn{background:transparent!important;border:none!important;
+  border-radius:0!important;min-height:48px;padding:6px!important;
+  color:var(--t-menu-btn)!important;box-shadow:none!important}
+.t-header .t-menu{background:var(--t-menu-bg)!important;color:var(--t-menu-text)!important}
+.t-header .t-menu div{background:transparent!important;color:var(--t-menu-text)!important}
+.t-header .t-menu a{color:var(--t-menu-text)!important;background:transparent!important}
+.t-header .t-menu a:hover,.t-header .t-menu a:focus{background:var(--t-action)!important;color:var(--t-action-text)!important}
+body:not([class*="skin-"]) .t-header .t-menu-btn{color:#f6af50!important}
