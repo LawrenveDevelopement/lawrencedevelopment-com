@@ -25,10 +25,11 @@ body.skin-ldc{ /* DARK — navy/charcoal, gold */
   --t-footer-bg:#0a1420;
   --t-card-alt:#1d3350; --t-sticky-bg:rgba(10,22,38,.95);
 }
-body.skin-woodys{ /* DARK — charcoal/brown, gold */
+body.skin-woodys{ /* DARK page, WHITE header (Lawrence Dec 17 2026:
+   logo centered on a white background), gold */
   --t-action:#f6af50; --t-action-text:#181510;
-  --t-header-bg:#171310; --t-header-text:#f7f1e6; --t-menu-btn:#f6af50;
-  --t-menu-bg:#171310; --t-menu-text:#f7f1e6;
+  --t-header-bg:#ffffff; --t-header-text:#181510; --t-menu-btn:#181510;
+  --t-menu-bg:#ffffff; --t-menu-text:#181510;
   --t-page-bg:#14100c; --t-page-text:#f7f1e6;
   --t-section-bg:#1d1712; --t-section-alt:#100d0a;
   --t-card-bg:#261d15; --t-card-text:#f7f1e6;
@@ -328,6 +329,25 @@ body.skin-modern .hero figure img{position:static;width:100%;height:min(430px,11
 .t-brand img{display:block;margin:0 auto;height:auto;max-height:170px;width:auto;max-width:min(281px,72vw);object-fit:contain;
   background:transparent;border:none;padding:0;box-shadow:none}
 body.skin-ldc .t-brand img{height:170px;max-width:220px}
+/* Woody's: logo centered on full-width white header, every Woody page
+   (hub + svc-page). Hamburger stays top right, dark on white. */
+body.skin-woodys .t-header{background:#ffffff;color:#181510;text-align:center;
+  padding:14px 16px 12px}
+body.skin-woodys .t-brand{display:block;text-align:center;margin:0 auto}
+body.skin-woodys .t-brand img{margin:0 auto;background:#ffffff;
+  max-width:min(260px,68vw)}
+body.skin-woodys .t-menu-btn{color:#181510}
+body.skin-woodys .t-menu{background:#ffffff;color:#181510}
+body.skin-woodys .t-menu a{color:#181510}
+/* Woody's pricing: white section, dark text (never white-on-white).
+   Covers hub #pricing and any white-background block on Woody pages. */
+body.skin-woodys #pricing{background:#ffffff;color:#181510}
+body.skin-woodys #pricing h2,body.skin-woodys #pricing h3,
+body.skin-woodys #pricing p,body.skin-woodys #pricing div,
+body.skin-woodys #pricing small,body.skin-woodys #pricing strong,
+body.skin-woodys #pricing summary,body.skin-woodys #pricing li,
+body.skin-woodys #pricing td,body.skin-woodys #pricing th{color:#181510}
+body.skin-woodys #pricing a{color:#8a4b00}
 body.skin-haul .t-brand img{width:220px;height:auto;max-height:170px}
 body.skin-green .t-brand img{width:240px!important;height:auto}
 body.skin-ldc .t-brand-name{display:none}

@@ -352,7 +352,7 @@ def apply_functionality_fix():
         def _dcss(m):
             if _css[0]: return ""
             _css[0]=True
-            return '<link rel="stylesheet" href="template.css?v=20261217menufix">'
+            return '<link rel="stylesheet" href="template.css?v=20261217woodyswhite">'
         s=_re.sub(r'<link rel="stylesheet" href="template\.css[^"]*">', _dcss, s)
         for _a in ("faq","about","quote","spiral"):
             if f'href="#{_a}"' in s and f'id="{_a}"' not in s:
@@ -520,7 +520,7 @@ for fname, cfg in HUBS.items():
     else:
         s = s.replace("<main", f'<body class="skin-{cfg["skin"]}"><main', 1)
     # 7. Inject template.css after <head...> or before </title> area
-    link = '<link rel="stylesheet" href="template.css?v=20261217pricesfront">'
+    link = '<link rel="stylesheet" href="template.css?v=20261217woodyswhite">'
     if "</head>" in s:
         s = s.replace("</head>", link + "</head>", 1)
     else:
@@ -682,3 +682,37 @@ def apply_haul_chat():
     print(f"haul-chat: {len(changed)} pages updated {changed}")
 if __name__=="__main__" and "--haul-chat" in sys.argv:
     apply_haul_chat(); raise SystemExit
+
+# --- Woody's chat routing (Lawrence Dec 17 2026) ---
+# Woody pages chat to Woody's Carpentry & Drywall Facebook Page Messenger,
+# NOT LDC generic. Verified via facebook-cli pages list/info Dec 17 2026:
+# Page "Woody's Carpentry & Drywall", profile 61597386550262,
+# website lawrencedevelopment.com/woodys-carpentry-washington-dc.html.
+# Run: python3 build_template.py --woodys-chat (idempotent)
+WOODY_MESSENGER = "https://m.me/61597386550262"
+WOODY_FACEBOOK = "https://www.facebook.com/profile.php?id=61597386550262"
+def apply_woodys_chat():
+    changed=[]
+    for p in sorted(Path(".").glob("*.html")):
+        s=orig=p.read_text(errors="ignore")
+        m=re.search(r'<body[^>]*>',s)
+        if not m or 'skin-woodys' not in m.group(0): continue
+        s=s.replace("https://m.me/61596797514460", WOODY_MESSENGER)
+        s=s.replace("https://www.facebook.com/profile.php?id=61596797514460", WOODY_FACEBOOK)
+        def _chat(mm):
+            tag=mm.group(0)
+            tag=re.sub(r'aria-label="[^"]*"',
+                       'aria-label="Chat with Woody’s Carpentry &amp; Drywall on Messenger"',tag)
+            if 'aria-label=' not in tag:
+                tag=tag.replace('class="t-chat"',
+                    'class="t-chat" aria-label="Chat with Woody’s Carpentry &amp; Drywall on Messenger"')
+            return tag
+        s=re.sub(r'<a[^>]*class="t-chat"[^>]*>.*?</a>',_chat,s,flags=re.S)
+        if WOODY_MESSENGER not in s:
+            pill=(f'<a class="t-chat" href="{WOODY_MESSENGER}" target="_blank" '
+                  'rel="noopener" aria-label="Chat with Woody’s Carpentry &amp; Drywall on Messenger">Chat with us</a>')
+            s=s.replace('</body>',pill+'</body>',1) if '</body>' in s else s+pill
+        if s!=orig: p.write_text(s); changed.append(p.name)
+    print(f"woodys-chat: {len(changed)} pages updated {changed}")
+if __name__=="__main__" and "--woodys-chat" in sys.argv:
+    apply_woodys_chat(); raise SystemExit
