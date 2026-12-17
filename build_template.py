@@ -20,6 +20,14 @@ PHONE = "tel:+12029469600"
 def svc(*pairs):
     return list(pairs)
 
+# Green Care scope heroes (Lawrence Dec 17 2026): each service page hero is
+# green-heroes/<slug>.jpg (AI illustrative, photorealistic, not completed jobs).
+GREEN_HEROES = {s: f"green-heroes/{s}.jpg" for s in (
+ "lawn-mowing","yard-cleanup","mulch-installation","commercial-grounds-care",
+ "aeration-overseeding","hedge-trimming","leaf-removal","fall-cleanup",
+ "spring-cleanup","flower-beds","shrubs-native-plants","sod-installation",
+ "landscape-design","garden-maintenance","container-gardens",
+ "lawn-restoration","apartment-hoa-landscaping","rental-yard-care")}
 HUBS = {
  "index.html": dict(skin="ldc", name="Lawrence Development Corporation",
    logo="ldc-logo-transparent.png", home="index.html", hero=None,
