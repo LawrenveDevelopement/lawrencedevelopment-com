@@ -793,3 +793,52 @@ def apply_optimal_hero():
     print(f"optimal-hero: {len(changed)} pages updated {changed}")
 if __name__=="__main__" and "--optimal-hero" in sys.argv:
     apply_optimal_hero(); raise SystemExit
+
+# --- Green Care 75 pricing professional cards (Lawrence Dec 17 2026) ---
+# Tiny 3-column tables -> readable category cards. Prices/notes unchanged,
+# parsed from the live section. Run: python3 build_template.py --green-pricing-pro
+def _gcl_cards_section(sec):
+    intro = re.search(r'<p style="color:#143c29">(.*?)</p>', sec, flags=re.S).group(1)
+    chunks = re.split(r'<h3[^>]*>([^<]+)</h3>', sec)[1:]
+    cats = []
+    for i in range(0, len(chunks), 2):
+        rows = re.findall(r'<tr><th scope="row"[^>]*>(.*?)</th><td[^>]*><strong>(.*?)</strong></td><td[^>]*><small>(.*?)</small></td></tr>', chunks[i+1], flags=re.S)
+        cats.append((chunks[i].strip(), rows))
+    assert sum(len(r) for _, r in cats) == 75, [len(r) for _, r in cats]
+    short = ["Mowing", "Cleanup", "Mulch & Beds", "Restoration", "Shrubs & Trees", "Improvements", "Commercial"]
+    chips = "".join(f'<a href="#gcl-cat-{i+1}">{short[i]}</a>' for i in range(len(cats)))
+    hl = "".join(f'<div class="gcl-hl"><span>{a}</span><strong>{b}</strong><small>{c}</small></div>' for a, b, c in [
+        ("Lawn mowing", "From $50", "per visit, qualifying recurring route"),
+        ("General minimum", "$150", "qualifying recurring mowing exempt"),
+        ("Two-person crew", "$145", "per crew-hour"),
+        ("Mulch installed", "$155", "per cubic yard · 3 CY / $465 standalone minimum")])
+    body = ""
+    for i, (name, rows) in enumerate(cats):
+        cards = "".join(
+            f'<article class="gcl-card"><div class="gcl-card-top"><h4>{a}</h4>'
+            f'<p class="gcl-price">{b}</p></div><p class="gcl-note">{c}</p></article>'
+            for a, b, c in rows)
+        body += (f'<h3 class="gcl-cat" id="gcl-cat-{i+1}"><span>{name}</span>'
+                 f'<small>{len(rows)} services</small></h3><div class="gcl-grid">{cards}</div>')
+    return ('<section id="pricing" class="gcl-pricing" data-green-pricing><div class="gcl-inner">'
+            '<p class="gcl-eyebrow">Green Care pricing</p>'
+            '<h2>Green Care Prices — 75 Services</h2>'
+            f'<p class="gcl-lead">{intro}</p>'
+            f'<div class="gcl-highlights">{hl}</div>'
+            f'<nav class="gcl-chips" aria-label="Price categories">{chips}</nav>'
+            + body +
+            '<p class="gcl-cta"><a class="gcl-call" href="tel:+12029469600">Call Now</a>'
+            '<a class="gcl-est" href="https://clienthub.getjobber.com/hubs/9bf5d7a5-426a-4bbe-bc80-74c447fd4c07/public/requests/5087348/embedded_new" target="_blank" rel="noopener">Get Estimate</a></p>'
+            '</div></section>')
+def apply_green_pricing_pro():
+    changed = []
+    for fname in ("green-care-landscaping-washington-dc.html", "green-care-pricing-washington-dc.html"):
+        p = Path(fname); s = orig = p.read_text(errors="ignore")
+        if 'class="gcl-pricing"' not in s:
+            s = re.sub(r'<section id="pricing" data-green-pricing.*?</section>',
+                       lambda m: _gcl_cards_section(m.group(0)), s, count=1, flags=re.S)
+        s = re.sub(r'template\.css\?v=[\w]+', 'template.css?v=20261217greenpricingpro', s)
+        if s != orig: p.write_text(s); changed.append(fname)
+    print(f"green-pricing-pro: {len(changed)} pages updated {changed}")
+if __name__ == "__main__" and "--green-pricing-pro" in sys.argv:
+    apply_green_pricing_pro(); raise SystemExit
