@@ -461,3 +461,14 @@ body .t-header:has(>.t-brand[href^="modern-stairs"]) .t-menu-btn{
   width:48px!important;height:48px!important;min-height:48px!important;
   font-size:34px!important;line-height:1!important;padding:6px!important;
   color:#201e19!important;background:transparent!important;z-index:70!important}
+
+/* Hamburger larger (Lawrence Dec 16): big tap target, thick lines,
+   consistent all divisions. */
+body .t-header .t-menu-btn{width:64px!important;height:64px!important;
+  min-height:64px!important;font-size:48px!important;font-weight:900!important;
+  line-height:1!important;padding:4px!important;top:8px!important;right:8px!important}
+body .topbar .menu__btn{width:64px!important;height:64px!important;
+  min-height:64px!important;top:8px!important;right:8px!important}
+body .topbar .menu__btn .icon{width:48px!important;height:48px!important}
+html body .t-header:has(>.t-brand) .t-menu-btn{width:64px!important;height:64px!important;min-height:64px!important;font-size:52px!important;font-weight:900!important;top:6px!important;right:6px!important}
+html body .t-header:has(>.t-brand[href]) .t-menu-btn{width:64px!important;height:64px!important;min-height:64px!important;font-size:52px!important;font-weight:900!important;top:6px!important;right:6px!important;padding:2px!important}
