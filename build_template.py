@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Apply the one-template rebuild to the 7 hubs. Branch: template-rebuild."""
+"""Apply the one-template rebuild to the 7 hubs. Branch: template-rebuild.
+Haul It All pricing section (#pricing, $250 minimum + load prices, Dec 17 2026)
+lives in haul-it-all-washington-dc.html body and is preserved by this rebuild
+(only #work/#services sections are stripped); menu carries Pricing -> #pricing."""
 import re
 from pathlib import Path
 
@@ -121,7 +124,7 @@ HUBS = {
        ("Outdoor Project Debris","outdoor-project-debris-washington-dc.html"),
        ("Moving Leftovers","moving-leftovers-washington-dc.html"),
        ("Remodeling Leftovers","remodeling-leftovers-washington-dc.html"))] +
-     [("How It Works","#about"),("FAQs","#faq")]),
+     [("Pricing","#pricing"),("How It Works","#about"),("FAQs","#faq")]),
  "green-care-landscaping-washington-dc.html": dict(skin="green", name="Green Care Landscaping",
    logo="logo-green-care-clean.png", home="green-care-landscaping-washington-dc.html",
    hero="green-care-hero.jpg",
@@ -218,7 +221,7 @@ for fname, cfg in HUBS.items():
     else:
         s = s.replace("<main", f'<body class="skin-{cfg["skin"]}"><main', 1)
     # 7. Inject template.css after <head...> or before </title> area
-    link = '<link rel="stylesheet" href="template.css?v=20261216audit2">'
+    link = '<link rel="stylesheet" href="template.css?v=20261217haulpricing">'
     if "</head>" in s:
         s = s.replace("</head>", link + "</head>", 1)
     else:
