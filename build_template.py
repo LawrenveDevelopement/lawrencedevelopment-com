@@ -521,7 +521,9 @@ for fname, cfg in HUBS.items():
         s = s.replace("<main", f'<body class="skin-{cfg["skin"]}"><main', 1)
     # 7. Inject template.css after <head...> or before </title> area
     link = '<link rel="stylesheet" href="template.css?v=20261217woodygallery">'
-    if "</head>" in s:
+    if 'template.css' in s:
+        pass  # already linked; never stack duplicate stylesheet links
+    elif "</head>" in s:
         s = s.replace("</head>", link + "</head>", 1)
     else:
         s = re.sub(r'(<title>.*?</title>)', r'\1' + link, s, count=1, flags=re.S)
@@ -530,7 +532,9 @@ for fname, cfg in HUBS.items():
     # 9. Hero image first inside .hero (text under it)
     if cfg["hero"]:
         img = f'<img class="t-hero-img" src="{cfg["hero"]}" alt="{cfg["name"]}">'
-        s2 = re.sub(r'(<div[^>]*class="?hero"?[^>]*>)', r'\1' + img, s, count=1)
+        # Exactly one hero: collapse repeats from prior rebuilds, inject only if absent
+        s = re.sub(r'(<img class="t-hero-img"[^>]*>)(?:\s*\1)+', r'\1', s)
+        s2 = s if 'class="t-hero-img"' in s else re.sub(r'(<div[^>]*class="?hero"?[^>]*>)', r'\1' + img, s, count=1)
         if s2 == s:
             s2 = re.sub(r'(<main[^>]*>)', r'\1' + img, s, count=1)
         s = s2
@@ -716,3 +720,59 @@ def apply_woodys_chat():
     print(f"woodys-chat: {len(changed)} pages updated {changed}")
 if __name__=="__main__" and "--woodys-chat" in sys.argv:
     apply_woodys_chat(); raise SystemExit
+
+# --- Haul one hero + professional pricing cards (Lawrence Dec 17 2026) ---
+# Screenshot: hub hero repeated 6x; pricing showed truck-guide cards AND the
+# same 8 tiers again as a table. Fix: exactly one hero per Haul page (text
+# below it), pricing = ONE card list, no duplicate table. Idempotent.
+HAUL_TIERS=[("Minimum / Single Item","Minimum service","$100",5),
+ ("Quarter Truck","4.75 cubic yards","$241",25),
+ ("Three-Eighths Truck","7.125 cubic yards","$338",37.5),
+ ("Half Truck","9.5 cubic yards","$431",50),
+ ("Five-Eighths Truck","11.875 cubic yards","$513",62.5),
+ ("Three-Quarter Truck","14.25 cubic yards","$587",75),
+ ("Seven-Eighths Truck","16.625 cubic yards","$661",87.5),
+ ("Full Truck","19 cubic yards","$732",100)]
+def _haul_pricing_section():
+    cards="".join(
+      f'<article class="hp-card{" hp-card--full" if i==7 else ""}">'
+      f'<div class="hp-fill" aria-hidden="true"><i style="width:{w}%"></i></div>'
+      f'<span class="hp-card__label">{name}</span>'
+      f'<span class="hp-card__cy">{cy}</span>'
+      f'<span class="hp-card__price">{price}</span></article>'
+      for i,(name,cy,price,w) in enumerate(HAUL_TIERS))
+    return ('<section id="pricing" class="haul-pricing"><div class="hp-inner">'
+      '<p class="hp-eyebrow">Load pricing · 19-cubic-yard truck</p>'
+      '<h2>MORE JUNK. MORE TRUCK. BETTER VALUE.</h2>'
+      '<p class="hp-lead">Professional junk removal and debris hauling throughout Washington, DC, Maryland, and Northern Virginia. '
+      'Our 19-cubic-yard truck provides 18.75% more volume than a 16-cubic-yard truck — see exactly how much hauling capacity you are getting before requesting your estimate.</p>'
+      '<p class="hp-min"><strong>$100 minimum</strong><span>Minimum / single-item service. Prices below are by load size.</span></p>'
+      f'<div class="hp-cards">{cards}</div>'
+      '<p class="hp-note">Final pricing is subject to confirmed load volume, material type, weight, and accessibility. '
+      'Send photos and we will confirm load size and price before work begins.</p>'
+      '<p class="hp-links"><a href="junk-removal-pricing-washington-dc.html">Full pricing &amp; truck sizes</a> · '
+      '<a href="construction-debris-washington-dc.html">Construction debris removal</a> · '
+      '<a href="house-cleanouts-washington-dc.html">House &amp; property cleanouts</a> · '
+      '<a href="junk-removal-prince-georges-county-md.html">Prince George\'s County junk removal</a></p>'
+      '</div></section>')
+def apply_haul_hero_pricing():
+    changed=[]
+    for p in sorted(Path(".").glob("*.html")):
+        s=orig=p.read_text(errors="ignore")
+        m=re.search(r'<body[^>]*>',s)
+        if not m or 'skin-haul' not in m.group(0): continue
+        # 1. Dedupe repeated hero imgs (same tag back-to-back, any src)
+        s=re.sub(r'(<img class="t-hero-img"[^>]*>)(?:\s*\1)+',r'\1',s)
+        # 2. Gallery had no hero: one hero, text below it
+        if p.name=="haul-it-all-work-gallery-washington-dc.html" and 't-hero-img' not in s:
+            s=s.replace('<main>','<main><div class="hero"><img class="t-hero-img" src="haul-it-all-hero.jpg" alt="Haul It All junk removal in Washington DC"></div>',1)
+        # 3. Pricing: replace guide+table duplicate with one card list
+        if 'class="haul-pricing"' in s:
+            s=re.sub(r'<section id="pricing" class="haul-pricing">.*?</section>',
+                     lambda _: _haul_pricing_section(), s, count=1, flags=re.S)
+        # 4. Cache-bust so phones get new card CSS
+        s=re.sub(r'template\.css\?v=[\w]+','template.css?v=20261217haulhero',s)
+        if s!=orig: p.write_text(s); changed.append(p.name)
+    print(f"haul-hero-pricing: {len(changed)} pages updated {changed}")
+if __name__=="__main__" and "--haul-hero-pricing" in sys.argv:
+    apply_haul_hero_pricing(); raise SystemExit

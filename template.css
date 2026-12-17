@@ -602,3 +602,39 @@ body:has(.woody-pricing){padding-bottom:0}
  .wp-scope:empty{display:none}
  .t-chat{bottom:calc(92px + env(safe-area-inset-bottom))!important;padding:10px 16px!important;font-size:14px!important}
 }
+
+/* Haul pricing professional cards — ONE list, no duplicate table (Lawrence Dec 17 2026) */
+body.skin-haul .haul-pricing{background:linear-gradient(180deg,#fffdf8,#fff);color:#181510;padding:48px 6% 56px}
+.hp-inner{max-width:1080px;margin:0 auto}
+.hp-eyebrow{letter-spacing:2.5px;text-transform:uppercase;font-size:12px;font-weight:800;color:#0b5a73;margin:0 0 10px}
+body.skin-haul .haul-pricing h2{font-size:clamp(28px,6vw,44px);line-height:1.12;margin:0 0 14px;color:#181510}
+.hp-lead{font-size:17px;line-height:1.65;color:#33424a;max-width:780px;margin:0 0 18px}
+.hp-min{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;background:#07384a;color:#fff;border-radius:14px;padding:16px 20px;margin:0 0 22px}
+.hp-min strong{font-size:26px;color:#ffab22}
+.hp-min span{font-size:15px;line-height:1.5}
+.hp-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 20px}
+.hp-card{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid #d9e4e8;border-top:4px solid #0e7c9c;border-radius:16px;padding:18px;box-shadow:0 8px 24px rgba(7,56,74,.08)}
+.hp-card--full{border-top-color:#ffab22;background:#fffaf0}
+.hp-fill{height:14px;border:2px solid #07384a;border-radius:4px;overflow:hidden;background:#eef4f6;margin-bottom:6px}
+.hp-fill i{display:block;height:100%;background:linear-gradient(90deg,#0e7c9c,#ffab22)}
+.hp-card__label{font-size:14px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;color:#0b5a73;line-height:1.35}
+.hp-card__cy{font-size:14px;color:#52666f}
+.hp-card__price{font-size:34px;font-weight:900;line-height:1.05;color:#181510;margin-top:auto}
+.hp-note{font-size:15px;line-height:1.65;color:#33424a;margin:0 0 12px}
+.hp-links{font-size:15px;line-height:1.7;margin:0}
+body.skin-haul .haul-pricing .hp-links a{color:#0b5a73;font-weight:700}
+@media(max-width:800px){.hp-cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){body.skin-haul .haul-pricing{padding:36px 5% 110px}.hp-cards{gap:10px}.hp-card{padding:14px}.hp-card__price{font-size:28px}.hp-min strong{font-size:23px}}
+/* Haul pricing contrast: beat svc-page white-text rules on light cards */
+html body.skin-haul main .haul-pricing h2{color:#181510}
+html body.skin-haul main .haul-pricing p.hp-lead,html body.skin-haul main .haul-pricing p.hp-note{color:#33424a}
+html body.skin-haul main .haul-pricing p.hp-eyebrow{color:#0b5a73}
+html body.skin-haul main .haul-pricing .hp-min{color:#fff}
+html body.skin-haul main .haul-pricing .hp-min strong{color:#ffab22}
+html body.skin-haul main .haul-pricing .hp-card__label{color:#0b5a73}
+html body.skin-haul main .haul-pricing .hp-card__cy{color:#52666f}
+html body.skin-haul main .haul-pricing .hp-card__price{color:#181510}
+html body.skin-haul main .haul-pricing .hp-links{color:#33424a}
+html body.skin-haul main .haul-pricing .hp-links a{color:#0b5a73}
+html body.skin-haul main .haul-pricing .hp-card{background:#fff;color:#181510}
+html body.skin-haul main .haul-pricing .hp-card--full{background:#fffaf0}
