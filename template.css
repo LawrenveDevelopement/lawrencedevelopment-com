@@ -423,3 +423,24 @@ main img[src*="logo"],footer img[src*="logo"]{width:85%;max-width:340px;height:a
 .t-header .t-menu a{color:var(--t-menu-text)!important;background:transparent!important}
 .t-header .t-menu a:hover,.t-header .t-menu a:focus{background:var(--t-action)!important;color:var(--t-action-text)!important}
 body:not([class*="skin-"]) .t-header .t-menu-btn{color:#f6af50!important}
+
+/* White divisions (Lawrence Dec 16): Modern Stairs header white all
+   the way across, logo left, dark hamburger top right, no Get
+   Estimate circle. Same clean treatment Green Care + Optimal. */
+.t-header:has(>.t-brand[href^="modern-stairs"]),
+.t-header:has(>.t-brand[href^="green-care"]),
+.t-header:has(>.t-brand[href^="optimal-cleaning"]){
+  background:#ffffff!important;text-align:left;padding:14px 64px 12px 6%}
+.t-header:has(>.t-brand[href^="modern-stairs"]) .t-brand img,
+.t-header:has(>.t-brand[href^="green-care"]) .t-brand img,
+.t-header:has(>.t-brand[href^="optimal-cleaning"]) .t-brand img{margin:0}
+body .t-header:has(>.t-brand[href^="modern-stairs"]) .t-menu-btn,
+body .t-header:has(>.t-brand[href^="green-care"]) .t-menu-btn,
+body .t-header:has(>.t-brand[href^="optimal-cleaning"]) .t-menu-btn{color:#201e19!important}
+.t-header:has(>.t-brand[href^="modern-stairs"]) .t-brand,
+.t-header:has(>.t-brand[href^="green-care"]) .t-brand,
+.t-header:has(>.t-brand[href^="optimal-cleaning"]) .t-brand{display:block;text-align:left}
+.t-header:has(>.t-brand[href^="modern-stairs"]) .t-brand img,
+.t-header:has(>.t-brand[href^="green-care"]) .t-brand img,
+.t-header:has(>.t-brand[href^="optimal-cleaning"]) .t-brand img{
+  margin:0!important;height:130px!important;width:auto!important;max-width:68vw!important;object-fit:contain!important}
