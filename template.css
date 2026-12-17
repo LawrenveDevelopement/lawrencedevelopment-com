@@ -708,3 +708,20 @@ body.skin-green #pricing .gcl-inner{width:100%;background:transparent;color:#143
 body.skin-green.svc-page #pricing.gcl-pricing div{background:transparent}
 body.skin-green.svc-page #pricing .gcl-hl{background:#fff}
 body.skin-green #pricing .gcl-grid,body.skin-green #pricing .gcl-highlights{background:transparent}
+
+/* Upsell contrast fix (Lawrence Dec 17 2026): division skins painted card
+   headings dark purple on dark cards. Headings white/light on dark, always. */
+html body .upsell-loop{background:#181510;color:#ffffff}
+html body .upsell-loop>h2,html body .upsell-loop h2{color:#ffffff}
+html body .upsell-loop>small{color:#f6af50}
+html body .upsell-loop .upsell-card{background:#221e18;color:#ffffff}
+html body .upsell-loop .upsell-card strong{color:#ffffff}
+html body .upsell-loop .upsell-card span{color:#f0e7d6}
+html body .upsell-loop .upsell-card .upsell-card__k{color:#f6af50}
+html body .upsell-loop .upsell-card em{color:#f6af50}
+html body .upsell-loop .upsell-card--cta{background:#f6af50;color:#181510}
+html body .upsell-loop .upsell-card--cta strong{color:#3d0a2e}
+html body .upsell-loop .upsell-card--cta span{color:#3a2c14}
+html body .upsell-loop .upsell-card--cta .upsell-card__k,
+html body .upsell-loop .upsell-card--cta em{color:#181510}
+html body .upsell-loop .upsell-loop__hubs a{color:#f6af50}
