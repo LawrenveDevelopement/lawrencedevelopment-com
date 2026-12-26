@@ -26,9 +26,9 @@ document.getElementById('apply-form').addEventListener('submit',async function(e
 var n=document.getElementById('a-name').value.trim(),ph=document.getElementById('a-phone').value.trim(),em=document.getElementById('a-email').value.trim(),ex=document.getElementById('a-exp').value,tr=document.getElementById('a-trans').value,msg=document.getElementById('apply-msg');
 if(!n||ph.replace(/\D/g,'').length<10){msg.textContent='Please add your name and a 10-digit mobile phone so staff can contact you.';return;}
 var body='OPTIMAL CLEANER APPLICATION\nName: '+n+'\nPhone: '+ph+'\nEmail: '+(em||'—')+'\nExperience: '+ex+'\nTransportation: '+tr+'\nCall/text applicant: tel:'+ph.replace(/\D/g,'');
-msg.textContent='Sending your application…';
-try{var c=new AbortController();setTimeout(function(){c.abort()},6000);
-var r=await fetch('https://formsubmit.co/ajax/info@lawrencedevelopment.com',{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'Optimal cleaner application — '+n+' '+ph,message:body,name:n,phone:ph,email:em})});
+msg.textContent='Sending your application… One tap below texts it to Tammy instantly:';document.getElementById('apply-sms').href='sms:+12027047908?&body='+encodeURIComponent(body);document.getElementById('apply-mail').href='mailto:info@lawrencedevelopment.com?subject='+encodeURIComponent('Optimal cleaner application — '+n)+'&body='+encodeURIComponent(body);document.getElementById('apply-fallback').hidden=false;
+try{var c=new AbortController();setTimeout(function(){c.abort()},45000);
+var r=await fetch('https://formsubmit.co/ajax/babb7a0d72763be5e9c5e02c6c196724',{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'Optimal cleaner application — '+n+' '+ph,message:body,name:n,phone:ph,email:em})});
 if(!r.ok)throw 0;msg.innerHTML='<b>\u2713 Application received — Tammy has your name and phone and can call or text you right away.</b>';}
 catch(_){msg.textContent='Tap below to send it in one tap — staff can then contact you immediately.';
 document.getElementById('apply-sms').href='sms:+12027047908?&body='+encodeURIComponent(body);

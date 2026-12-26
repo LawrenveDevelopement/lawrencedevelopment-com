@@ -208,6 +208,7 @@ footer{padding:34px 0 20px;color:#7a5a6b;font-size:14px}
    <div class="btnrow" id="lead-actions" hidden>
     <a class="btn" id="lead-text" href="#">Text my request to Tammy</a>
     <a class="btn alt" id="lead-email" href="#">Email my request</a>
+    <a class="btn alt" href="optimal-service-packet.html" target="_blank" rel="noopener">Open the Service Packet</a>
     <a class="btn alt" href="https://clienthub.getjobber.com/hubs/9bf5d7a5-426a-4bbe-bc80-74c447fd4c07/public/requests/5087348/embedded_new" target="_blank" rel="noopener">Jobber intake form</a>
    </div>
    <h3 id="price-title" class="fs24 mt22">Your price</h3>
@@ -400,10 +401,10 @@ $('to-step2').onclick=function(){
  var cleansYr={weekly:52,biweekly:26,monthly:12,once:0}[S.freq];
  $('save-line').textContent='You save '+money(save)+' per clean as a member ('+money(pr.std)+' standard vs. '+money(pr.mem)+' member). '+(cleansYr?('At '+FREQ[S.freq].label.toLowerCase()+' cleans that is '+money(save*cleansYr)+' saved per year — minus the $30/month membership ($360/year), you still come out '+money(save*cleansYr-360)+' ahead every year. '):'Membership is $30/month — it pays for itself on your first clean. ')+'Your cleaner still keeps 100%.';
  goStep(2);
- $('lead-status').textContent='Sending your service request to Tammy…';$('lead-actions').hidden=true;
+ $('lead-status').textContent='Sending your service request to Tammy… One tap below texts it to her instantly:';$('lead-actions').hidden=false;
  notifyStaff('price requested',function(ok){
   if(ok){$('lead-status').textContent='✓ Request received — Tammy has your name, phone, and quote and can call or text you right away.'}
-  else{$('lead-status').textContent='Your price is below. One tap sends your request straight to Tammy so she can call or text you right away:';
+  else{$('lead-status').textContent='Your price is below. Tap Text my request — it goes straight to Tammy so she can call or text you right away:';
    $('lead-actions').hidden=false}})};
 
 function leadLines(stage){var pr=prices(),name=$('f-name').value.trim(),phone=$('f-phone').value.trim(),digits=phone.replace(/\D/g,'');
@@ -422,8 +423,8 @@ function notifyStaff(stage,done){var L=leadLines(stage),msg=L.lines.join('\n');
  $('lead-text').href='sms:+12027047908?&body='+encodeURIComponent(msg);
  $('lead-email').href='mailto:info@lawrencedevelopment.com?subject='+encodeURIComponent('Optimal Cleaning — Service Request: '+L.name+' '+L.phone)+'&body='+encodeURIComponent(msg);
  var ctrl=('AbortController' in window)?new AbortController():null;
- var timer=ctrl?setTimeout(function(){ctrl.abort()},6000):null;
- fetch('https://formsubmit.co/ajax/info@lawrencedevelopment.com',{method:'POST',
+ var timer=ctrl?setTimeout(function(){ctrl.abort()},45000):null;
+ fetch('https://formsubmit.co/ajax/babb7a0d72763be5e9c5e02c6c196724',{method:'POST',
   headers:{'Content-Type':'application/json','Accept':'application/json'},
   body:JSON.stringify({_subject:'Optimal Cleaning — Service Request: '+L.name+' ('+L.phone+')',_replyto:L.email||'info@lawrencedevelopment.com',_autoresponse:'Thank you for asking Optimal Cleaning for a quote. We will call you with one flat price. No home visit needed. Open the Service Packet: https://lawrencedevelopment.com/optimal-service-packet.html — Call or Text (202) 704-7908. — Tammy, Optimal Cleaning',name:L.name,phone:L.phone,email:L.email,message:msg}),
   signal:ctrl?ctrl.signal:undefined})
