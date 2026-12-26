@@ -107,6 +107,9 @@ footer{padding:34px 0 20px;color:#7a5a6b;font-size:14px}
 .trust{grid-template-columns:1fr 1fr}.freq{grid-template-columns:1fr 1fr}.dates{grid-template-columns:repeat(4,1fr)}
 .windows,.extras{grid-template-columns:1fr 1fr}.included ul{columns:1}.quote{padding:20px 16px}
 .calltop{font-size:15px}.hright{flex-direction:column;gap:0;align-items:flex-end}.open{font-size:12px}h1{font-size:40px}}
+.recommend{background:#fdf2f8;border:2px solid #a4135c;border-radius:14px;padding:14px 16px;font-weight:700;color:#5c0e3a;margin:10px 0}
+.mt6{margin-top:6px}.mt22{margin-top:22px}.fs16{font-size:16px}.fs24{font-size:24px}.pt0{padding-top:0}.mb0{margin-bottom:0}.center{justify-content:center}.xscroll{overflow-x:auto}
+.btn.light{background:#fff;color:#5c0e3a}.btn.ghost{background:transparent;border:2px solid #fff}
 </style></head>
 <body>
 <header>
@@ -133,13 +136,13 @@ footer{padding:34px 0 20px;color:#7a5a6b;font-size:14px}
     <div><span>Standard · 1 bedroom</span><b>$200</b></div>
     <div class="member"><span>Members pay</span><b>$150</b></div>
    </div>
-   <div class="btnrow" style="margin-top:6px">
+   <div class="btnrow mt6">
     <a class="btn" href="#quote">See my price</a>
     <a class="btn alt" href="tel:+12027047908">Call or Text (202) 704-7908</a>
    </div>
    <p class="note">Serving Washington, DC and select Maryland / Northern Virginia. Mon–Sat.</p>
   </div>
-  <img class="main" src="optimal-cleaning-residential.jpg" alt="Optimal Cleaning professional cleaning a Washington DC home">
+  <img class="main" fetchpriority="high" decoding="async" src="optimal-cleaning-residential.jpg" alt="Optimal Cleaning professional cleaning a Washington DC home">
  </div>
  <div class="trust">
   <div><span class="check">✓</span><b>Background check required</b> — ID verification and a background check are required before a cleaner's first job.</div>
@@ -151,7 +154,7 @@ footer{padding:34px 0 20px;color:#7a5a6b;font-size:14px}
 
 <section id="quote"><div class="wrap">
  <h2>Get your price in 3 steps</h2>
- <p class="note" style="font-size:16px">No payment now. Pick your clean, see your member savings, choose your day — then send your request and we confirm.</p>
+ <p class="note fs16">No payment now. Pick your clean, see your member savings, choose your day — then send your request and we confirm.</p>
  <div class="quote">
   <div class="progress"><span id="prog1" class="on">1 · Your home</span><span id="prog2">2 · Your price</span><span id="prog3">3 · Pick your day</span></div>
 
@@ -185,7 +188,8 @@ footer{padding:34px 0 20px;color:#7a5a6b;font-size:14px}
    </div>
 
    <label for="f-last">When was your last professional clean?</label>
-   <select id="f-last"><option>Within the last month</option><option>1–3 months ago</option><option>3–6 months ago</option><option>More than 6 months ago</option><option>Never / not sure</option></select>
+   <select id="f-last"><option value="within30">Within the last month</option><option value="within90">1–3 months ago (within 90 days)</option><option value="over90">More than 90 days ago</option><option value="over180">More than 6 months ago</option><option value="never">Never / not sure</option></select>
+   <p class="recommend" id="deep-recommend" hidden></p>
 
    <label class="consent"><input type="checkbox" id="f-sms"><span>Text me about my booking at the number above. Message &amp; data rates may apply. Reply STOP to opt out. (Optional — we can also reach you by phone or email.)</span></label>
 
@@ -196,13 +200,13 @@ footer{padding:34px 0 20px;color:#7a5a6b;font-size:14px}
 
   <!-- STEP 2 -->
   <div class="panel" id="step2">
-   <h3 id="price-title" style="font-size:24px">Your price</h3>
+   <h3 id="price-title" class="fs24">Your price</h3>
    <p class="note" id="price-sub"></p>
    <div class="bigprice">
     <div class="box"><span>STANDARD PRICE</span><div class="amt" id="amt-standard">$200</div><p class="note">per clean, no membership</p>
      <button type="button" class="btn alt" id="pick-standard">Continue at standard price</button></div>
     <div class="box member"><span>MEMBER PRICE · $30/MONTH</span><div class="amt" id="amt-member">$150</div><p>per clean + $30/month membership</p>
-     <button type="button" class="btn" id="pick-member" style="background:#fff;color:#5c0e3a">Continue as a member →</button></div>
+     <button type="button" class="btn light" id="pick-member">Continue as a member →</button></div>
    </div>
    <p class="saveline" id="save-line"></p>
    <p class="note">Frequency savings are already in both prices above. Membership is $30/month, pause or cancel anytime. Final price is confirmed before your clean — no surprises at the door. Extras are priced and approved by you before we start.</p>
@@ -211,7 +215,7 @@ footer{padding:34px 0 20px;color:#7a5a6b;font-size:14px}
 
   <!-- STEP 3 -->
   <div class="panel" id="step3">
-   <h3 style="font-size:24px">Pick your day</h3>
+   <h3 class="fs24">Pick your day</h3>
    <label>First clean date</label>
    <div class="dates" id="date-cards"></div>
    <label>Arrival window</label>
@@ -246,7 +250,7 @@ footer{padding:34px 0 20px;color:#7a5a6b;font-size:14px}
    <textarea id="f-notes" rows="3" placeholder="Focus areas, priorities, cleaner name if requesting one…"></textarea>
 
    <div class="summary"><h3>Booking summary</h3><table id="summary-table"></table>
-   <p class="note" style="margin-bottom:0">Sending opens your email app addressed to info@lawrencedevelopment.com with everything filled in — nothing is submitted until you press send. We reply to confirm your day, set up membership/card on file if you chose member pricing, and lock your final price.</p></div>
+   <p class="note mb0">Sending opens your email app addressed to info@lawrencedevelopment.com with everything filled in — nothing is submitted until you press send. We reply to confirm your day, set up membership/card on file if you chose member pricing, and lock your final price.</p></div>
 
    <p class="err" id="err3">Please pick a date and add your home address.</p>
    <div class="btnrow">
@@ -259,10 +263,10 @@ footer{padding:34px 0 20px;color:#7a5a6b;font-size:14px}
  </div>
 </div></section>
 
-<section id="pricing" style="padding-top:0"><div class="wrap">
+<section id="pricing" class="pt0"><div class="wrap">
  <h2>Simple, honest pricing</h2>
- <p class="note" style="font-size:16px">Membership is <b>$30/month</b>. Members save on every clean, plus frequency savings: monthly −$10, every 2 weeks −$30, weekly −$40 per clean.</p>
- <div style="overflow-x:auto"><table class="prices">
+ <p class="note fs16">Membership is <b>$30/month</b>. Members save on every clean, plus frequency savings: monthly −$10, every 2 weeks −$30, weekly −$40 per clean.</p>
+ <div class="xscroll"><table class="prices">
   <tr><th>Home</th><th>Standard</th><th>Standard · Member</th><th>Deep</th><th>Deep · Member</th><th>Move-in/out</th><th>Move · Member</th></tr>
   <tr><td>Studio</td><td>$175</td><td class="m">$130</td><td>$250</td><td class="m">$190</td><td>$320</td><td class="m">$245</td></tr>
   <tr><td>1 bedroom</td><td>$200</td><td class="m">$150</td><td>$298</td><td class="m">$225</td><td>$370</td><td class="m">$280</td></tr>
@@ -273,26 +277,26 @@ footer{padding:34px 0 20px;color:#7a5a6b;font-size:14px}
  <p class="note">Prices by bedroom count; bathrooms included. Larger or heavily soiled homes are confirmed with you before the clean. <a href="optimal-cleaning-join.html">Join as a member →</a></p>
 </div></section>
 
-<section id="services" style="padding-top:0"><div class="wrap">
+<section id="services" class="pt0"><div class="wrap">
  <h2>Cleaning services</h2>
  <div class="services">
-  <div class="svc"><img src="optimal-heroes/house-cleaning.jpg" alt="House cleaning"><div><h3>Standard house cleaning</h3><p>From <b>$175</b> · Members from <b>$130</b>. Kitchens, baths, floors, dusting — the regular reset your home deserves.</p><a href="#quote"><b>Get my price →</b></a></div></div>
-  <div class="svc"><img src="optimal-heroes/deep-cleaning.jpg" alt="Deep cleaning"><div><h3>Deep cleaning</h3><p>From <b>$250</b> · Members from <b>$190</b>. Buildup, baseboards, and the details a standard clean doesn't reach.</p><a href="#quote"><b>Get my price →</b></a></div></div>
-  <div class="svc"><img src="optimal-heroes/move-in-move-out-cleaning.jpg" alt="Move-in move-out cleaning"><div><h3>Move-in / move-out</h3><p>From <b>$320</b> · Members from <b>$245</b>. Empty-home clean ready for keys, listing photos, or inspection.</p><a href="#quote"><b>Get my price →</b></a></div></div>
-  <div class="svc"><img src="optimal-heroes/recurring-maid-service.jpg" alt="Recurring maid service"><div><h3>Recurring maid service</h3><p>Weekly saves $40/clean, every 2 weeks saves $30, monthly saves $10 — on top of member pricing.</p><a href="#quote"><b>Get my price →</b></a></div></div>
-  <div class="svc"><img src="optimal-heroes/airbnb-turnover-cleaning.jpg" alt="Airbnb turnover cleaning"><div><h3>Airbnb &amp; turnover</h3><p>Guest-ready turnovers for hosts and property managers. Call for turnover pricing.</p><a href="tel:+12027047908"><b>Call or Text (202) 704-7908 →</b></a></div></div>
-  <div class="svc"><img src="optimal-cleaning-commercial.jpg" alt="Commercial cleaning"><div><h3>Commercial &amp; post-construction</h3><p>Offices, retail, and post-construction cleans across DC, Maryland, and Northern Virginia.</p><a href="tel:+12027047908"><b>Call or Text (202) 704-7908 →</b></a></div></div>
+  <div class="svc"><img loading="lazy" decoding="async" src="optimal-heroes/house-cleaning.jpg" alt="House cleaning"><div><h3>Standard house cleaning</h3><p>From <b>$175</b> · Members from <b>$130</b>. Kitchens, baths, floors, dusting — the regular reset your home deserves.</p><a href="#quote"><b>Get my price →</b></a></div></div>
+  <div class="svc"><img loading="lazy" decoding="async" src="optimal-heroes/deep-cleaning.jpg" alt="Deep cleaning"><div><h3>Deep cleaning</h3><p>From <b>$250</b> · Members from <b>$190</b>. Buildup, baseboards, and the details a standard clean doesn't reach.</p><a href="#quote"><b>Get my price →</b></a></div></div>
+  <div class="svc"><img loading="lazy" decoding="async" src="optimal-heroes/move-in-move-out-cleaning.jpg" alt="Move-in move-out cleaning"><div><h3>Move-in / move-out</h3><p>From <b>$320</b> · Members from <b>$245</b>. Empty-home clean ready for keys, listing photos, or inspection.</p><a href="#quote"><b>Get my price →</b></a></div></div>
+  <div class="svc"><img loading="lazy" decoding="async" src="optimal-heroes/recurring-maid-service.jpg" alt="Recurring maid service"><div><h3>Recurring maid service</h3><p>Weekly saves $40/clean, every 2 weeks saves $30, monthly saves $10 — on top of member pricing.</p><a href="#quote"><b>Get my price →</b></a></div></div>
+  <div class="svc"><img loading="lazy" decoding="async" src="optimal-heroes/airbnb-turnover-cleaning.jpg" alt="Airbnb turnover cleaning"><div><h3>Airbnb &amp; turnover</h3><p>Guest-ready turnovers for hosts and property managers. Call for turnover pricing.</p><a href="tel:+12027047908"><b>Call or Text (202) 704-7908 →</b></a></div></div>
+  <div class="svc"><img loading="lazy" decoding="async" src="optimal-cleaning-commercial.jpg" alt="Commercial cleaning"><div><h3>Commercial &amp; post-construction</h3><p>Offices, retail, and post-construction cleans across DC, Maryland, and Northern Virginia.</p><a href="tel:+12027047908"><b>Call or Text (202) 704-7908 →</b></a></div></div>
  </div>
 </div></section>
 
-<section id="process" style="padding-top:0"><div class="wrap">
+<section id="process" class="pt0"><div class="wrap">
  <h2>How it works</h2>
  <div class="steps">
   <div class="step"><div class="n">1</div><h3>See your price</h3><p>Tell us about your home above. Standard 1-bedroom is $200 — members pay $150. No payment to get your price.</p></div>
   <div class="step"><div class="n">2</div><h3>Pick your day</h3><p>Choose a date and arrival window. We confirm, set up your $30/month membership and card on file if you're joining, and lock your final price.</p></div>
   <div class="step"><div class="n">3</div><h3>Meet your cleaner</h3><p>Look for the plum Optimal apron and photo ID badge at your door. Your cleaner keeps 100% of the clean price.</p></div>
  </div>
- <div class="trust" style="margin-top:22px">
+ <div class="trust mt22">
   <div><span class="check">✓</span><b>Background check required</b> before a cleaner's first job, plus ID verification.</div>
   <div><span class="check">✓</span><b>Apron + photo ID</b> required and visible on every job.</div>
   <div><span class="check">✓</span><b>Cleaners keep 100%</b> — and subscribe $30/month, same as members.</div>
@@ -300,9 +304,10 @@ footer{padding:34px 0 20px;color:#7a5a6b;font-size:14px}
  </div>
 </div></section>
 
-<section id="faq" style="padding-top:0"><div class="wrap">
+<section id="faq" class="pt0"><div class="wrap">
  <h2>Questions, answered</h2>
  <details><summary>How does the $30/month membership work?</summary><p>You subscribe for $30/month and get the member price on every clean — for example, a standard 1-bedroom clean is $200, members pay $150. Pause or cancel anytime. Join on the <a href="optimal-cleaning-join.html">join page</a> or right in the quote above.</p></details>
+ <details><summary>Standard or deep — which do I need?</summary><p>If your home hasn't been professionally cleaned within the last 90 days, start with a <b>deep clean</b> — it removes the buildup a standard clean isn't built for. After that first reset, standard cleans keep it up. The quote above recommends deep automatically when you tell us it's been more than 90 days.</p></details>
  <details><summary>What do frequency savings mean?</summary><p>Recurring cleans cost less per visit: monthly saves $10 per clean, every 2 weeks saves $30, and weekly saves $40. The savings apply to both standard and member prices and are already included in the price you see in Step 2.</p></details>
  <details><summary>Do cleaners really keep 100%?</summary><p>Yes. Cleaners subscribe for $30/month and keep 100% of their earnings on every job. That's why member prices can be lower — there's no middleman taking a cut of the clean.</p></details>
  <details><summary>Who is coming to my home?</summary><p>ID verification and a background check are required before a cleaner's first job. On every job, your cleaner is required to wear a plum Optimal-branded apron and an Optimal photo ID badge where you can see them.</p></details>
@@ -311,12 +316,12 @@ footer{padding:34px 0 20px;color:#7a5a6b;font-size:14px}
  <details><summary>I'm a cleaner — how do I join?</summary><p>Cleaners keep 100% and subscribe $30/month. Start on the <a href="optimal-cleaning-cleaners.html">cleaners page</a>.</p></details>
 </div></section>
 
-<section style="padding-top:0"><div class="wrap"><div class="final">
+<section class="pt0"><div class="wrap"><div class="final">
  <h2>Standard $200. Members $150.</h2>
  <p>Join for $30/month and save on every clean — while your cleaner keeps 100%.</p>
- <div class="btnrow" style="justify-content:center">
-  <a class="btn" href="#quote" style="background:#fff;color:#5c0e3a">See my price</a>
-  <a class="btn" href="tel:+12027047908" style="background:transparent;border:2px solid #fff">Call or Text (202) 704-7908</a>
+ <div class="btnrow center">
+  <a class="btn light" href="#quote">See my price</a>
+  <a class="btn ghost" href="tel:+12027047908">Call or Text (202) 704-7908</a>
  </div>
 </div></div></section>
 
@@ -347,6 +352,7 @@ var BED=['Studio','1 bedroom','2 bedrooms','3 bedrooms','4 bedrooms'];
 var S={bed:1,bath:1,type:'standard',freq:'biweekly',plan:'member',date:'',window:'8–10 AM',extras:[]};
 function $(id){return document.getElementById(id)}
 function money(n){return '$'+n}
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function freqSave(){return S.type==='move'?0:FREQ[S.freq].save}
 function prices(){var p=PRICES[S.type],s=freqSave();return{std:p.std[S.bed]-s,mem:p.mem[S.bed]-s}}
 function renderIncluded(){$('included-title').textContent="What's included — "+PRICES[S.type].label;
@@ -375,6 +381,7 @@ $('to-step2').onclick=function(){
  $('price-sub').textContent=BED[S.bed]+' · '+S.bath+' bath · ~'+$('f-sqft').value+' sq ft · '+FREQ[S.freq].label+(freqSave()?' (frequency savings −'+money(freqSave())+' included)':'');
  $('amt-standard').textContent=money(pr.std);$('amt-member').textContent=money(pr.mem);
  var save=pr.std-pr.mem;
+ $('price-sub').textContent+=(needsDeep()&&S.type==='deep'?' · Deep recommended — no professional clean in the last 90 days':'');
  $('save-line').textContent='Members save '+money(save)+' on this clean. With '+(S.freq==='weekly'?'weekly':S.freq==='biweekly'?'every-2-weeks':S.freq==='monthly'?'monthly':'regular')+' cleans, the $30/month membership pays for itself fast — and your cleaner still keeps 100%.';
  goStep(2)};
 function pickPlan(plan){S.plan=plan;$('f-freq3').value=S.freq;renderSummary();goStep(3)}
@@ -405,7 +412,7 @@ function renderSummary(){var pr=prices(),amt=S.plan==='member'?pr.mem:pr.std;
  ['Pets',$('f-pets').value.trim()||'None noted'],
  ['Extras',S.extras.length?S.extras.join(', ')+' (priced & approved before clean)':'None'],
  ['Price per clean',money(amt)+(S.plan==='member'?' + $30/month membership':'')]];
- $('summary-table').innerHTML=rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'}).join('')}
+ $('summary-table').innerHTML=rows.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>'}).join('')}
 $('submit-request').onclick=function(){
  if(!S.date||!$('f-address').value.trim()){$('err3').style.display='block';return}
  $('err3').style.display='none';var pr=prices(),amt=S.plan==='member'?pr.mem:pr.std;
@@ -414,12 +421,21 @@ $('submit-request').onclick=function(){
  'Clean: '+PRICES[S.type].label,'Home: '+BED[S.bed]+', '+S.bath+' bath, ~'+$('f-sqft').value+' sq ft',
  'Plan: '+(S.plan==='member'?'Member — $30/month membership':'Standard — no membership'),
  'Price per clean: '+money(amt)+(S.plan==='member'?' + $30/month membership':''),
- 'Frequency: '+FREQ[S.freq].label,'Last professional clean: '+$('f-last').value,
+ 'Frequency: '+FREQ[S.freq].label,'Last professional clean: '+lastLabel()+(needsDeep()?' — Deep clean recommended (90+ days)':''),
  'First clean: '+S.date,'Arrival window: '+S.window,'Cleaner preference: '+$('f-cleaner').value,
  'Address: '+$('f-address').value.trim(),'Pets: '+($('f-pets').value.trim()||'None noted'),
  'Access: '+($('f-access').value.trim()||'—'),'Extras: '+(S.extras.join(', ')||'None'),
  'Notes: '+($('f-notes').value.trim()||'—')];
  location.href='mailto:info@lawrencedevelopment.com?subject='+encodeURIComponent('Optimal Cleaning — Booking Request ('+PRICES[S.type].label+', '+money(amt)+')')+'&body='+encodeURIComponent(lines.join('\n'))};
+function needsDeep(){var v=$('f-last').value;return v==='over90'||v==='over180'||v==='never'}
+function lastLabel(){return $('f-last').options[$('f-last').selectedIndex].text}
+$('f-last').onchange=function(){var rec=$('deep-recommend');
+ if(needsDeep()&&S.type==='standard'){S.type='deep';selectCards('type-cards','type','deep');renderIncluded();
+  var pr=prices();rec.hidden=false;
+  rec.textContent='\u2605 Recommended for you: a Deep clean. Homes not professionally cleaned in the last 90 days need a top-to-bottom reset first \u2014 buildup a standard clean is not built for. We switched your quote to Deep ('+money(pr.std)+' \u00b7 Members '+money(pr.mem)+'). Tap Standard above if you prefer it.'}
+ else if(needsDeep()){rec.hidden=false;rec.textContent='\u2605 Good call \u2014 homes not professionally cleaned in the last 90 days should start with a Deep clean, then stay on Standard.'}
+ else{rec.hidden=true}
+ renderSummary()};
 renderIncluded();renderSummary();
 </script>
 </body></html>

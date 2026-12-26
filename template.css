@@ -730,3 +730,11 @@ html body .upsell-loop .upsell-card--cta span{color:#3a2c14}
 html body .upsell-loop .upsell-card--cta .upsell-card__k,
 html body .upsell-loop .upsell-card--cta em{color:#181510}
 html body .upsell-loop .upsell-loop__hubs a{color:#f6af50}
+
+/* Optimal media (root classes, replaces inline patches) */
+.opt-media{max-width:960px;margin:24px auto;padding:0 16px}
+.opt-media video{width:100%;height:auto;border-radius:16px;display:block;background:#5c0e3a}
+.opt-fig{margin:20px 0;text-align:center}
+.opt-fig img{width:100%;max-width:620px;height:auto;border-radius:18px;display:block;margin:auto}
+.opt-fig.narrow img{max-width:560px}
+.opt-fig figcaption{font-family:Arial;font-size:15px;color:#5c0e3a;margin-top:10px}
