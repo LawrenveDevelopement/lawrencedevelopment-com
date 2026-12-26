@@ -15,7 +15,7 @@
 <meta name="twitter:image" content="https://lawrencedevelopment.com/og-optimal-logo-v1.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HouseCleaningService","name":"Optimal Cleaning by Lawrence Development","url":"https://lawrencedevelopment.com/optimal-cleaning-washington-dc.html","telephone":"+1-202-704-7908","areaServed":["Washington, DC","Maryland","Northern Virginia"],"parentOrganization":{"@type":"Organization","name":"Lawrence Development Corporation","url":"https://lawrencedevelopment.com/"}}</script>
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.55 Arial,Helvetica,sans-serif;color:#3d0a28;background:#fffbfc;padding-bottom:76px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:152px}section[id]{scroll-margin-top:152px}body{margin:0;font:16px/1.55 Arial,Helvetica,sans-serif;color:#3d0a28;background:#fffbfc;padding-bottom:76px}
 a{color:#a4135c}.wrap{max-width:1080px;margin:auto;padding:0 18px}
 header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #f0d7e2}
 .hbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 18px;max-width:1080px;margin:auto}
@@ -70,7 +70,10 @@ input[type=range]{accent-color:#a4135c;padding:0;border:none}
 .note{font-size:14px;color:#7a5a6b}
 .err{color:#b3261e;font-weight:700;display:none;margin-top:12px}
 .panel{display:none}.panel.on{display:block}
-.bigprice{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+.bigprice{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;margin:18px 0;align-items:stretch}
+.vsbadge{align-self:center;width:46px;height:46px;border-radius:50%;background:#a4135c;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 4px 14px rgba(164,19,92,.35)}
+.bigprice .base{font-size:14px;font-weight:700;margin:8px 0 2px}
+.bigprice .box .btn{width:100%;padding:14px 10px}
 .bigprice .box{border:2px solid #f0d7e2;border-radius:18px;padding:22px;text-align:center;background:#fff}
 .bigprice .box.member{border-color:#a4135c;background:#5c0e3a;color:#fff}
 .bigprice .amt{font-size:52px;font-weight:900;line-height:1.1}
@@ -103,10 +106,10 @@ footer{padding:34px 0 20px;color:#7a5a6b;font-size:14px}
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid #f0d7e2;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
 .sticky a{flex:1;text-align:center;padding:15px 8px;border-radius:999px;font-weight:800;text-decoration:none;font-size:16px}
 .sticky .call{border:2px solid #a4135c;color:#5c0e3a}.sticky .price{background:#a4135c;color:#fff}
-@media(max-width:820px){.hero-grid,.grid2,.grid3,.cards,.services,.steps,.bigprice{grid-template-columns:1fr}
+@media(max-width:820px){.hero-grid,.grid2,.grid3,.cards,.services,.steps{grid-template-columns:1fr}
 .trust{grid-template-columns:1fr 1fr}.freq{grid-template-columns:1fr 1fr}.dates{grid-template-columns:repeat(4,1fr)}
 .windows,.extras{grid-template-columns:1fr 1fr}.included ul{columns:1}.quote{padding:20px 16px}
-.calltop{font-size:15px}.hright{flex-direction:column;gap:0;align-items:flex-end}.open{font-size:12px}h1{font-size:40px}}
+.calltop{font-size:15px}.hright{flex-direction:column;gap:0;align-items:flex-end}.open{font-size:12px}h1{font-size:40px}.bigprice{gap:8px}.bigprice .box{padding:16px 10px}.bigprice .amt{font-size:38px}.vsbadge{width:36px;height:36px;font-size:13px}.bigprice .box .btn{font-size:15px}}
 .recommend{background:#fdf2f8;border:2px solid #a4135c;border-radius:14px;padding:14px 16px;font-weight:700;color:#5c0e3a;margin:10px 0}
 .mt6{margin-top:6px}.mt22{margin-top:22px}.fs16{font-size:16px}.fs24{font-size:24px}.pt0{padding-top:0}.mb0{margin-bottom:0}.center{justify-content:center}.xscroll{overflow-x:auto}
 .btn.light{background:#fff;color:#5c0e3a}.btn.ghost{background:transparent;border:2px solid #fff}
@@ -202,10 +205,12 @@ footer{padding:34px 0 20px;color:#7a5a6b;font-size:14px}
   <div class="panel" id="step2">
    <h3 id="price-title" class="fs24">Your price</h3>
    <p class="note" id="price-sub"></p>
+   <p class="note fs16"><b>Standard price vs. member price</b> — same clean, same cleaner. Members just pay less every time.</p>
    <div class="bigprice">
-    <div class="box"><span>STANDARD PRICE</span><div class="amt" id="amt-standard">$200</div><p class="note">per clean, no membership</p>
+    <div class="box"><span>STANDARD PRICE</span><div class="amt" id="amt-standard">$170</div><p class="base" id="base-standard">Base price $200</p><p class="note">per clean, no membership</p>
      <button type="button" class="btn alt" id="pick-standard">Continue at standard price</button></div>
-    <div class="box member"><span>MEMBER PRICE · $30/MONTH</span><div class="amt" id="amt-member">$150</div><p>per clean + $30/month membership</p>
+    <div class="vsbadge" aria-hidden="true">VS</div>
+    <div class="box member"><span>MEMBER PRICE</span><div class="amt" id="amt-member">$120</div><p class="base" id="base-member">Base price $150</p><p>per clean + $30/month membership</p>
      <button type="button" class="btn light" id="pick-member">Continue as a member →</button></div>
    </div>
    <p class="saveline" id="save-line"></p>
@@ -380,9 +385,13 @@ $('to-step2').onclick=function(){
  $('price-title').textContent='Your price — '+PRICES[S.type].label+', '+BED[S.bed].toLowerCase();
  $('price-sub').textContent=BED[S.bed]+' · '+S.bath+' bath · ~'+$('f-sqft').value+' sq ft · '+FREQ[S.freq].label+(freqSave()?' (frequency savings −'+money(freqSave())+' included)':'');
  $('amt-standard').textContent=money(pr.std);$('amt-member').textContent=money(pr.mem);
+ var base=PRICES[S.type],fs=freqSave();
+ $('base-standard').textContent='Base price '+money(base.std[S.bed])+(fs?' → '+money(pr.std)+' with '+FREQ[S.freq].label.toLowerCase()+' savings (−'+money(fs)+')':'');
+ $('base-member').textContent='Base price '+money(base.mem[S.bed])+(fs?' → '+money(pr.mem)+' with '+FREQ[S.freq].label.toLowerCase()+' savings (−'+money(fs)+')':'');
  var save=pr.std-pr.mem;
  $('price-sub').textContent+=(needsDeep()&&S.type==='deep'?' · Deep recommended — no professional clean in the last 90 days':'');
- $('save-line').textContent='Members save '+money(save)+' on this clean. With '+(S.freq==='weekly'?'weekly':S.freq==='biweekly'?'every-2-weeks':S.freq==='monthly'?'monthly':'regular')+' cleans, the $30/month membership pays for itself fast — and your cleaner still keeps 100%.';
+ var cleansYr={weekly:52,biweekly:26,monthly:12,once:0}[S.freq];
+ $('save-line').textContent='You save '+money(save)+' per clean as a member ('+money(pr.std)+' standard vs. '+money(pr.mem)+' member). '+(cleansYr?('At '+FREQ[S.freq].label.toLowerCase()+' cleans that is '+money(save*cleansYr)+' saved per year — minus the $30/month membership ($360/year), you still come out '+money(save*cleansYr-360)+' ahead every year. '):'Membership is $30/month — it pays for itself on your first clean. ')+'Your cleaner still keeps 100%.';
  goStep(2)};
 function pickPlan(plan){S.plan=plan;$('f-freq3').value=S.freq;renderSummary();goStep(3)}
 $('pick-member').onclick=function(){pickPlan('member')};
