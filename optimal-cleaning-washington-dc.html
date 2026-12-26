@@ -425,7 +425,7 @@ function notifyStaff(stage,done){var L=leadLines(stage),msg=L.lines.join('\n');
  var timer=ctrl?setTimeout(function(){ctrl.abort()},6000):null;
  fetch('https://formsubmit.co/ajax/info@lawrencedevelopment.com',{method:'POST',
   headers:{'Content-Type':'application/json','Accept':'application/json'},
-  body:JSON.stringify({_subject:'Optimal Cleaning — Service Request: '+L.name+' ('+L.phone+')',_replyto:L.email||'info@lawrencedevelopment.com',name:L.name,phone:L.phone,email:L.email,message:msg}),
+  body:JSON.stringify({_subject:'Optimal Cleaning — Service Request: '+L.name+' ('+L.phone+')',_replyto:L.email||'info@lawrencedevelopment.com',_autoresponse:'Thank you for asking Optimal Cleaning for a quote. We will call you with one flat price. No home visit needed. Open the Service Packet: https://lawrencedevelopment.com/optimal-service-packet.html — Call or Text (202) 704-7908. — Tammy, Optimal Cleaning',name:L.name,phone:L.phone,email:L.email,message:msg}),
   signal:ctrl?ctrl.signal:undefined})
  .then(function(r){if(timer)clearTimeout(timer);if(!r.ok)throw new Error(r.status);return r.json()})
  .then(function(){done(true)})
