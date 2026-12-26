@@ -6,12 +6,36 @@
 <h1>Cleaner onboarding.<br><span class="save">Apply, download your docs, send your documents.</span></h1><section class="opt-media"><video controls playsinline preload="metadata" poster="optimal-cleaner-ad-poster.jpg" aria-label="Optimal Cleaning cleaner commercial"><source src="optimal-cleaner-ad.mp4" type="video/mp4"></video></section>
 <p>Cleaners subscribe <b>$30/month</b> and keep <b>100% of their earnings</b>. Daily assignments in the app. No phone calls needed.</p><p>Example member cleans you keep 100% of: standard studio $130, 1 bedroom $150, 2 bedrooms $180, 3 bedrooms $215, 4 bedrooms $255; deep cleans $190–$375; move-in/out $245–$475.</p>
 <div class="card"><p><b>Branded apron + photo ID required:</b> every cleaner wears a plum Optimal-branded apron and an Optimal photo ID badge visibly on every job, with clean black pants and shoes.</p></div>
-<h2>1. Apply and upload your documents</h2>
+<h2 id="apply">1. Apply now — takes 2 minutes</h2>
 <div class="card">
-<p>Complete your cleaner application and upload your onboarding documents in our secure Google Form. You will need a Google account to upload files.</p>
-<div class="cta"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeEOcRe8ga5PNnHjAmfyR0QhvPjCTeAiP8xpAzPvKGGIprBLQ/viewform" target="_blank" rel="noopener">Apply and upload documents</a></div>
-<p>Upload your government ID, W-9, and general liability insurance certificate when you have it. Insurance is required before activation.</p>
+<p><b>No account or sign-in needed.</b> Tell us who you are and staff will call or text you right away to finish onboarding (ID, W-9, insurance).</p>
+<form id="apply-form" novalidate>
+<label>Full name *<input id="a-name" required autocomplete="name" placeholder="Your name"></label>
+<label>Mobile phone *<input id="a-phone" required type="tel" autocomplete="tel" placeholder="(202) 555-0123"></label>
+<label>Email<input id="a-email" type="email" autocomplete="email" placeholder="you@email.com"></label>
+<label>Cleaning experience<select id="a-exp"><option>New — no company experience</option><option>Under 1 year</option><option>1–3 years</option><option>3+ years</option></select></label>
+<label>Reliable transportation in DC metro?<select id="a-trans"><option>Yes</option><option>No</option></select></label>
+<p id="apply-msg" role="status"></p>
+<button type="submit" style="width:100%;font-size:1.15rem;padding:18px">Apply — start today</button>
+</form>
+<p id="apply-fallback" hidden>One tap to send your application:<br><a id="apply-sms" href="#">Text my application to Tammy</a> · <a id="apply-mail" href="#">Email my application</a></p>
+<p>Prefer uploading documents now? <a href="https://docs.google.com/forms/d/e/1FAIpQLSeEOcRe8ga5PNnHjAmfyR0QhvPjCTeAiP8xpAzPvKGGIprBLQ/viewform" target="_blank" rel="noopener">Document upload form</a> (Google sign-in required for file uploads). Upload government ID, W-9, and insurance certificate when you have it. Insurance is required before activation.</p>
 </div>
+<script>
+document.getElementById('apply-form').addEventListener('submit',async function(e){e.preventDefault();
+var n=document.getElementById('a-name').value.trim(),ph=document.getElementById('a-phone').value.trim(),em=document.getElementById('a-email').value.trim(),ex=document.getElementById('a-exp').value,tr=document.getElementById('a-trans').value,msg=document.getElementById('apply-msg');
+if(!n||ph.replace(/\D/g,'').length<10){msg.textContent='Please add your name and a 10-digit mobile phone so staff can contact you.';return;}
+var body='OPTIMAL CLEANER APPLICATION\nName: '+n+'\nPhone: '+ph+'\nEmail: '+(em||'—')+'\nExperience: '+ex+'\nTransportation: '+tr+'\nCall/text applicant: tel:'+ph.replace(/\D/g,'');
+msg.textContent='Sending your application…';
+try{var c=new AbortController();setTimeout(function(){c.abort()},6000);
+var r=await fetch('https://formsubmit.co/ajax/info@lawrencedevelopment.com',{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'Optimal cleaner application — '+n+' '+ph,message:body,name:n,phone:ph,email:em})});
+if(!r.ok)throw 0;msg.innerHTML='<b>\u2713 Application received — Tammy has your name and phone and can call or text you right away.</b>';}
+catch(_){msg.textContent='Tap below to send it in one tap — staff can then contact you immediately.';
+document.getElementById('apply-sms').href='sms:+12027047908?&body='+encodeURIComponent(body);
+document.getElementById('apply-mail').href='mailto:info@lawrencedevelopment.com?subject='+encodeURIComponent('Optimal cleaner application — '+n)+'&body='+encodeURIComponent(body);
+document.getElementById('apply-fallback').hidden=false;}
+});
+</script>
 <h2>2. Download your onboarding docs</h2>
 <div class="card"><ul>
 <li><a href="optimal-cleaner-agreement-draft.pdf" download>Independent contractor agreement (DRAFT)</a></li>
