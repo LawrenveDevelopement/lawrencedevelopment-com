@@ -166,7 +166,7 @@ footer{padding:34px 0 20px;color:#7a5a6b;font-size:14px}
    <div class="grid3">
     <div><label for="f-name">Full name</label><input id="f-name" autocomplete="name" placeholder="Your name"></div>
     <div><label for="f-phone">Phone</label><input id="f-phone" type="tel" autocomplete="tel" placeholder="(202) 555-0100"></div>
-    <div><label for="f-email">Email</label><input id="f-email" type="email" autocomplete="email" placeholder="you@email.com"></div>
+    <div><label for="f-email">Email (optional)</label><input id="f-email" type="email" autocomplete="email" placeholder="you@email.com"></div>
    </div>
    <div class="grid3">
     <div><label>Bedrooms</label><div class="stepper"><button type="button" data-step="bed,-1" aria-label="Fewer bedrooms">−</button><output id="bed-out">1</output><button type="button" data-step="bed,1" aria-label="More bedrooms">+</button></div><p class="note" id="bed-label">1 bedroom</p></div>
@@ -196,14 +196,21 @@ footer{padding:34px 0 20px;color:#7a5a6b;font-size:14px}
 
    <label class="consent"><input type="checkbox" id="f-sms"><span>Text me about my booking at the number above. Message &amp; data rates may apply. Reply STOP to opt out. (Optional — we can also reach you by phone or email.)</span></label>
 
-   <p class="err" id="err1">Please add your name, phone, and a valid email so we can send your price.</p>
+   <p class="err" id="err1">Please add your name and phone number so we can show your price and contact you right away.</p>
+   <p class="note">Tap <b>See my price</b> and your request goes straight to Tammy with your quote — she can call or text you right away. Your price shows immediately.</p>
    <div class="btnrow"><button type="button" class="btn" id="to-step2">See my price →</button>
    <a class="btn alt" href="tel:+12027047908">Call or Text (202) 704-7908</a></div>
   </div>
 
   <!-- STEP 2 -->
   <div class="panel" id="step2">
-   <h3 id="price-title" class="fs24">Your price</h3>
+   <div class="saveline" id="lead-status" role="status">Sending your service request to Tammy…</div>
+   <div class="btnrow" id="lead-actions" hidden>
+    <a class="btn" id="lead-text" href="#">Text my request to Tammy</a>
+    <a class="btn alt" id="lead-email" href="#">Email my request</a>
+    <a class="btn alt" href="https://clienthub.getjobber.com/hubs/9bf5d7a5-426a-4bbe-bc80-74c447fd4c07/public/requests/5087348/embedded_new" target="_blank" rel="noopener">Jobber intake form</a>
+   </div>
+   <h3 id="price-title" class="fs24 mt22">Your price</h3>
    <p class="note" id="price-sub"></p>
    <p class="note fs16"><b>Standard price vs. member price</b> — same clean, same cleaner. Members just pay less every time.</p>
    <div class="bigprice">
@@ -379,7 +386,7 @@ function goStep(n){[1,2,3].forEach(function(i){$('step'+i).classList.toggle('on'
 document.querySelectorAll('[data-back]').forEach(function(b){b.onclick=function(){goStep(+b.dataset.back)}});
 $('to-step2').onclick=function(){
  var name=$('f-name').value.trim(),phone=$('f-phone').value.trim(),email=$('f-email').value.trim();
- if(!name||phone.replace(/\D/g,'').length<7||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){$('err1').style.display='block';return}
+ if(!name||phone.replace(/\D/g,'').length<7||(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))){$('err1').style.display='block';return}
  $('err1').style.display='none';
  var pr=prices();
  $('price-title').textContent='Your price — '+PRICES[S.type].label+', '+BED[S.bed].toLowerCase();
@@ -392,7 +399,37 @@ $('to-step2').onclick=function(){
  $('price-sub').textContent+=(needsDeep()&&S.type==='deep'?' · Deep recommended — no professional clean in the last 90 days':'');
  var cleansYr={weekly:52,biweekly:26,monthly:12,once:0}[S.freq];
  $('save-line').textContent='You save '+money(save)+' per clean as a member ('+money(pr.std)+' standard vs. '+money(pr.mem)+' member). '+(cleansYr?('At '+FREQ[S.freq].label.toLowerCase()+' cleans that is '+money(save*cleansYr)+' saved per year — minus the $30/month membership ($360/year), you still come out '+money(save*cleansYr-360)+' ahead every year. '):'Membership is $30/month — it pays for itself on your first clean. ')+'Your cleaner still keeps 100%.';
- goStep(2)};
+ goStep(2);
+ $('lead-status').textContent='Sending your service request to Tammy…';$('lead-actions').hidden=true;
+ notifyStaff('price requested',function(ok){
+  if(ok){$('lead-status').textContent='✓ Request received — Tammy has your name, phone, and quote and can call or text you right away.'}
+  else{$('lead-status').textContent='Your price is below. One tap sends your request straight to Tammy so she can call or text you right away:';
+   $('lead-actions').hidden=false}})};
+
+function leadLines(stage){var pr=prices(),name=$('f-name').value.trim(),phone=$('f-phone').value.trim(),digits=phone.replace(/\D/g,'');
+ var intl=digits.length===10?'1'+digits:digits;
+ return {name:name,phone:phone,email:$('f-email').value.trim(),intl:intl,pr:pr,lines:[
+ 'NEW OPTIMAL CLEANING SERVICE REQUEST — '+stage,
+ 'Customer: '+name,
+ 'Call customer now: tel:+'+intl,
+ 'Text customer now: sms:+'+intl,
+ 'Phone: '+phone,'Email: '+($('f-email').value.trim()||'—'),
+ 'SMS consent: '+($('f-sms').checked?'Yes — text me about my booking':'No'),
+ 'Clean: '+PRICES[S.type].label,'Home: '+BED[S.bed]+', '+S.bath+' bath, ~'+$('f-sqft').value+' sq ft',
+ 'Frequency: '+FREQ[S.freq].label,'Last professional clean: '+lastLabel()+(needsDeep()?' — Deep clean recommended (90+ days)':''),
+ 'Quote: Standard '+money(pr.std)+' vs Member '+money(pr.mem)+' per clean (member saves '+money(pr.std-pr.mem)+'/clean, membership $30/month)']}}
+function notifyStaff(stage,done){var L=leadLines(stage),msg=L.lines.join('\n');
+ $('lead-text').href='sms:+12027047908?&body='+encodeURIComponent(msg);
+ $('lead-email').href='mailto:info@lawrencedevelopment.com?subject='+encodeURIComponent('Optimal Cleaning — Service Request: '+L.name+' '+L.phone)+'&body='+encodeURIComponent(msg);
+ var ctrl=('AbortController' in window)?new AbortController():null;
+ var timer=ctrl?setTimeout(function(){ctrl.abort()},6000):null;
+ fetch('https://formsubmit.co/ajax/info@lawrencedevelopment.com',{method:'POST',
+  headers:{'Content-Type':'application/json','Accept':'application/json'},
+  body:JSON.stringify({_subject:'Optimal Cleaning — Service Request: '+L.name+' ('+L.phone+')',_replyto:L.email||'info@lawrencedevelopment.com',name:L.name,phone:L.phone,email:L.email,message:msg}),
+  signal:ctrl?ctrl.signal:undefined})
+ .then(function(r){if(timer)clearTimeout(timer);if(!r.ok)throw new Error(r.status);return r.json()})
+ .then(function(){done(true)})
+ .catch(function(){if(timer)clearTimeout(timer);done(false)})}
 function pickPlan(plan){S.plan=plan;$('f-freq3').value=S.freq;renderSummary();goStep(3)}
 $('pick-member').onclick=function(){pickPlan('member')};
 $('pick-standard').onclick=function(){pickPlan('standard')};
