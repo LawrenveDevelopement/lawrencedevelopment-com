@@ -214,6 +214,13 @@ body:is(.skin-optimal,.skin-modern,.skin-green)>div:not(.t-sticky){
 body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
   main p,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
   main li{color:var(--t-page-text)}
+/* Inline white cards/tables on dark skins (Lawrence, Jan 1 2027:
+   "cant see the letters haul it all" — the haul-local-seo white
+   card inherited the dark skin's near-white heading/body color).
+   Any element given an inline white background carries dark text,
+   descendants included, whatever the skin. */
+body main [style*="background:#fff"],
+body main [style*="background:#fff"] :is(h1,h2,h3,h4,p,li,td,th,a,strong,span,small,summary){color:#181510}
 body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
   .section-sub,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
   .lead,body:is(.skin-ldc,.skin-woodys,.skin-haul,.skin-optimal,.skin-modern,.skin-green,.skin-intelligent)
